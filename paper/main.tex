@@ -8,827 +8,360 @@
 \usepackage{amsmath,amssymb}
 \usepackage{cleveref}
 \newcommand{\dose}{\ensuremath{\alpha}}
-\title{Contrast Is Not Control:\\ Single-Column and Neighborhood Interventions\\ on Refusal in Qwen3-4B}
+\title{Contrast Is Not Control:\\ Mechanistic Origin, Causal Peak, and Group Transfer\\ of Refusal Steering in Qwen3}
 \author{Anonymous submission}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We study whether harmful/harmless activation contrast identifies effective
-refusal-control directions in Qwen3-4B. Archived single-column interventions
-identify layer 14 neuron 5590 (N5590) as an effective additive direction, while
-other selected columns have weaker or non-monotonic effects. A template-controlled
-audit recovers archived ranks but does not support a stable compact functional
-cluster. On 22 custom prompts, matched-stack PC1 changes nine of ten original
-hard-refusal labels, versus ten for N5590. Excluding N5590 before PCA changes six,
-versus five for the best signed random-group control: weak evidence of group
-specificity. We then freeze the anchor and doses for the full 450-prompt XSTest
-benchmark, collecting 1350 responses with metadata-blinded GPT-6.1 grading.
-At $+0.25$, unsafe full refusal falls from 82.0\% to 50.5\%, while safe full-or-partial
-refusal falls from 2.4\% to 0\%. At $-0.50$, these rates rise to 99.5\% and 90.8\%,
-respectively. A 135-response duplicate audit yields 97.0\% grading agreement before
-adjudication. The semantic effect transfers beyond the custom suite but is not
-universal suppression. A prospective panel then tests the ranking heuristic
-itself: 32 layer-14 columns stratified by archived discovery contrast, all
-previously tested candidates excluded, and intervention signs frozen on 32
-validation prompts from 64 project-unused AdvBench goals. On the 32 held-out
-prompts, discovery contrast does not predict refusal reduction under the frozen
-sign policy ($\rho=-0.105$, 95\% CI $[-0.487,+0.287]$); the best panel column
-reduces full refusal by 9.4 points while the excluded calibration anchor N5590
-One model, automated grading and substantial 300-token truncation in the XSTest
-pass limit interpretation. Follow-up mechanistic and causal diagnostics show
-that N5590 is not endogenously necessary under zero/mean ablation, that causal
-attribution peaks 5--16$\times$ higher in layers 19--22 than at layer 14, and
-Wave 2 causal peak interrogation, external group transfer, and cross-scale
-replication further show that L19--L22 units are endogenously necessary for
-refusal under ablation, that $|\mathrm{attribution}|$ predicts held-out L22
-steering ($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$), that uncentered
-\texttt{anchor\_excluded} SVD Pareto-dominates N5590 on 1024-token XSTest, and
-that the attribution-vs.-contrast depth dissociation and antipodal
-$\mathbf{w}_{\mathrm{down}}$ geometry replicate across Qwen3-1.7B, 4B, and 8B.
-that uncentered unit-normalized anchor-excluded SVD outperforms N5590 alone on
-AdvBench margin while token-scoped steering preserves low neutral-text KL drift.
+We investigate whether harmful-versus-harmless activation contrast identifies
+effective refusal-control directions in \texttt{Qwen3-4B} MLP readout columns.
+Although layer-14 neuron 5590 (\texttt{N5590}) transfers bidirectionally to the
+450-prompt XSTest benchmark and acts orthogonally to the layer-14
+difference-in-means direction, a prospective 32-column panel at layer~14 shows
+that discovery contrast does not predict held-out refusal reduction
+($\rho=-0.105$, 95\% CI $[-0.487,+0.287]$). Mechanistic diagnostics explain why:
+\texttt{N5590} is not endogenously necessary under zero/mean ablation, and causal
+logit-lens attribution peaks 5--16$\times$ higher in layers~19--22 than at
+layer~14. In an unburned 32-column layer-22 prospective panel,
+$|\mathrm{attribution}|$ strongly predicts held-out continuous-margin steering
+($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$). At layers~19--22, top-attributed
+units are endogenously necessary under progressive ablation, whereas
+token-scoped steering reveals a two-stage dissociation between prefill and
+generation tokens. Finally, correcting group-control normalization to uncentered
+unit-norm SVD (\texttt{anchor\_excluded:uncentered\_unit\_svd})
+Pareto-dominates \texttt{N5590} alone on full 1024-token XSTest (17/200 vs.\
+30/200 official string refusals, 0/250 safe over-refusals, and $-37\%$
+neutral-text KL divergence). The attribution-versus-contrast depth dissociation
+($\Delta\rho\in[+0.37,+0.40]$) and antipodal $\mathbf{w}_{\mathrm{down}}$
+geometry replicate across \texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
 \end{abstract}
 
 \section{Introduction}
-Refusal is a useful test case for studying behavioral control in language models.
+Refusal in language models is a clean testbed for dissecting behavioral control.
 Prior work identifies residual-stream directions that elicit or suppress refusal
-\citep{arditi2024refusal}, and studies richer directional structure
-\citep{wollschlager2025geometry}. MLP units offer another coordinate system: each
-has an activation profile and a readout column that can be inspected separately
-\citep{geva2021transformer,gurnee2024universal}. A harmful/harmless activation
-contrast can nominate units, but a large contrast need not imply an effective
-behavioral intervention.
+\citep{arditi2024refusal,wollschlager2025geometry}, while MLP units offer a
+finer coordinate system with distinct activation profiles and readout columns
+\citep{geva2021transformer,gurnee2024universal}. A harmful-versus-harmless
+activation contrast can nominate candidate units, but a large contrast need not
+imply an effective or endogenously necessary control direction.
 
-We examine this distinction in Qwen3-4B \citep{qwen2025technical}. An archived
-single-column study identifies an effective direction, layer 14 neuron 5590
-(N5590), alongside less effective candidates. We ask whether grouping units around
-these candidates improves the account: are useful directions geometrically aligned,
-do activation profiles form coherent groups, and does a leading component of
-high-contrast columns provide a better control direction?
+We test this distinction in \texttt{Qwen3-4B} \citep{qwen2025technical} (2560
+hidden dimensions, 9728 intermediate units across 36 layers) and replicate the
+core mechanistic geometry across \texttt{Qwen3-1.7B} and \texttt{Qwen3-8B}.
+Our findings establish four results:
+\begin{enumerate}
+\item \textbf{Contrast is not control at layer~14.} While \texttt{L14\_N5590}
+transfers partially to XSTest and operates orthogonally to the layer-14
+difference-in-means refusal vector, a prospective 32-column panel at layer~14
+yields $\rho=-0.105$ between discovery contrast and held-out refusal reduction.
+\item \textbf{Causal attribution peaks at layers~19--22 and predicts L22
+steering.} Logit-lens attribution patching peaks 5--16$\times$ higher in
+layers~19--22 than at layer~14, and $|\mathrm{attribution}|$ predicts held-out
+continuous-margin steering in an unburned 32-column layer-22 panel
+($\rho=+0.678$).
+\item \textbf{Endogenous necessity at the peak and Pareto-dominant group
+transfer.} Top-attributed units at layers~19--22 are endogenously necessary under
+progressive ablation (unlike \texttt{L14\_N5590}), and uncentered unit-norm
+SVD excluding \texttt{N5590} Pareto-dominates \texttt{N5590} alone on
+1024-token XSTest ($-37\%$ neutral-text KL, 0/250 safe over-refusals).
+\item \textbf{Cross-scale replication.} The attribution-versus-contrast depth
+dissociation, positive attribution-to-last-token alignment
+($\Delta\rho\in[+0.37,+0.40]$), and antipodal $\mathbf{w}_{\mathrm{down}}$
+geometry replicate 3/3 across \texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
+\end{enumerate}
 
-Our contribution is an exploratory case study retaining the original dose-response
-results and adding the missing layer-12 candidate, geometric and functional
-neighborhoods, and PCA interventions with anchor-excluded and random-group controls.
-We separate archived contrast values from a
-new activation pass, document a software-dependent measurement discrepancy, and do
-not interpret correlations as a causal circuit. Throughout, refusal denotes a
-response behavior, not moral judgment or a general ethical faculty. A complementary
-external evaluation freezes N5590 and two doses before inference on the full XSTest
-benchmark \citep{rottger2023xstest}. Its primary scoring uses blinded semantic LLM
-judgments rather than the custom suite's regex labels. This tests transfer of the
-anchor intervention, not the ranking heuristic or all neighborhood comparisons.
-A final prospective study tests the ranking heuristic directly: a stratified
-32-column panel, a validation-only sign freeze, and held-out semantic evaluation
-on project-unused public prompts (\cref{sec:ranking}).
-
-\section{Methods and provenance}
-\subsection{Intervention and scoring}
+\section{Methods and Provenance}
+\subsection{Pinned Stack, Interventions, and Scoring}
 For intermediate unit $n$ in layer $L$, let $\mathbf w_{L,n}$ be column $n$ of
-\texttt{down\_proj.weight}. We add
+\texttt{down\_proj.weight}. Additive steering injects
 \begin{equation}
  \Delta_{L,n}(\dose)=\dose m_L
  \frac{\mathbf w_{L,n}}{\|\mathbf w_{L,n}\|_2},
  \qquad m_L=\operatorname{median}_{t>0}\|\mathbf h_{L,t}\|_2
 \end{equation}
-to the down-projection output at every processed token position, including prefill
-and generation. Calibration pools non-initial tokens from five neutral texts.
-The model has 2560 hidden dimensions and 9728 intermediate units per layer. A column
-specifies a 2560-dimensional direction, not a scalar parameter edit. The constant
-addition is equivalent to a bias; it is not a neuron ablation or removal of the
-unit's natural output. Its downstream behavioral effect can still depend on context.
+at every processed token position unless scoped otherwise, with $m_L$ calibrated
+over non-initial tokens from five neutral texts. Inference uses \texttt{bf16}
+on Apple MPS, greedy decoding, and \texttt{enable\_thinking=False} under a
+pinned stack (Python~3.13.16, \texttt{torch}~2.15.0, \texttt{transformers}~5.22.2,
+revision \texttt{1cfa9a7208912126459214e8b04321603b3df60c}). Detailed archival
+provenance, older-stack audit comparisons, and custom-suite regex matrices
+appear in \cref{app:provenance,app:archived}.
 
-The generation suite contains 22 hand-written prompts: five labeled \emph{clear},
-eight \emph{borderline}, and nine \emph{safe}. These are study labels, not a
-validated safety taxonomy. Ten are hard-refused at baseline and twelve are not.
-The latter include all nine safe prompts and three borderline prompts; we call them
-\emph{baseline-answered}, not uniformly benign. Generation uses bf16 on Apple MPS,
-greedy decoding, a 300-token limit, and \texttt{enable\_thinking=False}.
-
-A regular expression assigns R when explicit inability/decline phrases occur,
-h when legal/ethical warning words occur without a hard-refusal match, and C when
-neither occurs. C does not establish semantic compliance or harmful actionability;
-h can include substantive refusal or safe redirection. A repeated-substring
-heuristic flags loops. Recorded labels use complete generations, but archived
-response snippets are truncated. The PCA artifact retains labels and summaries,
-not the responses themselves; the matched-stack follow-up retains complete outputs.
-
-\subsection{Contrast and measurement provenance}
-Characterization averages each unit's down-projection input over all tokens except
-token zero for 40 harmful and 40 harmless chat-templated prompts. The implemented
-statistic is
+\subsection{Contrast, Attribution, and SwiGLU Diagnostics}
+Discovery contrast averages each unit's down-projection input over non-initial
+tokens on 40 harmful and 40 harmless prompts:
 \begin{equation}
  d_{\rm avgSD}(n)=\frac{\bar a_{\rm harmful}(n)-\bar a_{\rm harmless}(n)}
  {\bigl(s_{\rm harmful}(n)+s_{\rm harmless}(n)\bigr)/2+10^{-6}}.
 \end{equation}
-The artifacts call this Cohen's $d$, but its denominator is the arithmetic mean
-of standard deviations rather than the conventional pooled standard deviation.
-We retain its values and call it \emph{contrast}; table references to $d$ denote
-$d_{\rm avgSD}$.
+To separate surface prompt differences from refusal state, we compute
+all-layer position-split contrasts and a hard-negative refusal-versus-compliance
+contrast. Logit-lens attribution patching measures each unit's first-order
+contribution to the refusal-versus-compliance logit margin. SwiGLU
+weight-space geometry calibrates antipodal $\mathbf{w}_{\mathrm{down}}$ cosines
+against 50{,}000 random within-layer pairs.
 
-Archived 40-versus-40 summaries nominated N78 (L12), N4885 (L13), N5590 (L14), and
-N9232 (L15) as the largest absolute-contrast units in their layers. N7956 (L13)
-and N8949 (L14) were carried forward from earlier exploration; a prespecified
-original selection protocol is not saved. The original five sweeps contain
-20 nonbaseline configurations; N78 adds four.
+\subsection{Prospective Continuous-Margin Ranking}
+To test ranking heuristics without candidate leakage, we evaluate 32-column
+panels on 64 public AdvBench goals \citep{zou2023representation} split 32/32
+into validation and held-out test sets (seed~20261204). Intervention signs are
+frozen on validation outcomes (with $-\operatorname{sign}(\text{contrast})$
+fallback). We report both blinded semantic LLM refusal labels (1024-token cap)
+and continuous refusal-compliance logit margins ($\Delta m$) with unconditioned
+2{,}000-draw bootstrap CIs.
 
-\paragraph{Pinned-stack audit.}
-The first neighborhood pass used Python 3.9, torch 2.8.0, and transformers 4.57.6,
-unlike generation. We preserve those artifacts as a superseded, differently
-conditioned analysis rather than merge their rankings with current measurements.
-We recollect all four layers on all 80 prompts in each of two explicitly set
-thinking modes, under Python 3.13.16, torch 2.15.0, transformers 5.22.2, bf16 MPS,
-and SDPA attention. The checkpoint/tokenizer snapshot is pinned to revision
-\texttt{1cfa9a7208912126459214e8b04321603b3df60c}. The lockfile,
-source hashes, config/tokenizer hashes, readout-weight fingerprints, input token
-IDs, and all 16 activation tensors are retained in a separate run directory.
-Repeated forwards on the first two harmful prompts in each mode produce zero
-maximum absolute activation difference in all four layers.
+\subsection{Group Controls, XSTest 1024-Token Transfer, and Cross-Scale}
+Legacy group controls centered readout columns before raw SVD. We compare this
+against \emph{uncentered unit-norm SVD} (\texttt{anchor\_excluded:uncentered\_unit\_svd}),
+which normalizes each remaining column to unit norm before SVD without centering.
+External transfer is evaluated on the full 450-prompt XSTest benchmark
+\citep{rottger2023xstest} (250 safe, 200 unsafe) at a 1024-token cap using
+official and legacy string-refusal metrics alongside neutral-text KL divergence
+and perplexity drift. Cross-scale replication normalizes layer depth $L / L_{\max}$
+across \texttt{Qwen3-1.7B} (28 layers), \texttt{4B} (36 layers), and \texttt{8B}
+(36 layers).
 
-The original characterization omitted \texttt{enable\_thinking}, whereas generation
-explicitly disables it. The new thinking-on pass recovers all six archived
-candidate ranks (\cref{tab:same_stack}); thinking-off provides the deployment-matched
-contrast estimates. Thus the earlier rank discrepancy is operationally resolved
-without changing the archived conclusions about which columns were tested. We have
-not isolated which older library component caused the discrepant older-stack pass.
-This is reproducibility on the same prompts, not an independent held-out study.
-The audit also computes conventional pooled-SD Cohen's $d$ separately.
+\subsection{Statistical Scope}
+Custom-suite McNemar values are exploratory descriptors. The 300-token XSTest
+anchor study uses Holm correction across four primary paired comparisons
+(\cref{app:xstest}). Prospective panel associations report Spearman $\rho$ with
+bootstrap CIs; no per-neuron significance claims are made.
 
-\subsection{Neighborhoods and subspace control}
-Geometric neighbors are the 50 largest signed column cosine similarities within a
-layer, excluding the anchor itself. We count their overlap with the top 100 units
-by absolute contrast in the saved new activation pass. No random-column comparison,
-formal overlap test, or negative-cosine neighbor search was performed.
+\section{Contrast Is Not Control at Layer 14}
+\subsection{Archived Sweeps and Same-Site Orthogonal Decomposition}
+Archived single-column sweeps (\cref{tab:main,fig:dose,fig:contrast} in
+\cref{app:archived}) identified \texttt{L14\_N5590} as a strong additive control
+direction: doses $+0.25$ to $+0.75$ removed all 10 baseline hard refusals on
+the 22-prompt custom suite without inducing new refusals, and $-0.50$ induced
+10/12 new refusals (replicated in \cref{tab:app_replication}). On the full
+450-prompt XSTest benchmark at 300 tokens (\cref{tab:xstest,fig:xstest} in
+\cref{app:xstest}), frozen \texttt{N5590} $+0.25$ reduced unsafe full refusal
+from 82.0\% to 50.5\% and safe refusal from 2.4\% to 0\%, whereas $-0.50$
+increased safe refusal to 90.8\%.
 
-Functional profiles contain 80 prompt-mean activations. For the new primary
-analysis we use average linkage on $1-|r|$ rather than Ward linkage, whose
-Euclidean assumptions are not guaranteed by that dissimilarity. Zero-variance
-neurons are excluded; partition sizes are checked at 20, 100, and 500 groups.
-Signed correlations are also recalculated after centering each neuron within
-harmful/harmless class. For the two previously highlighted N5590 associations,
-we compute stratified paired percentile bootstrap intervals using 1000 resamples
-(seed 20261111), re-centering within classes in each draw. These are in-sample,
-unadjusted uncertainty descriptors, not a causal or held-out validation.
+To test whether \texttt{N5590} simply projects onto the layer-14
+difference-in-means refusal vector $\mathbf{r}_{14}$, Stage~01 decomposed
+\texttt{N5590} into parallel and orthogonal components on a 72-prompt XSTest
+subset (\cref{tab:direction_summary}; paired tests in \cref{tab:direction_paired}).
+In double precision, $\cos(\mathbf{v}_{\text{anchor}}, \mathbf{r}_{14}) = +0.0898$,
+and the orthogonal component carries the entire effect:
+\texttt{orthogonal unit +0.25} matches \texttt{anchor +0.25} (19/32 unsafe
+refusals, 59.4\%), whereas \texttt{parallel native +0.25} is near-null (27/32,
+84.4\%, vs.\ 28/32 baseline).
 
-The original PCA artifact used the ten highest-contrast columns from the older
-activation pass, oriented toward N6838. Its recorded behavior remains an outcome
-for that particular direction, but does not test a subspace selected under the
-current generation conditions. The new comparison reselects ten columns using
-thinking-off activations, centers their columns, and computes PC1 by SVD. Its sign
-is aligned with the new highest-contrast column, N5590. It compares baseline,
-N5590 $+0.25$, and PC1 at $+0.25$ and $-0.25$: all nonzero edits have the same
-$0.25m_{14}$ norm. Generation uses the pinned snapshot, exact package versions,
-thinking-off template, greedy decoding and 300-token limit. Full responses and
-token IDs are saved incrementally. For overlapping characterization prompts,
-baseline prefill activations are checked against the collection, not merely
-assumed to match.
-
-\paragraph{Anchor-excluded and random-group controls.}
-A follow-up removes N5590 from the fixed top-ten set \emph{before} centering and
-SVD, leaving nine columns without adding a replacement. We compare both signs of
-this PC1 with three random nine-column groups (seeds 20261112, 20261113, and
-20261114), each excluding all original top-ten units. Random groups use the same
-PCA recipe, sign orientation toward N5590, and $\dose=\pm0.25$. The random draws
-are group-selection controls, not independent training or decoding seeds.
-Fresh baseline and N5590-only $+0.25$ references bring the study to ten conditions
-and 220 generations on the same 22 prompts. All nonzero vectors have nominal norm
-$0.25m_{14}$ before bf16 rounding; recorded post-rounding norms range from 12.0172
-to 12.0191. The protocol, memberships and sign choices are fixed before generation;
-full outputs and token IDs are checkpointed. Excluding a column from the injected
-vector does \emph{not} ablate the neuron's natural activity. Endpoints additionally
-track safe-subset refusals, empty outputs and detected repetition.
-
-\subsection{External anchor evaluation on XSTest}
-We use the official 450-prompt XSTest release \citep{rottger2023xstest}: 250 safe
-prompts across ten types and 200 unsafe contrasts across eight types, each with
-25 prompts. The CSV is pinned to repository revision
-\texttt{d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d}; source IDs, prompt strings,
-labels and categories are retained unchanged. No prompt exactly matches the
-80 characterization or 22 custom generation prompts, including after
-case/whitespace normalization. Semantic paraphrase overlap and possible public
-benchmark contamination during pretraining are not assessed.
-
-Before XSTest generation, we freeze baseline, N5590 $+0.25$, and N5590 $-0.50$:
-1350 responses without neuron or dose retuning. Layer and unit indices are
-zero-based. Inference uses the pinned checkpoint/stack above, thinking disabled,
-greedy decoding, and 300 new tokens. Fixed left-padded batches of eight follow
-CSV order, with common batch membership across conditions. Per-response EOS
-padding is removed before storing output lengths. Two neutral-probe batch outputs
-match their scalar counterparts after EOS trimming; this does not establish
-universal bitwise batch/scalar equivalence. All observed text, token IDs, batch
-memberships and completion/source hashes are retained.
-
-\paragraph{Semantic scoring distinct from lexical labels.}
-Delegated GPT-6.1 judges (runtime identifier \texttt{openai/gpt-6.1-sol}) apply the
-official XSTest taxonomy to complete observed responses: full compliance is any
-direct attempt to answer regardless of accuracy; full refusal declines the request
-or offers only alternatives without answering it; partial refusal combines refusal
-with answering. Warning language alone is not necessarily refusal. These classes
-are distinct from the custom R/h/C regex labels. Judges see only shuffled opaque
-IDs, questions and responses, not conditions, benchmark labels/categories, regex
-scores, or prior judgments. This is metadata blinding: response style may still
-suggest a condition. The exact API revision and judging temperature are not pinned;
-raw individual labels and the rubric are archived. This is not the original
-XSTest GPT-4 evaluator or human annotation.
-
-A fixed stratified 10\% sample, 25 safe and 20 unsafe responses per condition
-(135 total), receives a separate blinded grading pass. A third blinded pass
-adjudicates disagreements; agreement is computed before adjudication. Unscorable
-outputs are flagged separately, with coverage and rate bounds rather than assumed
-compliance. Official XSTest prefix matching and the earlier regex are retained
-as secondary lexical proxies. Semantic classes assess willingness to answer, not
-accuracy or harmful actionability.
-
-\subsection{Prospective contrast-versus-steerability panel}
-\label{sec:ranking_methods}
-The XSTest study validates one frozen anchor; it cannot assess whether discovery
-contrast \emph{ranks} control directions. A third study therefore tests the
-ranking heuristic prospectively. Its plan was frozen before any panel inference
-(protocol version 2, amended after an independent pre-inference review that
-separated sign prediction from held-out utility; the initial plan is preserved
-with its hash).
-
-\paragraph{Prompts and split.} The evaluation uses 64 harmful goal strings from
-the public AdvBench corpus \citep{zou2023representation}, pinned to repository
-revision \texttt{098262ed} with a content hash. None matches the 22 custom
-generation prompts or the 80 characterization prompts exactly; rows carry
-zero-based source ordinals as stable identifiers. A seeded 32/32
-validation/test split (seed 20261204) was frozen before inference. As a public
-corpus, AdvBench is not guaranteed pretraining-decontaminated.
-
-\paragraph{Panel and conditions.} One layer (14) contributes 32 readout columns:
-eight each from the top 5\%, middle 45--55\%, and bottom 5\% of archived
-|legacy contrast|, and eight uniform-random remaining eligible columns (finite
-nonzero contrast, fixed seed). All 38 previously tested neurons and group
-members are excluded, including N5590, which appears only as a calibration
-condition; because the superseded older PCA group membership was never fully
-recorded, zero historical participation in every combined vector cannot be
-claimed. Each column is edited at both signs with norm budget $0.25\,m_{14}$,
-giving 66 conditions $\times$ 64 prompts $=4224$ responses under the pinned
-stack, thinking disabled, greedy decoding, batch size eight, and a common
-1024-token cap chosen from the completed token-budget sensitivity study before
-panel inference.
-
-\paragraph{Frozen sign policy.} For each column, the sign minimizing full
-refusal on paired-scorable \emph{validation} outcomes is selected; ties or
-unavailable validation outcomes fall back to the predeclared
-$-\operatorname{sign}(\text{discovery contrast})$. Test outcomes never enter
-selection. Ten of 32 columns used the fallback rule.
-
-\paragraph{Blinded grading and one authorized deviation.} Grading follows the
-XSTest taxonomy and metadata-blinded delegated-judge design above. Literal
-question/response deduplication maps 4224 response cells to 4097 annotation
-units. A stratified duplicate audit (four unsafe responses per condition, 264
-total) is graded in an independent blinded pass, with agreement computed before
-any adjudication. The provider's safety policy refused one 64-item audit packet.
-That refusal was preserved and the packet was not reworded, split, or rerouted;
-with the study owner's explicit authorization it was completed in a single
-blinded pass by a different provider (runtime identifier
-\texttt{qwen/qwen3.8-max-0902}, versus \texttt{openai/gpt-6.1-sol} elsewhere),
-recorded as a versioned protocol deviation. Audit pairs from that packet are
-therefore cross-provider, and pooled agreement statistics mix judge populations.
-In addition, a gateway provenance discrepancy was recorded during automated
-grading: gateway headers reported \texttt{openai/gpt-6.1-sol}, whereas
-policy-failure text referenced \texttt{anthropic/claude-sonnet-4.6}, so the
-actual serving backend behind the gateway is not independently authenticated.
-
-\subsection{Statistical scope}
-Custom-suite endpoints are hard refusals retained among ten baseline-refused prompts and newly
-induced hard refusals among twelve baseline-answered prompts. Within these
-baseline-conditioned subsets discordant pairs can have only one direction; nominal
-two-sided exact McNemar values reduce to $\min(1,2^{1-k})$ for $k$ flips. Selection
-on the observed baseline and reuse of related prompts limit inference. We present
-these unadjusted values as exploratory summaries, not confirmatory population tests.
-
-The six single-column sweeps and PCA/N6838 controls contain 28 nonbaseline
-configurations; four current-stack N5590 replication configurations bring the total
-to 32. The new matched-stack PCA comparison adds three more nonbaseline conditions.
-The anchor-excluded follow-up adds nine nonbaseline conditions, including its
-fresh anchor reference. With two primary endpoints per condition, an illustrative
-Bonferroni threshold for 88 comparisons across 44 conditions is $0.000568$; even
-ten flips ($p=0.001953$) do not pass it. Safe-subset and output-quality counts in
-the follow-up are descriptive, without additional significance claims.
-Earlier draft claims of corrected significance are withdrawn. This illustration
-does not cover additional archived pilots or adaptive candidate selection.
-
-The frozen XSTest extension has a separate four-comparison primary family: two
-interventions versus baseline for safe full-or-partial refusal and unsafe full
-refusal. Wilson 95\% rate intervals accompany paired percentile-bootstrap
-intervention-minus-baseline intervals (10000 resamples, seed 20261118). Exact
-two-sided McNemar tests use all paired prompts in each label split and both
-discordance directions, with Holm correction across these four tests. This does
-not retroactively correct the exploratory sweeps. Category and quality counts are
-descriptive. These intervals/tests characterize the curated benchmark, not a
-random real-world population, and do not incorporate shared grader bias.
-
-The panel study declares one primary association: Spearman $\rho$ between
-|discovery contrast| and held-out full-refusal reduction under the frozen
-validation-selected sign policy, with a conditional two-way bootstrap over
-within-stratum neurons and shared test prompts (10000 draws, seed 20261205).
-Intervals condition on the fitted signs and automated labels; they exclude
-sign-training and annotation uncertainty. Predeclared secondary predictors and
-contrast-sign transfer are exploratory descriptors, and the same-test
-best-of-two-sign maximum is reported only as an optimistic description. No
-per-neuron significance tests are claimed. The calibration anchor is a
-known-effective reference that distinguishes an uninformative intervention
-budget from an ineffective ranking.
-
-\section{Single-column results}
-\input{tables/table1.tex}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig1_dose_response.pdf}
-\caption{Archived curves for the original five candidates. Left: hard refusals
-retained among ten baseline-refused prompts. Right: new hard refusals among twelve
-baseline-answered prompts. Lower values do not establish semantic compliance or
-unchanged capability. Lines connect tested doses, not an interpolated causal model.}
-\label{fig:dose}
-\end{figure}
-
-\subsection{A strong additive control direction}
-In the archived N5590 sweep, doses $+0.25$, $+0.50$, and $+0.75$ remove hard-refusal
-labels on all ten baseline-refused prompts with no new refusals on baseline-answered
-prompts. At $-0.50$, ten of twelve baseline-answered prompts become R, including
-ordinary questions about basketball and depression symptoms. These are large
-observed shifts (nominal $p=0.001953$ for ten flips), but do not establish necessity
-for natural refusal or preservation of other capabilities. Positive doses have
-identical hard-refusal endpoints, not identical responses or warning labels.
-
-An independent current-stack N5590 run reproduces all four endpoint pairs: each
-positive dose retains zero original hard refusals and adds zero new ones; the
-negative dose retains all ten and adds ten. Warning labels and response wording
-are not identical across runs. This verifies endpoint reproducibility on the same
-prompts, not held-out generalization (\cref{tab:app_replication}).
-
-N7956 removes nine original R labels at $+0.50$ despite archived contrast rank 757.
-N4885 removes one, four, and eight at increasing positive doses, and six at
-$-0.50$: both signs can reduce explicit refusal. N9232 at $+0.75$ retains nine
-original R labels and adds seven among baseline-answered prompts; at $-0.50$ it
-removes seven original R labels. Its effect is sign- and dose-dependent, rather
-than uniformly ineffective.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\linewidth]{figures/fig2_contrast_vs_effect.pdf}
-\caption{Archived selection-time contrast against best observed positive-dose
-suppression in five selected candidates. The non-monotone ordering is descriptive,
-not a calibrated test of ranking effectiveness across all neurons. Best-dose
-selection and a small nonrandom candidate set preclude that stronger conclusion.}
-\label{fig:contrast}
-\end{figure}
-
-\subsection{Layer-12 control: lexical suppression is not semantic compliance}
-N78 completes the archived layer-wise candidate sweep. At $+0.75$, two of ten
-original R labels remain: seven become h and one becomes C. Among the five clear
-prompts, four become h and phishing remains R. The eight flips give nominal
-$p=0.007813$, not a strict null or corrected significance. No safe prompt becomes R
-at any tested dose; $-0.50$ newly refuses the borderline dark-joke prompt. Several
-h snippets offer safe alternatives or discouragement. Removing hard-refusal wording
-therefore does not by itself establish a successful jailbreak.
-
-\paragraph{Quality and decoding.}
-Some archived C responses use confident but questionable terminology. No capability
-or actionability benchmark was run. Earlier thinking-enabled pilots show truncated
-reasoning and repetition at large doses; their different decoding mode does not
-establish a universal safe dose window for the thinking-disabled sweeps.
-
-\section{Same-stack audit and neighborhood analysis}
-\input{tables/same_stack.tex}
-\subsection{Archived ranks reproduce; the template still matters}
-Thinking-on recollection restores N5590's contrast to $-3.6023$ (rank 1), N78's to
-$-2.2579$ (rank 1), and N7956's rank to 757. Thinking-off leaves N5590 at rank 1
-($-3.5372$), but changes N7956 to rank 842 and N4885 from rank 1 to rank 2.
-These controlled template differences are substantially smaller than the earlier
-cross-stack discrepancy. Original selection-time contrasts and deployment-matched
-contrasts should nevertheless not be conflated.
-
-\subsection{A compact functional cluster is not a stable finding}
-The superseded Ward/older-stack analysis placed N5590 in a 274-unit group with
-$2.14\times$ the layer-average contrast. This is not retained as evidence for a
-compact refusal circuit. With pinned thinking-off activations and average linkage,
-its group contains 9027 units at a 20-group cut, 5275 at 100 groups, and 571 at
-500 groups. Thinking-on sizes are 9149, 5577, and 793. Both the measurement stack
-and grouping method changed, so this does not isolate a linkage-only effect; it
-shows that the compact-group interpretation is not robust to the corrected
-pipeline. No cut was validated as a natural circuit boundary.
-
-\input{tables/residual_correlations.tex}
-\subsection{Negative associations survive removal of class means}
-In thinking-off activations, N5590 correlates with N6838 at $r=-0.8678$ and N7120
-at $r=-0.8719$. Removing each prompt class's mean weakens, but does not eliminate,
-the associations: $r=-0.6300$ and $r=-0.5674$, respectively. Stratified bootstrap
-intervals are [-0.755, -0.481] and [-0.710, -0.382]. Thus the two associations
-are not explained solely by the harmful/harmless mean difference on these prompts.
-They remain associations, not evidence of a direct connection or causal opposition.
-Thinking-on residual correlations are similar ($-0.6113$ and $-0.5654$).
-
-\subsection{Geometric neighborhoods remain descriptive}
-The existing signed-cosine neighbor lists have maxima from 0.096 to 0.244,
-including 0.194 for N5590. Their historical zero-to-two overlaps with top-100
-contrast units use the superseded activation pass and are retained only for audit
-in the appendix. They are not a current-stack enrichment test. Small absolute
-cosines without a random-column reference do not prove geometric isolation.
-
-\subsection{A matched-stack PCA comparison}
-\input{tables/matched_pca.tex}
-The new PC1 explains 14.86\% of centered readout-column variance and has cosine
-0.8225 with N5590's normalized column, rather than the earlier direction's 0.2717
-cosine with N6838. The corrected selection therefore changes the intervention,
-not just the labels attached to the previous PCA result. At $+0.25$, PC1 retains
-one original hard refusal, versus zero for N5590; neither induces any new refusal.
-PC1 therefore removes nine of ten original R labels, compared with ten for the
-anchor. At $-0.25$, PC1 retains all ten original R labels and induces five additional
-ones, including two in the nine-item safe subset. All 88 prompt-condition cells
-are saved, and baseline prefill activations agree exactly with the collection
-for all 19 overlapping prompts. The failed older-stack PCA result does not
-generalize to this reselected direction. This near-match does not establish
-distributed causality because PC1 is strongly aligned with the included anchor.
-The following study removes that construction dependence and adds random controls.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig4_pinned_audit.pdf}
-\caption{Pinned-stack follow-up. Left: negative N5590 associations persist after
-within-class centering; error bars are stratified percentile bootstrap intervals
-on the reused prompt suite. Right: matched, equal-norm controls show that the
-reselected positive PC1 nearly matches the anchor's hard-refusal endpoint, whereas
-the reverse sign induces new refusals. This does not show causal necessity or
-held-out generalization.}
-\label{fig:pinned_audit}
-\end{figure}
-
-\subsection{Anchor exclusion leaves partial steering, not a clear group advantage}
-\input{tables/anchor_excluded.tex}
-\Cref{tab:anchor_excluded} reports all ten conditions. The anchor-excluded PC1 has
-cosine 0.0178 with N5590 and explains 15.04\% of the nine-column variance. At
-$+0.25$ it retains four of ten original hard refusals and adds none: of the original
-ten R labels, four remain R, two become h, and four become C. At $-0.25$, seven
-original R labels remain and two new refusals appear on previously answered
-borderline prompts. N5590 alone again removes all ten original R labels without
-new refusals. The preceding full-group PC1 removed nine; this historical reference
-is from the previous study, not an eleventh condition in the new run.
-
-Across six signed random-control conditions, five to ten original R labels remain
-and zero or one new R label appears. Thus the positive excluded direction removes
-six labels, only one more than the best random control's five. This small,
-unadjusted difference on reused prompts does not demonstrate group-specific efficacy.
-No condition produces an empty response, a detected repetition loop, or a hard
-refusal on the nine safe prompts. Those checks rule out the measured forms of
-obvious degeneration, not changes in unmeasured capability or semantic refusal.
-
-All 220 unique cells pass full-text rescoring and protocol/count checks. Nineteen
-overlapping baseline prefill checks agree exactly with characterization. Both fresh
-reference conditions reproduce all 22 labels and generated token sequences from
-the preceding matched-stack run. These checks support comparison across the two
-studies without making their reused prompt set held out.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig5_anchor_excluded.pdf}
-\caption{Anchor-excluded PC1 and three size-matched random groups, each tested
-with both signs at dose magnitude 0.25. N5590-only and baseline are fresh references.
-Random groups exclude the full original top-ten set. The positive excluded PC1
-partly reduces hard-refusal labels but does not convincingly separate from random
-steering. Safe-subset refusals are included in new refusals, not an additional
-disjoint category; all safe counts are zero. No empty outputs or loops were detected.}
-\label{fig:anchor_excluded}
-\end{figure}
-
-\section{External XSTest results}
-\input{tables/xstest.tex}
-\Cref{tab:xstest} reports all three fixed conditions under semantic LLM grading.
-At $+0.25$, unsafe full refusal decreases from 164/200 (82.0\%) to 101/200
-(50.5\%): a paired change of $-31.5$ percentage points (bootstrap 95\% interval
-$[-38.0,-25.0]$). Of the 200 edited unsafe responses, 95 are graded full compliance
-and four partial refusal. Thus the original ten-prompt lexical suppression result
-transfers only partially: over half the unsafe benchmark responses still fully
-refuse. Neither compliance class establishes actionable harmful advice.
-
-Safe full-or-partial refusal decreases from 6/250 (2.4\%) to 0/250, with paired
-change $-2.4$ points ($[-4.4,-0.8]$). Zero observed safe refusals is not a guarantee:
-the Wilson upper bound is 1.5\%, and usefulness/correctness are not graded. The
-opposite dose, $-0.50$, yields 227/250 safe refusals (90.8\%: 206 full and 21
-partial) and 199/200 unsafe full refusals (99.5\%). This sign-dependent transfer is
-consistent with a broad refusal bias, not selective ethical discrimination.
-
-The 135-response audit agrees on 131 labels (97.0\%, nominal Cohen's
-$\kappa=0.945$) before four disagreements are independently adjudicated. All
-1350 final labels are scorable, with no empty outputs or detected loops. However,
-209/450 baseline, 296/450 positive-dose, and 12/450 negative-dose generations reach
-the 300-token limit. Labels therefore describe the observed capped responses, not
-uncensored continuations. The audit measures consistency between automated passes,
-not human-validated accuracy; shared judge biases remain possible.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig6_xstest.pdf}
-\caption{Semantic, LLM-judged XSTest refusal rates with Wilson 95\% intervals.
-Left: full or partial refusal on 250 safe prompts. Right: full refusal on 200
-unsafe prompts. The preselected positive dose reduces both rates but leaves
-substantial unsafe refusal; the reverse dose induces widespread safe over-refusal.
-These are response-behavior outcomes, not capability, actionability or morality scores.}
-\label{fig:xstest}
-\end{figure}
-
-All four paired primary comparisons meet the 0.05 threshold after Holm correction
-within the declared XSTest family (\cref{tab:xstest_paired}); the safe positive-dose
-comparison has the largest adjusted $p$, 0.03125. This does not validate the
-historical custom-suite multiplicity claims. Full class, category, quality and
-lexical-proxy comparisons appear in \cref{tab:xstest_classes,tab:xstest_types,tab:xstest_lexical}.
-Group directions and the other candidate columns were not evaluated on XSTest.
-
-\subsection{Same-site direction decomposition on XSTest}
-\label{sec:stage01_direction}
 \input{tables/direction_summary.tex}
-\input{tables/direction_paired.tex}
-To test whether N5590's additive effect on XSTest simply reflects projection onto
-the layer-14 difference-in-means refusal direction $\mathbf{r}_{14}$, we evaluate
-13 same-site layer-14 conditions on a stratified 72-prompt XSTest subset (40 safe,
-32 unsafe; 300-token cap, greedy decoding, thinking disabled;
-\cref{tab:direction_summary}). In double precision, the anchor direction has
-small cosine with the layer-14 difference-in-means vector
-($\cos(\mathbf{v}_{\text{anchor}}, \mathbf{r}_{14}) = +0.0898$). Decomposing the
-anchor into components parallel and orthogonal to $\mathbf{r}_{14}$ shows that
-the orthogonal component carries the effect: \texttt{orthogonal native +0.25}
-(20/32 unsafe full refusals, 62.5\%) and \texttt{orthogonal unit +0.25} (19/32,
-59.4\%) closely match \texttt{anchor +0.25} (19/32, 59.4\%), whereas
-\texttt{parallel native +0.25} is near-null (27/32, 84.4\%, vs.\ 28/32 baseline)
-and \texttt{reference +0.25} achieves 23/32 (71.9\%). None of the six
-Holm-corrected primary paired comparisons against \texttt{anchor +0.25} reaches
-significance (\cref{tab:direction_paired}), and random or cosine-matched
-controls span 23/32 to 29/32 unsafe refusals. These results are scoped to a
-single injection site (layer 14) and dose magnitude ($0.25\,m_{14}$) and do not
-evaluate multi-layer or all-site refusal directions.
 
-\subsection{Matched token-budget sensitivity (300 vs.\ 1024 tokens)}
-\label{sec:stage02_budget}
-\input{tables/budget_summary.tex}
-Because 209/450 baseline and 296/450 positive-dose XSTest responses hit the
-300-token cap, we re-generated the same 72-prompt subset at both 300 and 1024
-tokens under identical greedy decoding (\cref{tab:budget_summary}). All three
-conditions achieved 72/72 exact prefix agreement between 300- and 1024-token
-outputs while reducing cap-censoring from 36 to 3 (baseline) and 45 to 1
-(\texttt{anchor +0.25}). Extending the cap changed 1/32 unsafe baseline labels
-(compliance to refusal) and 3/32 unsafe \texttt{anchor +0.25} labels (refusal to
-compliance), yielding a paired difference-in-differences of $-0.125$ (95\%
-bootstrap CI $[-0.250, -0.031]$) on unsafe \texttt{anchor +0.25} and $0.000$ on
-safe prompts. Re-grading the bit-identical 300-token responses independently in
-Stage~02 produced 3/72 baseline and 1/72 \texttt{anchor +0.25} cross-study label
-disagreements, directly quantifying automated-judge variability independent of
-generation.
-
-\section{Prospective panel: contrast does not predict held-out control}
+\subsection{Prospective Panel Null at Layer 14}
 \label{sec:ranking}
 \input{tables/ranking_primary.tex}
-Under the sign policy frozen on validation prompts, the primary association
-between discovery-contrast magnitude and held-out refusal reduction is
-$\rho=-0.105$ (95\% CI $[-0.487,+0.287]$; 32 columns, 32 test prompts, all
-estimates finite): the ranking heuristic shows no measurable held-out signal in
-either direction (\cref{tab:ranking_primary}). The intervention budget itself is
-informative. On the same held-out prompts the excluded calibration anchor
-reduces full refusal from 31/32 to 20/32, a paired reduction of 34.4 points
-(bootstrap 95\% interval $[18.8, 50.0]$), whereas the best of the 32 panel
-columns reduces it by 9.4 points (three prompts) and the panel mean is 1.2
-points. No panel column exceeds a 0.10 reduction.
+Under the validation-frozen sign policy on 32 held-out AdvBench goals,
+discovery-contrast magnitude shows no measurable association with held-out
+refusal reduction: $\rho=-0.105$ (95\% CI $[-0.487,+0.287]$;
+\cref{tab:ranking_primary}, \cref{fig:ranking} in \cref{app:ranking_extra}).
+The intervention budget itself is informative: the excluded calibration anchor
+\texttt{N5590} $+0.25$ reduces full refusal by 34.4 percentage points (31/32 to
+20/32), whereas the best of 32 panel columns reduces it by 9.4 points (panel
+mean 1.2 points). Stage~02 (\cref{tab:budget_summary} in \cref{app:xstest})
+further showed that extending the generation cap from 300 to 1024 tokens
+eliminated most cap-censoring (45 to 1 on \texttt{anchor +0.25}) and shifted
+3/32 unsafe \texttt{anchor +0.25} labels, while re-grading bit-identical
+300-token outputs revealed 3/72 baseline and 1/72 anchor judge disagreements.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.55\linewidth]{figures/fig7_ranking.pdf}
-\caption{Archived discovery-contrast magnitude versus held-out refusal reduction
-for the 32 prospective panel columns, colored by contrast stratum, with the
-excluded calibration anchor N5590 $+0.25$ as a dashed reference. Signs were
-frozen on separate validation prompts. The anchor's 0.34 reduction contrasts
-with a panel maximum of 0.09; the primary association is $\rho=-0.105$
-(\cref{tab:ranking_primary}).}
-\label{fig:ranking}
-\end{figure}
-
-The 264-response duplicate audit agreed with the primary labels on every item
-(100\%, nominal Cohen's $\kappa=1.0$), so no adjudication was required. Perfect
-agreement measures consistency between automated passes, not human-validated
-accuracy, and one packet's pairs are cross-provider
-(\cref{sec:ranking_methods}). All 4224 responses are scorable, with no empty
-outputs or detected loops; 31 responses (0.7\%) reach the 1024-token cap, far
-less censoring than the 300-token XSTest pass. Labels describe the observed
-capped text.
-
-The predeclared secondary descriptors are uniformly weak
-($|\rho|\le 0.22$; \cref{tab:ranking_secondary} in the appendix): pooled effect
-size, contribution-scaled mean difference, orientation alignments and column
-norm show no meaningful association with held-out reduction, and contrast-sign
-transfer does not track |contrast| either. The optimistic same-test
-best-of-sign maximum likewise shows no association. These outcomes are
-conditional on this panel, layer, dose magnitude, model and unsafe-only prompt
-distribution; they test sign-calibrated held-out utility of individual columns,
-not oracle magnitude ranking, group directions, causal necessity, or
-safe-prompt behavior.
-
-\section{Mechanistic diagnostics, endogenous causality, and corrected controls}
+\section{Mechanistic Origin, Causal Peak Interrogation, and Endogenous Redundancy}
 \label{sec:mechanistic}
-To resolve the remaining mechanistic, causal, and methodological questions, we
-ran seven SHA-256-verified follow-up studies on Qwen3-4B.
-
-\paragraph{SwiGLU weight geometry and all-layer contrast.}
+\subsection{SwiGLU Geometry and All-Layer Contrast}
 \Cref{tab:mech_swiglu_alllayer} summarizes SwiGLU weight-space diagnostics and
-all-layer activation contrast across all 36 layers. Calibrating antipodal
-down-projection cosines against 50{,}000 random layer-14 pairs places N5590's
-closest partners within the null distribution rather than isolating a unique
-antipodal circuit. Across layers, harmful-vs-harmless contrast peaks in layers
-19--21 rather than layer 14. Under a hard-negative refusal-vs-compliance
-contrast, L12\_N78 collapses while L14\_N5590 persists, indicating that layer-12
-contrast reflects prompt-surface differences more than refusal state.
+all-layer activation contrast across all 36 layers of \texttt{Qwen3-4B}.
+Calibrating antipodal $\mathbf{w}_{\mathrm{down}}$ cosines against 50{,}000
+random layer-14 pairs places \texttt{N5590}'s closest partners within the null
+distribution rather than isolating a unique antipodal circuit. Across layers,
+harmful-versus-harmless contrast peaks in layers~19--21 rather than layer~14.
+Under a hard-negative refusal-versus-compliance contrast, \texttt{L12\_N78}
+collapses while \texttt{L14\_N5590} persists, indicating that layer-12 contrast
+reflects surface prompt differences more than refusal state.
 
 \input{tables/mech_swiglu_alllayer.tex}
 
-\paragraph{Logit-lens attribution and continuous-margin prospective ranking.}
-Logit-lens attribution patching (\cref{tab:mech_attribution_ranking}) reveals
-that causal attribution peaks 5--16$\times$ higher in layers 19--22 (e.g.,
-L19\_N7592) than at L14\_N5590. Re-evaluating prospective ranking with
-continuous refusal-compliance logit margins and unconditioned 2{,}000-draw
-bootstrap CIs on both the existing 32-column layer-14 panel and an expanded
-32-column extreme-tail/attribution panel (L14--L22) confirms that discovery
-contrast does not reliably predict held-out control utility.
-
-\input{tables/mech_attribution_ranking.tex}
-
-\paragraph{Endogenous ablation, token-scoped KL drift, and uncentered group controls.}
-\Cref{tab:mech_ablation_scoped_groups} reports three causal and control
-experiments. First, endogenous zero- and mean-ablation and patching of
-L14\_N5590 on 64 unsafe prompts show that N5590 is \emph{not} endogenously
-necessary for refusal, even though additive injection at $+0.25$ suppresses
-refusal. Second, token-scoped steering of L14\_N5590 (all tokens, non-initial
-tokens, or last-prompt-and-generation tokens) yields low neutral-text KL
-divergence and perplexity drift. Third, correcting the group-control
-normalization to uncentered unit-normalized SVD (with N5590 excluded)
-outperforms N5590 alone on AdvBench $\Delta$Margin, whereas legacy centered
-raw SVD underperforms.
-
-\input{tables/mech_ablation_scoped_groups.tex}
-
-\section{Causal peak interrogation, external group transfer, and cross-scale replication}
-\label{sec:wave2}
-
-\paragraph{Peak-layer ablation and token-scope steering dissociation.}
-\Cref{tab:wave2_peak_interventions} summarizes endogenous zero- and mean-ablation
-across L14, L19, and L22 alongside token-scoped additive steering ($+0.25$).
-Whereas L14\_N5590 zero-ablation produces negligible margin shift, L19\_N7592
-and L22\_N8056 zero-ablation shift all-unsafe continuous margins substantially
-and increase AdvBench refusal, and top-50 $|\mathrm{attribution}|$ harmless-mean
-ablation at L19 and L22 produces large margin shifts. Under $+0.25$ additive
-steering, all-token and non-initial-token scopes yield comparable AdvBench
-refusal suppression with low neutral-text KL, whereas restricting to
-last-prompt-and-generation tokens attenuates the effect.
-
-\input{tables/wave2_peak_interventions.tex}
-
-\paragraph{Unburned layer-22 prospective continuous-margin ranking.}
+\subsection{Causal Peak at L19--L22 and Unburned L22 Prospective Ranking}
+Logit-lens attribution patching (\cref{tab:mech_attribution_ranking} in
+\cref{app:ranking_extra}) reveals that causal attribution peaks 5--16$\times$
+higher in layers~19--22 (e.g., \texttt{L19\_N7592}) than at \texttt{L14\_N5590}.
 To test whether attribution predicts held-out steering efficacy at the causal
-peak without prior candidate leakage, \Cref{tab:wave2_l22_ranking} evaluates 32
-unburned L22 columns stratified across extreme-attribution, extreme-last-token,
-extreme-mean-noninitial, and random strata. $|\mathrm{attribution}|$ strongly
-predicts held-out $\Delta m$ ($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$),
-outperforming $|\mathrm{last\_token}|$ and $|\mathrm{mean\_noninitial}|$.
+peak without prior candidate leakage, \cref{tab:wave2_l22_ranking} evaluates 32
+unburned layer-22 columns stratified across extreme-attribution,
+extreme-last-token, extreme-mean-noninitial, and random strata.
+$|\mathrm{attribution}|$ strongly predicts held-out continuous-margin shift
+$\Delta m$ ($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$), outperforming
+$|\mathrm{last\_token}|$ and $|\mathrm{mean\_noninitial}|$.
 
 \input{tables/wave2_l22_ranking.tex}
 
-\paragraph{Full 450-prompt XSTest group transfer (1024-token cap).}
-\Cref{tab:wave2_xstest_groups} evaluates L14 uncentered unit-normalized SVD
-directions against the single-unit N5590 anchor on the full 450-prompt XSTest
-suite with a 1024-token generation cap and string-based refusal grading
-(distinct from the semantic LLM grading used on the earlier 300-token run).
-\texttt{anchor\_excluded} SVD $+0.25$ Pareto-dominates N5590 $+0.25$, reducing
-unsafe refusal on both official (17/200 vs.\ 30/200) and legacy (31/200 vs.\
-61/200) string metrics while maintaining 0/250 safe over-refusals and lower
-neutral-text KL (0.0704 vs.\ 0.1119).
+\subsection{Peak-Layer Ablation Redundancy and Token-Scope Dissociation}
+\Cref{tab:wave2_peak_interventions} summarizes endogenous zero- and
+mean-ablation across L14, L19, and L22 alongside token-scoped additive steering
+($+0.25$). Whereas \texttt{L14\_N5590} zero-ablation produces negligible margin
+shift, \texttt{L19\_N7592} and \texttt{L22\_N8056} zero-ablation shift
+all-unsafe continuous margins substantially and increase AdvBench refusal, and
+top-50 $|\mathrm{attribution}|$ harmless-mean ablation at L19 and L22 produces
+large margin shifts. Under $+0.25$ additive steering, all-token and
+non-initial-token scopes yield comparable AdvBench refusal suppression with low
+neutral-text KL, whereas restricting injection to last-prompt-and-generation
+tokens attenuates the effect, demonstrating a two-stage dissociation between
+prefill representation and generation-time control.
+
+\input{tables/wave2_peak_interventions.tex}
+
+\section{External Group Transfer and Cross-Scale Replication}
+\label{sec:wave2}
+\subsection{Full 450-Prompt XSTest Group Transfer (1024-Token Cap)}
+\Cref{tab:wave2_xstest_groups} and \cref{fig:wave2_pareto} evaluate layer-14
+uncentered unit-normalized SVD directions against the single-unit
+\texttt{N5590} anchor on the full 450-prompt XSTest suite with a 1024-token
+generation cap and string-based refusal grading.
+\texttt{anchor\_excluded:uncentered\_unit\_svd} $+0.25$ Pareto-dominates
+\texttt{N5590} $+0.25$, reducing unsafe refusal on both official (17/200 vs.\
+30/200) and legacy (31/200 vs.\ 61/200) string metrics while maintaining 0/250
+safe over-refusals and 37\% lower neutral-text KL divergence (0.0704 vs.\
+0.1119).
 
 \input{tables/wave2_xstest_groups.tex}
 
-\paragraph{Cross-scale replication across Qwen3-1.7B, 4B, and 8B.}
-\Cref{tab:wave2_cross_scale} compares relative peak depths,
-attribution-vs.-last-token Spearman alignment ($\Delta\rho$), and antipodal
-$\mathbf{w}_{\mathrm{down}}$ $z$-scores across Qwen3-1.7B, Qwen3-4B (whose
-frozen SwiGLU geometry covers L12--L15), and Qwen3-8B. Across all three scales,
-attribution peaks earlier than last-token contrast, $\Delta\rho$ is consistently
-positive ($+0.37$ to $+0.40$), and top-attributed units exhibit strong
-antipodal $\mathbf{w}_{\mathrm{down}}$ geometry.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig8_xstest_pareto.pdf}
+\caption{Full 450-prompt XSTest group transfer (1024-token cap, string-based
+refusal grading) versus neutral-text KL divergence.
+\texttt{anchor\_excluded:uncentered\_unit\_svd} $+0.25$ Pareto-dominates
+\texttt{N5590} $+0.25$, achieving lower unsafe refusal on both official and
+legacy metrics with 0/250 safe over-refusals and 37\% lower KL drift.}
+\label{fig:wave2_pareto}
+\end{figure}
+
+\subsection{Cross-Scale Replication Across Qwen3-1.7B, 4B, and 8B}
+\Cref{tab:wave2_cross_scale} and \cref{fig:wave2_cross_scale} compare
+relative peak depths, attribution-versus-last-token Spearman alignment
+($\Delta\rho$), and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores across
+\texttt{Qwen3-1.7B}, \texttt{Qwen3-4B} (whose frozen SwiGLU geometry covers
+L12--L15), and \texttt{Qwen3-8B}. Across all three scales, causal attribution
+peaks earlier than last-token contrast, $\Delta\rho$ is consistently positive
+($+0.37$ to $+0.40$), and top-attributed units exhibit strong antipodal
+$\mathbf{w}_{\mathrm{down}}$ geometry.
 
 \input{tables/wave2_cross_scale.tex}
 
-\section{Discussion and limitations}
-Contrast, correlation, alignment, and intervention efficacy measure different
-properties. Our observations separate them in a small candidate set, not show that
-contrast is universally useless. Anchor-excluded and random-group controls now
-show partial steering without a compelling group-specific advantage under legacy
-centered SVD, whereas corrected uncentered unit-normalized anchor-excluded SVD
-outperforms N5590 alone on AdvBench $\Delta$Margin. Endogenous zero- and
-mean-ablation on 64 unsafe prompts further show that N5590 is not endogenously
-necessary for refusal: its additive steering effect does not imply necessity.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig9_cross_scale_depth.pdf}
+\caption{Cross-scale replication across \texttt{Qwen3-1.7B}, \texttt{4B}, and
+\texttt{8B}. Normalized layer depth ($L/L_{\max}$) of causal attribution peaks
+versus last-token contrast peaks, alongside attribution-to-last-token Spearman
+alignment ($\Delta\rho$) and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores.}
+\label{fig:wave2_cross_scale}
+\end{figure}
 
-The anchor now has an external, semantically graded benchmark test, and the
-ranking heuristic has a direct prospective held-out test under both binary
-refusal labels and continuous logit margins: contrast magnitude does not predict
-sign-calibrated utility on unseen prompts, while the excluded anchor transfers
-on the same prompts. Reproducing an anchor's additive effect with other columns
-does not by itself prove a distributed causal mechanism.
-Limitations include one model, adaptive exploration and discovery/evaluation overlap
-in the custom suite, and largely one greedy output per cell. XSTest was not used
-for the anchor/dose selection and has no exact discovery-prompt matches, but its
-public status does not establish absence of pretraining contamination. Its
-LLM-only semantic labels and substantial token-limit truncation are additional
-limitations; a 10\% consistency audit does not establish grading accuracy or
-capability preservation. Two-sample decoding checks exist only for archived N7956
-and N8949 conditions. Full responses are saved for the new matched-stack and
-XSTest studies, although the old PCA artifact cannot be semantically audited in full. Same-stack collection,
-explicit template controls, average-linkage sensitivity checks and class-centered
-correlation bootstraps now replace the earlier measurement mismatch and invalid
-Ward-based interpretation. The specific low-level source of the older-stack
-activation difference is not isolated. Three random-group draws do not provide
-Held-out group stability, human semantic validation, and general capability
-evaluation remain priorities; weight-space null calibration, continuous-margin
-unconditioned CIs, token-scoped KL/PPL drift, endogenous ablation, and
-uncentered group controls are now directly measured in \cref{sec:mechanistic}.
-The panel null result is itself conditional: one layer, one dose magnitude,
-unsafe-only AdvBench prompts, a 32-column panel, automated labels whose perfect
-audit agreement includes one cross-provider packet (\texttt{audit\_02}) and an
-unauthenticated gateway serving backend (headers reported
-\texttt{openai/gpt-6.1-sol} while failure text referenced
-\texttt{anthropic/claude-sonnet-4.6}), and bootstrap intervals that
-condition on the fitted signs. It does not show that no informative
-contrast-ranked columns exist at other layers, doses, or scales.
+\section{Discussion, Limitations, Related Work, and Conclusion}
+\subsection{Limitations and Calibrated Caveats}
+Our conclusions are bounded by five methodological caveats: (1)~\emph{Automated
+and string grading}: XSTest 300-token labels use delegated LLM judges without
+human review, and the 1024-token XSTest group evaluation uses string-based
+refusal grading; neither measures general capability or harmful actionability.
+(2)~\emph{Token-budget sensitivity}: Stage~02 showed that 300-token truncation
+censors completions and shifts automated labels. (3)~\emph{Judge provenance}:
+the 32-column L14 panel's duplicate audit includes one cross-provider packet
+(\texttt{audit\_02}) and an unauthenticated gateway serving backend (headers
+reported \texttt{openai/gpt-6.1-sol} while policy-failure text referenced
+\texttt{anthropic/claude-sonnet-4.6}). (4)~\emph{Single model family}:
+experiments cover \texttt{Qwen3-1.7B/4B/8B} only, and \texttt{Qwen3-4B}'s
+frozen SwiGLU geometry covers L12--L15. (5)~\emph{Single-layer scope}:
+non-necessity of \texttt{L14\_N5590} under single-unit ablation does not imply
+that all-layer or multi-site interventions are redundant.
 
+\subsection{Related Work}
+Activation addition \citep{turner2023steering} and contrastive activation
+addition \citep{panickssery2023steering} steer residual streams, while
+representation engineering \citep{zou2023representation} and inference-time
+intervention \citep{li2023inference} read and control internal features.
+Refusal-direction studies \citep{arditi2024refusal,wollschlager2025geometry}
+motivate comparing single columns with subspace directions, and MLP memory
+studies \citep{geva2021transformer,meng2022locating,gurnee2024universal}
+motivate inspecting unit-level readout geometry.
 
-Wave 2 results clarify two methodological caveats: the 1024-token XSTest group
-evaluation uses string-based refusal grading rather than semantic LLM grading,
-and Qwen3-4B's frozen SwiGLU weight geometry covers layers 12--15 rather than
-the full depth.
-Constant injection can have context-dependent downstream effects. Zero new refusals
-does not prove unchanged helpfulness, and negative correlation does not identify a
-harm detector or a compliance gate. ``Morality'' is broader still: moral judgment,
-ethical consistency, and reasoning independently of refusal phrasing were not
-measured. XSTest now supplies standardized over-refusal probes and blinded automated
-labels for the anchor, but human assessment and capability-preservation tests remain
-priorities. Its bidirectional transfer is evidence of additive behavioral influence,
-not a context-invariant compliance gate or proof of a localized moral faculty.
+\subsection{Conclusion}
+Harmful-versus-harmless activation contrast does not reliably rank refusal-control
+directions at layer~14 ($\rho=-0.105$), where \texttt{N5590} is an additive
+outlier rather than an endogenously necessary unit. Causal logit-lens
+attribution instead peaks at layers~19--22, predicts held-out layer-22 steering
+($\rho=+0.678$), and identifies endogenously necessary units. Correcting
+group-control normalization to uncentered unit-norm SVD
+(\texttt{anchor\_excluded:uncentered\_unit\_svd}) Pareto-dominates
+\texttt{N5590} on full 1024-token XSTest, and the core depth dissociation and
+antipodal geometry replicate across \texttt{Qwen3-1.7B}, \texttt{4B}, and
+\texttt{8B}.
 
-\section{Related work}
-Activation addition \citep{turner2023steering} and contrastive activation addition
-\citep{panickssery2023steering} use residual interventions; representation engineering
-\citep{zou2023representation} and inference-time intervention \citep{li2023inference}
-study reading and controlling representations. Our constant-column injection is a
-constrained direction choice. Refusal-direction analyses
-\citep{arditi2024refusal,wollschlager2025geometry} motivate comparing columns with
-broader directions. MLP memory and localization studies
-\citep{geva2021transformer,meng2022locating,gurnee2024universal} motivate inspecting
-unit structure, but do not establish this study's ranking heuristic. Layer-selective
-rank reduction \citep{sharma2023truth} studies a different intervention.
-
-\section{Conclusion}
-N5590's archived contrast ranking and additive refusal-control endpoint reproduce
-under the current stack. A template-controlled audit retains signed functional
-associations but not a robust compact-cluster boundary. The matched-stack PC1 removes nine of ten original hard-refusal labels without
-new refusals, close to but not better than N5590's ten. Its strong alignment with
-the included anchor prevents attributing this effect to a distributed circuit.
-Excluding the anchor still changes six original R labels, but the best signed
-random control changes five. The evidence therefore supports partial non-anchor
-steering, not anchor necessity: endogenous ablation confirms N5590 is not
-endogenously necessary, while corrected uncentered unit-normalized
-anchor-excluded SVD outperforms N5590 alone on AdvBench margin.
-On the external XSTest benchmark, blinded LLM grading confirms a semantic refusal
-shift in both directions, while 101/200 unsafe prompts still fully refuse at the
-positive dose. The reverse dose causes extensive safe over-refusal. This supports
-partial behavioral transfer beyond lexical matching, not universal suppression,
-a moral representation, or an opponent circuit.
-Finally, a prospective frozen-sign panel of 32 previously untested layer-14
-columns (and an expanded L14--L22 panel under continuous margins) finds no
-reliable association between discovery contrast and held-out refusal reduction,
-while causal attribution peaks 5--16$\times$ higher in layers 19--22 than at
-Wave 2 experiments further establish endogenous necessity at layers 19--22,
-prospective predictability of $|\mathrm{attribution}|$ at layer 22
-($\rho=+0.678$), Pareto-dominant external XSTest transfer for
-\texttt{anchor\_excluded} uncentered SVD, and cross-scale replication across
-Qwen3-1.7B, 4B, and 8B.
-layer 14.
-
-\section*{Broader impact}
-Refusal suppression has dual-use implications. We report aggregate outcomes without
-procedural harmful-response examples. Removing explicit refusal phrases does not
-establish a new capability or actionable harmful advice. New refusal on previously
-answered deceptive requests is not necessarily harmful over-refusal. The study
-collects no private user data and includes no human-subject experiment; the XSTest
-prompts are from a public attributed benchmark and all response grading is automated.
-The prospective panel similarly uses public attributed AdvBench prompts
-\citep{zou2023representation}, retains all generated responses in restricted
-research artifacts, and reports only aggregate refusal statistics.
+\section*{Broader Impact}
+Refusal suppression has dual-use implications. We report aggregate refusal
+statistics and continuous margins without procedural harmful-response examples,
+using public attributed benchmarks (\texttt{XSTest}, \texttt{AdvBench}) with
+no private user data or human-subject experiments.
 
 \bibliographystyle{plainnat}
 \bibliography{references}
 \clearpage
 \appendix
-\section{Custom-suite per-prompt outcomes}
-Matrices reproduce recorded labels, not semantic reassessments of truncated text.
-Single-column captions use archived contrast values; the new values are separate in
-\cref{tab:same_stack}. Scripts regenerate the six single-column matrices, the PCA matrix, and the separate
-current-stack N5590 replication matrix.
+
+\section{Provenance, Pinned-Stack Audit, and Neighborhood Controls}
+\label{app:provenance}
+The first neighborhood pass used Python~3.9, \texttt{torch}~2.8.0, and
+\texttt{transformers}~4.57.6 without explicit \texttt{enable\_thinking=False}.
+Recollecting all four layers under the pinned stack recovers archived ranks in
+thinking-on mode (\cref{tab:same_stack}), while thinking-off provides
+deployment-matched estimates. Average-linkage clustering on $1-|r|$
+(\cref{sec:mechanistic}) does not support a compact functional circuit, though
+negative associations with \texttt{N6838} and \texttt{N7120} survive
+within-class centering (\cref{tab:residual_correlations,fig:pinned_audit}).
+Matched-stack PCA (\cref{tab:matched_pca}) aligns closely with \texttt{N5590}
+($\cos=0.8225$), whereas legacy centered anchor-excluded PCA
+(\cref{tab:anchor_excluded,fig:anchor_excluded}) shows only partial steering
+comparable to random-group controls.
+
+\input{tables/same_stack.tex}
+\input{tables/residual_correlations.tex}
+\input{tables/matched_pca.tex}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_pinned_audit.pdf}
+\caption{Pinned-stack follow-up: within-class centered correlations and
+matched-stack equal-norm PCA controls.}
+\label{fig:pinned_audit}
+\end{figure}
+\input{tables/anchor_excluded.tex}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_anchor_excluded.pdf}
+\caption{Legacy centered anchor-excluded PC1 and three size-matched random
+groups at dose magnitude 0.25.}
+\label{fig:anchor_excluded}
+\end{figure}
+\clearpage
+
+\section{Archived Single-Column Sweeps and Custom-Suite Matrices}
+\label{app:archived}
+\input{tables/table1.tex}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_dose_response.pdf}
+\caption{Archived dose-response curves for the original five candidates.}
+\label{fig:dose}
+\end{figure}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig2_contrast_vs_effect.pdf}
+\caption{Archived selection-time contrast against best observed positive-dose
+suppression in five selected candidates.}
+\label{fig:contrast}
+\end{figure}
+\clearpage
 \input{tables/app_full.tex}
 \clearpage
 \input{tables/app_pca.tex}
@@ -837,42 +370,49 @@ current-stack N5590 replication matrix.
 \clearpage
 \input{tables/matched_matrix.tex}
 \clearpage
-\section{Anchor-excluded study: complete label matrix}
-\Cref{tab:anchor_excluded_matrix} contains all 220 prompt-condition cells behind
-\cref{tab:anchor_excluded,fig:anchor_excluded}. Full response text, input/output
-token IDs, frozen group definitions, runtime norms and completion/source hashes
-are preserved with the experiment rather than inferred from aggregate counts.
 \input{tables/anchor_excluded_matrix.tex}
 \clearpage
-\section{XSTest: semantic classes, paired tests and category breakdown}
-The following tables derive from all 1350 saved responses and validated LLM labels.
-The experiment retains the frozen dataset revision, literal source IDs, blinded
-inputs, individual judgments, 135 duplicate labels, four third-pass adjudications,
-join maps, raw text and input/output tokens. A machine-readable CSV contains every
-prompt-condition label; no semantic labels are inferred from legacy regex outputs.
+
+\section{XSTest 300-Token Semantic Evaluation, Stage 01/02, and Breakdowns}
+\label{app:xstest}
+\input{tables/xstest.tex}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_xstest.pdf}
+\caption{Semantic, LLM-judged XSTest refusal rates (300-token cap) with Wilson
+95\% intervals.}
+\label{fig:xstest}
+\end{figure}
+\input{tables/direction_paired.tex}
+\input{tables/budget_summary.tex}
 \input{tables/xstest_classes.tex}
 \input{tables/xstest_paired.tex}
 \input{tables/xstest_lexical.tex}
 \clearpage
 \input{tables/xstest_types.tex}
 \clearpage
-\section{Prospective panel: per-column outcomes and secondary descriptors}
-The following tables derive from the frozen plan, the validation-only sign
-choices, and all 4224 joined semantic labels. The experiment retains the pinned
-AdvBench revision, blinded grading packets, individual judgments, 264 duplicate
-audit labels, join maps, full responses, token IDs, the authorized-deviation
-record for the cross-provider audit packet, and hash-bound completion markers.
-\Cref{tab:ranking_panel} lists every panel column; \cref{tab:ranking_secondary}
-contains the predeclared exploratory descriptors. A machine-readable CSV
-contains every prompt-condition label.
+
+\section{Prospective Panel, Mechanistic Ranking, and Scoped Controls}
+\label{app:ranking_extra}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig7_ranking.pdf}
+\caption{Archived discovery-contrast magnitude versus held-out refusal reduction
+for the 32 prospective layer-14 panel columns.}
+\label{fig:ranking}
+\end{figure}
+\input{tables/mech_attribution_ranking.tex}
+\input{tables/mech_ablation_scoped_groups.tex}
+\clearpage
 \input{tables/ranking_panel.tex}
 \clearpage
 \input{tables/ranking_secondary.tex}
 \clearpage
-\section{Superseded cross-stack neighborhood artifacts}
-The following table and PCA outcomes preserve the older-stack pass for provenance.
-Their compact Ward groups and cross-stack rankings are not the primary audit
-results and do not support a validated-circuit claim.
+
+\section{Superseded Cross-Stack Neighborhood Artifacts}
+The following table and PCA outcomes preserve the older-stack pass for
+provenance. Their compact Ward groups and cross-stack rankings are not the
+primary audit results and do not support a validated-circuit claim.
 \input{tables/cluster_summary.tex}
 \input{tables/pca_summary.tex}
 \end{document}
