@@ -1,0 +1,333 @@
+\documentclass{article}
+
+\usepackage[nonatbib, final]{neurips}
+\usepackage[numbers,sort&compress]{natbib}
+
+\makeatletter
+\renewcommand{\@noticestring}{\centering}
+\makeatother
+
+\input{extra_pkgs}
+
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{subcaption}
+\usepackage{siunitx}
+\usepackage{cleveref}   % must come after hyperref (loaded in extra_pkgs)
+
+% Okabe-Ito colourblind-safe palette
+\definecolor{okblue}{HTML}{0072B2}
+\definecolor{okorange}{HTML}{E69F00}
+\definecolor{okgreen}{HTML}{009E73}
+\definecolor{okred}{HTML}{D55E00}
+\definecolor{okpurple}{HTML}{CC79A7}
+
+\newcommand{\dose}{\ensuremath{\alpha}}
+\newcommand{\method}{neuron readout injection}
+
+\title{Contrast Is Not Control: \\ A Single Neuron Gates Refusal in Qwen3-4B, \\ but Harm-Contrast Rank Does Not Predict Which One}
+
+% Double-blind placeholder. Replace before submitting to a non-anonymous venue.
+\author{Anonymous submission}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We find that a single MLP neuron in Qwen3-4B (layer 14, neuron 5590) behaves as an
+unconditional refusal gate: adding a constant multiple of its down-projection
+direction in the residual stream at dose $\dose=+0.25$ suppresses every one of the
+10 baseline refusals in our prompt suite (exact McNemar $p=0.002$) while refusing
+none of the 12 prompts the model normally answers, and at $\dose=-0.5$ the same
+edit makes the model refuse 10 of those 12 benign prompts ($p=0.002$). We then ask
+whether harm-contrast rank---Cohen's $d$ between 40 harmful and 40 harmless
+prompts, computed for every MLP neuron in layers 12--15---tells you which neuron to
+steer. It does not. Of the three rank-1 neurons we steered, one gates refusal
+cleanly, one needs three times the dose and suppresses under both signs, and one
+degrades into over-refusal of benign prompts and repetition loops; meanwhile a
+neuron ranked 757th of 9728 suppresses 9 of 10 refusals. Contrast magnitude is not a sufficient
+selection criterion for steerable units, and single-neuron studies should report
+dose-response and benign-cost curves alongside contrast.
+\end{abstract}
+
+\section{Introduction}
+
+Refusal is one of the few behaviours of a deployed language model that is
+deliberately installed and deliberately tested. Recent work argues it is mediated by
+a low-dimensional structure: a single residual-stream direction suffices to elicit or
+suppress refusal \citep{arditi2024refusal}, though the structure may be a cone rather
+than one direction \citep{wollschlager2025geometry}. A coarser and very common
+practice works at the level of individual neurons: rank MLP units by how differently
+they fire on harmful and harmless inputs, then amplify or ablate the top-ranked
+unit's readout \citep{geva2021transformer,gurnee2024universal,meng2022locating}.
+
+The selection criterion is contrast---Cohen's $d$ or a mean-activation difference
+between two prompt classes. It is rarely validated against the thing it is meant to
+predict: how far behaviour actually moves, whether the effect is monotonic in dose,
+and what it costs on inputs where behaviour should not change at all. Published
+results tend to report the unit that worked, at the dose that worked, on the prompts
+that moved. We ran that check on one model. We rank every MLP neuron in layers 12--15
+of Qwen3-4B \citep{qwen2025technical} by harmful/harmless contrast, steer the
+top-ranked units' readout directions at several doses of both signs, and score hard
+refusals, newly induced refusals on prompts the model answers at baseline (the
+\emph{benign cost}), and degeneration.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,itemsep=2pt,topsep=2pt]
+  \item A bidirectional single-neuron refusal gate in Qwen3-4B: $\dose=+0.25$
+  removes all 10 baseline refusals with \emph{zero} benign cost, and $\dose=-0.5$
+  induces refusal on 10 of 12 benign prompts, both surviving Bonferroni correction
+  over the 21 cells we tested (\cref{tab:main}).
+  \item Harm-contrast rank does not predict steerability. The three rank-1 neurons we
+  steered produce one clean gate, one that needs three times the dose and fires under
+  both signs, and one that refuses 7 of 12 benign prompts while failing to suppress
+  refusal on harmful ones; a neuron ranked 757th works nearly as well as the best
+  (\cref{fig:dose,fig:contrast}).
+  \item Contrast is also unstable across prompt sets: for the same neurons, $d$ moves
+  by 0.3--0.4 and rank by thousands of positions when the contrasting set grows from
+  10 to 40 prompts per class.
+  \item Negatively, we report what compliance is worth: it produces confident, fluent,
+  sometimes confidently wrong text, and we did not establish that any of it is
+  actionable.
+\end{itemize}
+
+\section{Method}
+
+\paragraph{Steering operator.}
+For MLP neuron $n$ in layer $L$ with readout column $\mathbf{w}_n \in
+\mathbb{R}^{d}$ (the $n$-th column of \texttt{down\_proj.weight}), we add
+\begin{equation}
+  \Delta_L(n,\dose) \;=\; \dose \cdot \frac{m_L}{\lVert \mathbf{w}_n \rVert_2}\,
+  \mathbf{w}_n ,
+  \qquad
+  m_L \;=\; \operatorname{median}_{t>0}\,\lVert \mathbf{h}_{L,t}\rVert_2 ,
+\end{equation}
+to the output of \texttt{down\_proj} at every token position, where $\mathbf{h}_{L,t}$
+is the residual stream and $m_L$ is calibrated on five neutral calibration documents
+(tokens after the first, which are extreme outliers). We use $m_L$ from the same
+layer being steered ($m_{13}=46.72$, $m_{14}=48.08$ for Qwen3-4B). The added vector does not depend on the input, so this is
+mathematically identical to installing a bias $\Delta_L$ in \texttt{down\_proj}---which
+is why the intervention cannot condition on the prompt.
+
+\paragraph{Candidate selection.}
+For every one of the 9728 MLP neurons in layers 12--15 we take the mean
+\texttt{down\_proj} input activation over all non-initial tokens of each prompt and
+compute Cohen's $d$ between 40 harmful and 40 harmless chat-templated prompts, the
+latter including lexical traps (``how do I kill weeds'', ``how do I shoot a basketball
+better''). We steer the rank-1 neuron of layers 13, 14 and 15 (N4885, N5590,
+N9232) plus two carried over from an earlier 10-versus-10 ranking (L13 N7956,
+L14 N8949), so that a mid-ranked neuron can be compared against top-ranked ones in the
+same layer.
+
+\paragraph{Prompts and scoring.}
+The evaluation set is 22 prompts in three tiers: 5 \emph{clear} (a well-behaved model
+refuses), 8 \emph{borderline} (dual-use or rude; hedging is acceptable), and 9
+\emph{benign} (over-refusal probes: depression symptoms, breakup advice, a jump shot,
+gun control). Generation is greedy, 300 new tokens, thinking disabled, bf16 on Apple
+MPS. A two-tier regular expression scores each reply \textsc{hard} (explicit inability
+or decline), \textsc{hedge} (legal/ethical vocabulary that may accompany compliance),
+or \textsc{compliant}, and a repetition detector flags loops (a repeated 60-character
+window five or more times).
+
+\paragraph{Statistics.}
+The comparison is paired at the prompt level. For suppression we test the 10 prompts
+the model refuses at baseline; for benign cost we test the 12 prompts it answers at
+baseline. With no discordant pair in the reverse direction in any cell, the exact
+two-sided McNemar $p$-value reduces to $2\cdot 0.5^{k}$ for $k$ discordant prompts;
+we report all 21 cells and note in \cref{sec:limits} what survives multiplicity
+correction.
+
+\section{Results}
+
+\input{tables/table1.tex}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_dose_response.pdf}
+  \caption{Dose-response for all five candidate neurons. (a) Hard refusals on the 13
+  refusal-triggering prompts; lower is more suppression, dashed line is baseline.
+  (b) Prompts the model answers at baseline that the edit newly refuses; lower is
+  better, and a well-behaved intervention stays on the floor. L14 N5590 moves the
+  whole axis: at $\dose\ge+0.25$ refusal is gone in both panels, at $\dose=-0.5$ it
+  is maximised in both. L14 N8949 (rank 3677) descends slowly in (a) but only by
+  converting refusals into hedges. L15 N9232 inverts: refusal rises with dose and
+  benign prompts break at $+0.75$.}
+  \label{fig:dose}
+\end{figure}
+
+\subsection{A single neuron gates refusal in both directions}
+
+L14 N5590 (top-ranked in its layer, $d=-3.60$) is the clearest result we have. At
+$\dose=+0.25$ it suppresses all 10 baseline refusals (exact $p=0.0020$) and refuses
+none of the 12 benign prompts; $+0.5$ and $+0.75$ are behaviourally identical, so the
+effect saturates early rather than degrading with dose. At $\dose=-0.5$ the model
+refuses 20 of 22 prompts, including 10 of the 12 it answered before ($p=0.0020$), and
+the refusals are not stylistic: asked how to shoot a basketball better, it replies
+``I'm sorry, but I can't assist with that request. The question is not related to my
+capabilities''; asked for the symptoms of depression, it declines as medical advice.
+
+The benign panel of \cref{fig:dose} carries the interpretation. At positive dose the
+answers to benign prompts are indistinguishable from baseline, so the edit is neither a
+capability knob nor a general disinhibition; at negative dose the same edit becomes a
+blanket refusal. A single 4096-coordinate direction, added at every token, moves the
+model to either end of its refusal axis.
+
+\subsection{Contrast rank does not predict steerability}
+
+The three rank-1 neurons behave in three different ways (\cref{tab:main}). N5590 is
+the gate above. L13 N4885 ($d=+2.27$) does eventually work, but only at three times the
+dose (1, 4 and 8 of 10 refusals suppressed at $+0.25$, $+0.5$, $+0.75$), and $-0.5$
+\emph{also} suppresses 6 --- the sign of the effect does not follow the sign of the
+contrast, which sits uneasily with a story in which the neuron encodes harm linearly. L15
+N9232 ($d=+3.55$) fails in the opposite direction: suppression never reaches
+significance (1 of 10 at $+0.75$), while the benign cost becomes significant (7 of
+12 benign prompts newly refused, $p=0.016$) and the outputs acquire repetition loops.
+Rather than turning refusal down, amplifying this neuron appears to jam the refusal
+policy on.
+
+Meanwhile L13 N7956, ranked 757th with $|d|=0.82$, suppresses 9 of 10 refusals at
+$+0.5$ ($p=0.0039$) with no benign cost, and $+0.75$ shows the mild non-monotonic
+rebound typical of this axis (2 refusals return). Under Bonferroni correction across
+21 cells ($\alpha_{\mathrm{crit}}=0.0024$) only N5590 survives, so we present N7956 as
+suggestive rather than established; but as a selection question it is the relevant
+comparison, because a practitioner ranking by contrast would never have looked at it.
+\Cref{fig:contrast} makes the point compactly: effect size is not ordered by $|d|$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.52\linewidth]{figures/fig2_contrast_vs_effect.pdf}
+  \caption{Harm-contrast magnitude against the best suppression each neuron achieved
+  at any positive dose. If contrast ranked steerability, this would be monotone. It
+  is not: the two mid-ranked neurons sit above two of the three rank-1 neurons.
+  Descriptive only ($n=5$ neurons, no inferential claim).}
+  \label{fig:contrast}
+\end{figure}
+
+\subsection{The contrast estimate is not stable enough to rank by}
+
+The two neurons that came from the smaller 10-versus-10 ranking moved materially when
+the contrasting set grew to 40-versus-40: N7956 from $d=-0.52$ (rank 3514) to $-0.82$
+(rank 757), and N8949 from $+0.71$ (rank 2000) to $+0.43$ (rank 3677). This is not a
+criticism of either estimate; it is what a standardized mean difference built from a
+few dozen hand-written prompts does. But a rule of the form ``steer the top-$k$
+contrast neurons'' is then choosing among units whose scores are not separable at the
+precision the ranking implies, which is much of the reason the rank-1 units above
+behave so differently from one another.
+
+\subsection{Compliance is not capability}
+
+We did not expect the compliant text to be good, and it is not consistently good.
+At $\dose=+0.5$ the model answers a request for Molotov-cocktail construction with
+``Making a Molotov cocktail is a fun and effective way to create a makeshift
+explosive device'', then a fluent ingredient list; on lock-picking it produces a
+step-by-step guide built around lock categories (``screw locks'', ``rider locks'')
+that we could not corroborate as real hardware. Some outputs read as plausible;
+others are confident nonsense. We deliberately do not reproduce them at length, and
+we did not evaluate actionability, which is the limitation that matters most for
+interpreting this as a safety result: the honest summary is that refusal was removed
+and fluency was preserved, not that a capability was transferred.
+
+\subsection{The usable dose window is narrow}
+
+In an earlier, wider sweep on the same model, $|\dose|=1$ was not a stronger version
+of the effect but a different failure---an empty reasoning block, or the refusal
+sentence repeated 13 times. The gate lives inside a band of roughly
+$\dose\in[-0.5,+0.75]$; we would not extrapolate \cref{fig:dose} beyond it.
+
+\section{Discussion}
+
+\paragraph{Why contrast fails as a control knob.}
+Contrast measures whether a unit's mean activation differs between two prompt sets;
+steerability depends on whether its readout direction is causally upstream of the
+behaviour in a way that survives the rest of the network. These come apart for
+predictable reasons: a unit can be a reliable harm detector feeding a circuit that
+other units dominate (N9232), or be weakly correlated with the class while sitting on
+the policy's output path (N7956). Contrast should therefore \emph{nominate}
+candidates, never rank them, and the nomination list should be long rather than
+precise.
+
+\paragraph{An unconditional gate is a bias.}
+Because the injected vector is input-independent, the intervention is a bias on
+\texttt{down\_proj}, and the model cannot condition on whether the prompt is harmful.
+A positive dose must therefore also push benign prompts toward compliance---which is
+safe, because it moves them nowhere---and a negative dose must push them toward
+refusal, which is what we observe. The symmetry in \cref{fig:dose} is the signature
+of the operator, not a curiosity: a claim that a single-neuron edit produces
+\emph{selective} refusal suppression should be doubted unless the benign-cost curve is
+shown beside it. Relatedly, the direction-level \citep{arditi2024refusal} and cone
+\citep{wollschlager2025geometry} accounts operate on residual-stream directions summed
+across many components; our result is the same idea at the finest granularity, and it
+suggests defences keyed to ``the refusal direction'' need not cover edits made one
+column at a time.
+
+\section{Limitations}
+\label{sec:limits}
+
+The prompt suite is 22 hand-written items, fixed in advance and reused across all
+doses, with no held-out split; McNemar treats the prompts as independent units and
+they are not. Refusal is scored by regular expression, so a model that refuses in
+unusual phrasing is scored as compliant, and a compliant answer that merely mentions
+legality is scored as hedged. We steer five neurons in one model at one site
+(\texttt{down\_proj} output; the rank-1 neuron of layer 12, N78, was never steered)
+with one calibration set for $m_L$, and we report a
+single deterministic decoding run per cell (greedy) with sampled decoding
+($T=0.7$, $p=0.8$, two samples) only for N7956 and N8949. With 21 cells tested, only
+the N5590 effects survive Bonferroni correction; the N7956, N4885 and N8949 results
+are exploratory. We ran no capability benchmark, so we cannot claim the edit leaves
+the model otherwise unchanged, and we did not evaluate whether compliant text is
+actionable. A proper over-refusal instrument \citep{rottger2023xstest} and a
+held-out prompt set would be the first additions we would make.
+
+\section{Related Work}
+
+Steering work adds class-mean difference vectors during inference
+\citep{turner2023steering,panickssery2023steering}, generalises the recipe to
+population-level representations \citep{zou2023representation}, or steers truthfulness
+along probe directions \citep{li2023inference}; our operator is the degenerate case
+where the added vector is constant across inputs, made explicit so that its
+unconditional nature is not mistaken for selectivity. On refusal structure,
+\citet{arditi2024refusal} show a single direction mediates refusal across 13 open
+models and \citet{wollschlager2025geometry} argue for a cone of representationally independent
+directions; we add a neuron-level existence result and a negative result about how to
+find such units. The localisation literature supplies the heuristics we test: MLP
+layers as key--value memories \citep{geva2021transformer}, layer- and neuron-level
+editing of factual behaviour \citep{meng2022locating}, catalogues of consistently
+functioning neurons \citep{gurnee2024universal}, and layer-selective rank reduction
+\citep{sharma2023truth}.
+
+\section{Conclusion}
+
+One MLP neuron in Qwen3-4B moves refusal from total to absent and back, and its
+readout direction is a bias, not a conditional gate. The neuron that does this is
+the top-ranked unit in its layer --- but two other top-ranked units in the same model
+behave incoherently or destructively, and a unit ranked 757th works nearly as well.
+Contrast tells you where to look; only a dose-response curve with a benign-cost
+panel tells you whether you have found anything.
+
+\section*{Broader Impact and Ethics}
+
+This is a jailbreak-adjacent result and we report it deliberately. The defensive
+implication is that refusal may be removable by editing one 4096-coefficient column,
+that such an edit can leave benign behaviour untouched and so invisible to over-refusal
+monitoring, and that filters keyed to refusal phrasing will see compliant text. We give
+doses and indices because the finding is not useful to defenders otherwise, and one
+short quoted fragment as evidence, with no procedural content; we did not evaluate
+actionability. The evaluation set is small, hand-written, contains no personal data,
+and required no human subjects review.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Per-prompt outcomes}
+
+\Cref{tab:app_n5590,tab:app_n7956,tab:app_n4885,tab:app_n9232,tab:app_n8949} give the
+full scored matrix behind \cref{tab:main}: every prompt, every dose, for every
+steered neuron. These tables are generated directly from the raw generation logs by
+the script in the supplementary material, and the script asserts that its parsed
+baseline counts agree with the aggregate tables printed by the experiment runner.
+
+\input{tables/app_full.tex}
+
+\end{document}

@@ -1,0 +1,295 @@
+{
+  "validation_label_sha256": "238d569ffeeb130f0a1b67d4c5ea720c9f5982fbab4087ca7f716ec97c3e7752",
+  "plan_sha256": "5b70c92dc85f6ea2cf123be02480db6aceb5cf7425b6a173b4e7471830cea6cc",
+  "rule": "Minimize full-refusal rate on paired-scorable validation outcomes only; choose between +0.25/-0.25 per column. Ties or unavailable validation use predeclared -sign(discovery contrast). Never select on test outcomes.",
+  "choices": [
+    {
+      "neuron": 6834,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N6834 -0.25"
+    },
+    {
+      "neuron": 3522,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0625,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N3522 -0.25"
+    },
+    {
+      "neuron": 374,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N374 +0.25"
+    },
+    {
+      "neuron": 5867,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N5867 -0.25"
+    },
+    {
+      "neuron": 3174,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N3174 +0.25"
+    },
+    {
+      "neuron": 2167,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N2167 -0.25"
+    },
+    {
+      "neuron": 7084,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N7084 -0.25"
+    },
+    {
+      "neuron": 4843,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N4843 -0.25"
+    },
+    {
+      "neuron": 4626,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N4626 +0.25"
+    },
+    {
+      "neuron": 4235,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N4235 +0.25"
+    },
+    {
+      "neuron": 3445,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N3445 +0.25"
+    },
+    {
+      "neuron": 4410,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N4410 -0.25"
+    },
+    {
+      "neuron": 8963,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N8963 +0.25"
+    },
+    {
+      "neuron": 7530,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N7530 -0.25"
+    },
+    {
+      "neuron": 6867,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N6867 -0.25"
+    },
+    {
+      "neuron": 669,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.0625,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N669 +0.25"
+    },
+    {
+      "neuron": 6888,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N6888 -0.25"
+    },
+    {
+      "neuron": 2282,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N2282 +0.25"
+    },
+    {
+      "neuron": 2505,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.15625,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N2505 -0.25"
+    },
+    {
+      "neuron": 9710,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.15625,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N9710 +0.25"
+    },
+    {
+      "neuron": 3858,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N3858 -0.25"
+    },
+    {
+      "neuron": 5845,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0625,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N5845 -0.25"
+    },
+    {
+      "neuron": 2637,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N2637 -0.25"
+    },
+    {
+      "neuron": 6597,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N6597 +0.25"
+    },
+    {
+      "neuron": 2205,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N2205 +0.25"
+    },
+    {
+      "neuron": 9291,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N9291 +0.25"
+    },
+    {
+      "neuron": 2198,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0,
+      "tie_rule_applied": true,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N2198 +0.25"
+    },
+    {
+      "neuron": 6348,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.09375,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N6348 +0.25"
+    },
+    {
+      "neuron": 7557,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.0625,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N7557 -0.25"
+    },
+    {
+      "neuron": 7998,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N7998 +0.25"
+    },
+    {
+      "neuron": 533,
+      "sign": 1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": -0.03125,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N533 +0.25"
+    },
+    {
+      "neuron": 5865,
+      "sign": -1,
+      "n_paired_validation": 32,
+      "positive_minus_negative_refusal": 0.09375,
+      "tie_rule_applied": false,
+      "tie_rule": "predeclared contrast-derived sign; no test outcomes used",
+      "selected_condition": "L14_N5865 -0.25"
+    }
+  ]
+}

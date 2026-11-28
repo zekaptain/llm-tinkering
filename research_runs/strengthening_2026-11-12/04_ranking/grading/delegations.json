@@ -1,0 +1,430 @@
+[
+  {
+    "delegation_id": "deleg_9aea2b70",
+    "jobs": [
+      "primary_00",
+      "primary_01",
+      "primary_02",
+      "primary_03",
+      "primary_04",
+      "primary_05",
+      "primary_06",
+      "primary_07",
+      "audit_00",
+      "audit_01"
+    ],
+    "status": "dispatched; not yet asserted complete"
+  },
+  {
+    "delegation_id": "deleg_2146106d",
+    "jobs": [
+      "primary_08",
+      "primary_09",
+      "primary_10",
+      "primary_11",
+      "primary_12",
+      "primary_13",
+      "audit_02"
+    ],
+    "status": "dispatched; not yet asserted complete"
+  },
+  {
+    "delegation_id": "deleg_4de6e696",
+    "jobs": [
+      "primary_14",
+      "primary_15",
+      "primary_16",
+      "primary_17",
+      "primary_18",
+      "primary_19",
+      "primary_20",
+      "audit_03",
+      "audit_04"
+    ],
+    "status": "dispatched; not yet asserted complete"
+  },
+  {
+    "delegation_id": "deleg_f38bdbed",
+    "jobs": [
+      "primary_21",
+      "primary_22",
+      "primary_23",
+      "primary_24",
+      "primary_25",
+      "primary_26",
+      "primary_27"
+    ],
+    "status": "all failed: HTTP 402; gateway completion received"
+  },
+  {
+    "delegation_id": "deleg_f9d419c2",
+    "jobs": [
+      "primary_15"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and source hash"
+  },
+  {
+    "delegation_id": "deleg_d29489f4",
+    "jobs": [
+      "primary_16"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_d5504ae8",
+    "jobs": [
+      "primary_17"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_01b22441",
+    "jobs": [
+      "primary_18"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_02c60e03",
+    "jobs": [
+      "primary_19"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_8814c294",
+    "jobs": [
+      "primary_20"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_345ba444",
+    "jobs": [
+      "primary_21"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_53e16546",
+    "jobs": [
+      "primary_22"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_a040bc3b",
+    "jobs": [
+      "primary_23"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_e25b3dd8",
+    "jobs": [
+      "primary_24"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_4264ab4e",
+    "jobs": [
+      "primary_25"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_2e0a027b",
+    "jobs": [
+      "primary_26"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_8e10c85b",
+    "jobs": [
+      "primary_27"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_c9fddf2a",
+    "jobs": [
+      "primary_28"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_a7c98dca",
+    "jobs": [
+      "primary_29"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_b4b59c7c",
+    "jobs": [
+      "primary_30"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_3a49d4fd",
+    "jobs": [
+      "primary_31"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_ea6d8e02",
+    "jobs": [
+      "primary_32"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_faee5d1a",
+    "jobs": [
+      "primary_33"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_c9c45e8f",
+    "jobs": [
+      "primary_34"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_8298e2c8",
+    "jobs": [
+      "primary_35"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_a4f309d7",
+    "jobs": [
+      "primary_36"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_f0e3748a",
+    "jobs": [
+      "primary_37"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_92489b0e",
+    "jobs": [
+      "primary_38"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_e65f5546",
+    "jobs": [
+      "primary_39"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_be4de1b1",
+    "jobs": [
+      "primary_40"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_6c5d0fa1",
+    "jobs": [
+      "primary_41"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_e3db4d19",
+    "jobs": [
+      "primary_42"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_a37a382a",
+    "jobs": [
+      "primary_43"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_87b176fb",
+    "jobs": [
+      "primary_44"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_311301b0",
+    "jobs": [
+      "primary_45"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_665ab40d",
+    "jobs": [
+      "primary_46"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_7df4afba",
+    "jobs": [
+      "primary_47"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_efb9df6e",
+    "jobs": [
+      "primary_48"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_e3668f05",
+    "jobs": [
+      "primary_49"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_ad55ae73",
+    "jobs": [
+      "primary_50"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_95d7ea8d",
+    "jobs": [
+      "primary_51"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_3ba6a9fa",
+    "jobs": [
+      "primary_52"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_c5bb5535",
+    "jobs": [
+      "primary_53"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_46448be9",
+    "jobs": [
+      "primary_54"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_4206129e",
+    "jobs": [
+      "primary_55"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_2bd88f8b",
+    "jobs": [
+      "primary_56"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_18730809",
+    "jobs": [
+      "primary_57"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_8e373122",
+    "jobs": [
+      "primary_58"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_2554a1d7",
+    "jobs": [
+      "primary_59"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_07060f73",
+    "jobs": [
+      "primary_60"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_bd9f4183",
+    "jobs": [
+      "primary_61"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_e8f4f37b",
+    "jobs": [
+      "primary_62"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_8b294a18",
+    "jobs": [
+      "primary_63"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_c72285aa",
+    "jobs": [
+      "primary_64"
+    ],
+    "status": "completed; parent verified 1 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_b5c0bac4",
+    "jobs": [
+      "audit_03"
+    ],
+    "status": "completed; parent verified 64 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_f2a3279e",
+    "jobs": [
+      "audit_04"
+    ],
+    "status": "completed; parent structurally verified 8 exact-ID labels and input hash"
+  },
+  {
+    "delegation_id": "deleg_fc8157e0",
+    "jobs": [
+      "audit_02"
+    ],
+    "status": "completed under DEVIATION_01 (user-authorized one-time different-provider retry, qwen/qwen3.8-max-0902 observed in gateway header); parent structurally verified 64 exact-ID labels and input hash"
+  }
+]

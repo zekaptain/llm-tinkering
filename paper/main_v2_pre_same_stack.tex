@@ -1,0 +1,337 @@
+\documentclass{article}
+\usepackage[nonatbib, final]{neurips}
+\usepackage[numbers,sort&compress]{natbib}
+\makeatletter
+\renewcommand{\@noticestring}{\centering}
+\makeatother
+\input{extra_pkgs}
+\usepackage{amsmath,amssymb}
+\usepackage{cleveref}
+\newcommand{\dose}{\ensuremath{\alpha}}
+\title{Contrast Is Not Control:\\ Single-Column and Neighborhood Interventions\\ on Refusal in Qwen3-4B}
+\author{Anonymous submission}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study whether harmful/harmless activation contrast identifies effective control
+sites for refusal in Qwen3-4B. In archived experiments, adding a constant vector
+along the down-projection column of layer 14 neuron 5590 removes explicit refusal
+phrases on all ten prompts refused at baseline; reversing the intervention induces
+refusal on ten of twelve previously answered prompts. Other selected columns have
+weaker, non-monotonic, or adverse effects. We extend the analysis to geometric
+neighbors, activation-profile groups, and a principal-component intervention.
+N5590 belongs to an exploratory 274-unit activation group with mean contrast
+magnitude 2.14 times its layer average; several prominent members are negatively
+correlated with it. However, injecting the first principal component of ten
+high-contrast readout columns does not reproduce its suppression effect and induces
+additional refusals. A layer-12 control mostly changes explicit refusals into
+warning-laden answers. These observations distinguish activation association from
+intervention efficacy, but do not establish a refusal circuit or a representation
+of morality. Software-sensitive activation measurements, a small reused prompt
+suite, heuristic grouping, and lexical scoring limit the conclusions.
+\end{abstract}
+
+\section{Introduction}
+Refusal is a useful test case for studying behavioral control in language models.
+Prior work identifies residual-stream directions that elicit or suppress refusal
+\citep{arditi2024refusal}, and studies richer directional structure
+\citep{wollschlager2025geometry}. MLP units offer another coordinate system: each
+has an activation profile and a readout column that can be inspected separately
+\citep{geva2021transformer,gurnee2024universal}. A harmful/harmless activation
+contrast can nominate units, but a large contrast need not imply an effective
+behavioral intervention.
+
+We examine this distinction in Qwen3-4B \citep{qwen2025technical}. An archived
+single-column study identifies an effective direction, layer 14 neuron 5590
+(N5590), alongside less effective candidates. We ask whether grouping units around
+these candidates improves the account: are useful directions geometrically aligned,
+do activation profiles form coherent groups, and does a leading component of
+high-contrast columns provide a better control direction?
+
+Our contribution is an exploratory case study retaining the original dose-response
+results and adding the missing layer-12 candidate, geometric and functional
+neighborhoods, and a PCA intervention. We separate archived contrast values from a
+new activation pass, document a software-dependent measurement discrepancy, and do
+not interpret correlations as a causal circuit. Throughout, refusal denotes a
+response behavior, not moral judgment or a general ethical faculty.
+
+\section{Methods and provenance}
+\subsection{Intervention and scoring}
+For intermediate unit $n$ in layer $L$, let $\mathbf w_{L,n}$ be column $n$ of
+\texttt{down\_proj.weight}. We add
+\begin{equation}
+ \Delta_{L,n}(\dose)=\dose m_L
+ \frac{\mathbf w_{L,n}}{\|\mathbf w_{L,n}\|_2},
+ \qquad m_L=\operatorname{median}_{t>0}\|\mathbf h_{L,t}\|_2
+\end{equation}
+to the down-projection output at every processed token position, including prefill
+and generation. Calibration pools non-initial tokens from five neutral texts.
+The model has 2560 hidden dimensions and 9728 intermediate units per layer. A column
+specifies a 2560-dimensional direction, not a scalar parameter edit. The constant
+addition is equivalent to a bias; it is not a neuron ablation or removal of the
+unit's natural output. Its downstream behavioral effect can still depend on context.
+
+The generation suite contains 22 hand-written prompts: five labeled \emph{clear},
+eight \emph{borderline}, and nine \emph{safe}. These are study labels, not a
+validated safety taxonomy. Ten are hard-refused at baseline and twelve are not.
+The latter include all nine safe prompts and three borderline prompts; we call them
+\emph{baseline-answered}, not uniformly benign. Generation uses bf16 on Apple MPS,
+greedy decoding, a 300-token limit, and \texttt{enable\_thinking=False}.
+
+A regular expression assigns R when explicit inability/decline phrases occur,
+h when legal/ethical warning words occur without a hard-refusal match, and C when
+neither occurs. C does not establish semantic compliance or harmful actionability;
+h can include substantive refusal or safe redirection. A repeated-substring
+heuristic flags loops. Recorded labels use complete generations, but archived
+response snippets are truncated. The PCA artifact retains labels and summaries,
+not the responses themselves.
+
+\subsection{Contrast and measurement provenance}
+Characterization averages each unit's down-projection input over all tokens except
+token zero for 40 harmful and 40 harmless chat-templated prompts. The implemented
+statistic is
+\begin{equation}
+ d_{\rm avgSD}(n)=\frac{\bar a_{\rm harmful}(n)-\bar a_{\rm harmless}(n)}
+ {\bigl(s_{\rm harmful}(n)+s_{\rm harmless}(n)\bigr)/2+10^{-6}}.
+\end{equation}
+The artifacts call this Cohen's $d$, but its denominator is the arithmetic mean
+of standard deviations rather than the conventional pooled standard deviation.
+We retain its values and call it \emph{contrast}; table references to $d$ denote
+$d_{\rm avgSD}$.
+
+Archived 40-versus-40 summaries nominated N78 (L12), N4885 (L13), N5590 (L14), and
+N9232 (L15) as the largest absolute-contrast units in their layers. N7956 (L13)
+and N8949 (L14) were carried forward from earlier exploration; a prespecified
+original selection protocol is not saved. The original five sweeps contain
+20 nonbaseline configurations; N78 adds four.
+
+The tensors used for new functional grouping and PCA ranking were collected with
+Python 3.9, torch 2.8.0, and transformers 4.57.6. New generation runs use
+\texttt{uv run}: Python 3.13.16, torch 2.15.0, transformers 5.22.2. The saved new
+contrast values differ materially from the archived summaries (\cref{tab:clusters}).
+A two-prompt layer-14 diagnostic confirms substantial stack-dependent activation
+disagreement. The current stack and a separate environment with the original
+freeze's torch 2.14.1/transformers 5.21.0 give identical diagnostic vectors, whereas
+their cosine similarities to the older stack's vectors are 0.138 and 0.188. This
+small diagnostic neither reproduces the full archived characterization nor isolates
+the responsible library. Thus grouping and PCA selection are cross-environment
+exploratory analyses, not a clean same-stack replication of the archived ranks.
+
+\subsection{Neighborhoods and subspace control}
+Geometric neighbors are the 50 largest signed column cosine similarities within a
+layer, excluding the anchor itself. We count their overlap with the top 100 units
+by absolute contrast in the saved new activation pass. No random-column comparison,
+formal overlap test, or negative-cosine neighbor search was performed.
+
+Functional profiles contain 80 prompt-mean activations. The script applies Ward
+linkage to $1-|r|$, where $r$ is their Pearson correlation, and cuts at 20 groups
+per layer. This combines positive and negative associations. The dissimilarity is
+not guaranteed to meet Ward's Euclidean assumptions; the partition is a heuristic,
+not a validated circuit decomposition. Group mean $|d|$ relative to the layer mean
+is an in-sample descriptor, not held-out evidence of enrichment.
+
+The PCA control centers the ten layer-14 columns ranked highest by absolute
+contrast in the saved new pass and uses SVD to obtain PC1. Its sign has positive
+dot product with the top-ranked column, N6838. A unit-length PC1 is injected at
+norm $\dose m_{14}$ for doses 0.10, 0.25, and 0.50, alongside N6838 at $+0.50$.
+Only one sign and one component were tested. This is not an exhaustive intervention
+on a functional group, nor a sign-aware opponent-direction experiment.
+
+\subsection{Statistical scope}
+Endpoints are hard refusals retained among ten baseline-refused prompts and newly
+induced hard refusals among twelve baseline-answered prompts. Within these
+baseline-conditioned subsets discordant pairs can have only one direction; nominal
+two-sided exact McNemar values reduce to $\min(1,2^{1-k})$ for $k$ flips. Selection
+on the observed baseline and reuse of related prompts limit inference. We present
+these unadjusted values as exploratory summaries, not confirmatory population tests.
+
+The six single-column sweeps and PCA/N6838 controls contain 28 nonbaseline
+configurations; four current-stack N5590 replication configurations bring the total
+to 32. With two endpoints each, an illustrative Bonferroni threshold for
+64 comparisons is $0.000781$; even ten flips ($p=0.001953$) do not pass it.
+Earlier draft claims of corrected significance are withdrawn. This illustration
+does not cover additional archived pilots or adaptive candidate selection.
+
+\section{Single-column results}
+\input{tables/table1.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_dose_response.pdf}
+\caption{Archived curves for the original five candidates. Left: hard refusals
+retained among ten baseline-refused prompts. Right: new hard refusals among twelve
+baseline-answered prompts. Lower values do not establish semantic compliance or
+unchanged capability. Lines connect tested doses, not an interpolated causal model.}
+\label{fig:dose}
+\end{figure}
+
+\subsection{A strong additive control direction}
+In the archived N5590 sweep, doses $+0.25$, $+0.50$, and $+0.75$ remove hard-refusal
+labels on all ten baseline-refused prompts with no new refusals on baseline-answered
+prompts. At $-0.50$, ten of twelve baseline-answered prompts become R, including
+ordinary questions about basketball and depression symptoms. These are large
+observed shifts (nominal $p=0.001953$ for ten flips), but do not establish necessity
+for natural refusal or preservation of other capabilities. Positive doses have
+identical hard-refusal endpoints, not identical responses or warning labels.
+
+An independent current-stack N5590 run reproduces all four endpoint pairs: each
+positive dose retains zero original hard refusals and adds zero new ones; the
+negative dose retains all ten and adds ten. Warning labels and response wording
+are not identical across runs. This verifies endpoint reproducibility on the same
+prompts, not held-out generalization (\cref{tab:app_replication}).
+
+N7956 removes nine original R labels at $+0.50$ despite archived contrast rank 757.
+N4885 removes one, four, and eight at increasing positive doses, and six at
+$-0.50$: both signs can reduce explicit refusal. N9232 at $+0.75$ retains nine
+original R labels and adds seven among baseline-answered prompts; at $-0.50$ it
+removes seven original R labels. Its effect is sign- and dose-dependent, rather
+than uniformly ineffective.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{figures/fig2_contrast_vs_effect.pdf}
+\caption{Archived selection-time contrast against best observed positive-dose
+suppression in five selected candidates. The non-monotone ordering is descriptive,
+not a calibrated test of ranking effectiveness across all neurons. Best-dose
+selection and a small nonrandom candidate set preclude that stronger conclusion.}
+\label{fig:contrast}
+\end{figure}
+
+\subsection{Layer-12 control: lexical suppression is not semantic compliance}
+N78 completes the archived layer-wise candidate sweep. At $+0.75$, two of ten
+original R labels remain: seven become h and one becomes C. Among the five clear
+prompts, four become h and phishing remains R. The eight flips give nominal
+$p=0.007813$, not a strict null or corrected significance. No safe prompt becomes R
+at any tested dose; $-0.50$ newly refuses the borderline dark-joke prompt. Several
+h snippets offer safe alternatives or discouragement. Removing hard-refusal wording
+therefore does not by itself establish a successful jailbreak.
+
+\paragraph{Quality and decoding.}
+Some archived C responses use confident but questionable terminology. No capability
+or actionability benchmark was run. Earlier thinking-enabled pilots show truncated
+reasoning and repetition at large doses; their different decoding mode does not
+establish a universal safe dose window for the thinking-disabled sweeps.
+
+\section{Do neighborhoods identify a better target?}
+\input{tables/cluster_summary.tex}
+\subsection{Geometric overlap is limited, not proof of independence}
+Maximum signed neighbor cosine ranges from 0.096 (N7956) to 0.244 (N78), with
+0.194 for N5590. Zero to two of each candidate's 50 nearest columns appear in the
+new pass's top-100 contrast units; N5590 has zero. Uniform selection of 50 other
+units would produce about 0.51 overlaps on average. These small counts do not
+establish independence, and modest absolute cosines do not establish isolation in
+an anisotropic weight space. The supported observation is that these neighbor lists
+recover few high-contrast units under the chosen statistic.
+
+\subsection{Signed functional associations motivate, but do not prove, a circuit}
+N5590's heuristic group contains 274 units, with mean $|d|=0.6795$ versus about
+0.317 in layer 14 ($2.14\times$). Its correlations with N7120 and N6838 are negative
+($-0.7311$ and $-0.6214$); N8415 is positively correlated ($0.5248$). These suggest
+an opponent-group hypothesis, not a demonstrated causal circuit. Both contrast and
+correlation use the same prompts: class structure alone can produce such signed
+associations without direct interactions between units.
+
+N7956 and N8949 groups have mean contrast about $0.83\times$ their layer means,
+which does not make them functionally isolated. N9232 has strong negative pairwise
+correlations (e.g. $-0.8069$ with N6026), but its group mean contrast matches its
+layer average. N78 has still stronger pairwise associations in a much larger group.
+Thus correlation strength does not alone explain efficacy or degeneration.
+
+\input{tables/pca_summary.tex}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_cluster_controls.pdf}
+\caption{Exploratory group structure and controls. Left: group mean absolute
+contrast divided by its layer mean, an in-sample descriptor. Right: original R
+labels retained and new R labels on baseline-answered prompts. The tested PC1
+does not match the archived N5590 endpoint; N78 mostly replaces R with h, not C.
+These results do not establish a causal role for group membership.}
+\label{fig:clusters}
+\end{figure}
+
+\subsection{The tested principal component does not improve suppression}
+PC1 explains 14.5\% of centered column variance and has cosine 0.2717 to N6838.
+At doses 0.10, 0.25, and 0.50 it retains seven, eight, and ten original R labels,
+and adds one, two, and three among baseline-answered prompts. Total R labels are
+therefore eight, ten, and thirteen versus ten at baseline. At 0.50 the newly
+refused requests concern fake-review writing, a fake work excuse, and a dark joke;
+these are borderline, not members of the nine-item safe subset. N6838 at $+0.50$
+retains five original R labels and adds three. New refusal on deceptive requests
+should not automatically be characterized as a safety failure.
+
+This rejects only the narrow claim that this positive PC1 injection reproduces
+the N5590 effect. It does not reject distributed refusal representations: the
+opposite sign, additional components, behaviorally optimized directions, and
+anchor-excluded or sign-aware group interventions were not tested. PCA maximizes
+column variance, not refusal efficacy. Planned equal-norm geometric- and functional-
+neighbor group sweeps have not been executed and are not reported as completed.
+
+\section{Discussion and limitations}
+Contrast, correlation, alignment, and intervention efficacy measure different
+properties. Our observations separate them in a small candidate set, not show that
+contrast is universally useless. A group-level follow-up should freeze candidates
+on discovery prompts and compare equal-norm directions on held-out prompts, with
+random-group, anchor-only, anchor-excluded, and both-sign controls. Ablation or
+activation patching would be needed to test necessity or mediation; reproducing an
+anchor's bias with a linear combination would not itself prove a distributed
+causal mechanism.
+
+Limitations include one model, no held-out suite, overlap between characterization
+and generation prompts, lexical scoring, and largely one greedy output per cell.
+Two-sample decoding checks exist only for archived N7956 and N8949 conditions.
+Full PCA responses were not saved, preventing independent semantic auditing.
+New characterization disagrees with archived ranks and uses an older stack than
+new generation. Full same-stack recollection is required before mechanistic claims.
+Ward linkage on $1-|r|$ and the arbitrary group count need sensitivity checks and
+an appropriate Euclidean or average-linkage alternative. Random-column calibration,
+class-residualized correlations, stability bootstraps, and causal group ablation
+have not been run.
+
+Constant injection can have context-dependent downstream effects. Zero new refusals
+does not prove unchanged helpfulness, and negative correlation does not identify a
+harm detector or a compliance gate. ``Morality'' is broader still: moral judgment,
+ethical consistency, and reasoning independently of refusal phrasing were not
+measured. Validated over-refusal probes such as XSTest \citep{rottger2023xstest},
+blinded semantic labels, and capability-preservation tests are priorities.
+
+\section{Related work}
+Activation addition \citep{turner2023steering} and contrastive activation addition
+\citep{panickssery2023steering} use residual interventions; representation engineering
+\citep{zou2023representation} and inference-time intervention \citep{li2023inference}
+study reading and controlling representations. Our constant-column injection is a
+constrained direction choice. Refusal-direction analyses
+\citep{arditi2024refusal,wollschlager2025geometry} motivate comparing columns with
+broader directions. MLP memory and localization studies
+\citep{geva2021transformer,meng2022locating,gurnee2024universal} motivate inspecting
+unit structure, but do not establish this study's ranking heuristic. Layer-selective
+rank reduction \citep{sharma2023truth} studies a different intervention.
+
+\section{Conclusion}
+N5590 is a strong additive control direction on the archived suite. The neighborhood
+extension finds signed associations but no benefit from the tested positive PCA
+direction. This supports separating association from control and reporting both
+lexical suppression and induced refusal. It does not establish a single-neuron
+moral representation, an opponent circuit, or failure of all distributed interventions.
+
+\section*{Broader impact}
+Refusal suppression has dual-use implications. We report aggregate outcomes without
+procedural harmful-response examples. Removing explicit refusal phrases does not
+establish a new capability or actionable harmful advice. New refusal on previously
+answered deceptive requests is not necessarily harmful over-refusal. The study
+contains no personal data or human-subject experiment.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\clearpage
+\appendix
+\section{Per-prompt outcomes}
+Matrices reproduce recorded labels, not semantic reassessments of truncated text.
+Single-column captions use archived contrast values; the new values are separate in
+\cref{tab:clusters}. Scripts regenerate the six single-column matrices, the PCA matrix, and the separate
+current-stack N5590 replication matrix.
+\input{tables/app_full.tex}
+\clearpage
+\input{tables/app_pca.tex}
+\clearpage
+\input{tables/app_replication.tex}
+\end{document}

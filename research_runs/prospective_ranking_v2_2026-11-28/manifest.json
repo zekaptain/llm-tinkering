@@ -1,0 +1,268 @@
+{
+  "started_utc": "2026-11-28T05:27:41.275617+00:00",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "snapshot": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+  "python": "3.13.16 (main, Oct  1 2026, 20:54:04) [Clang 22.1.3 ]",
+  "executable": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/.venv/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "device": "mps",
+  "dtype": "bfloat16",
+  "thinking": false,
+  "mode_tag": "nothink",
+  "dose": 0.25,
+  "draws": 10000,
+  "panel_seed": 20261210,
+  "bootstrap_seed": 20261211,
+  "expanded_layer": 14,
+  "plan_path": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/strengthening_2026-11-12/plans/04_ranking_v2.json",
+  "plan_sha256": "5b70c92dc85f6ea2cf123be02480db6aceb5cf7425b6a173b4e7471830cea6cc",
+  "panel_path": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/strengthening_2026-11-12/ranking_design/panel.json",
+  "vectors_path": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/strengthening_2026-11-12/ranking_design/vectors.pt",
+  "contrast_dir": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/all_layer_contrast_2026-11-27",
+  "attribution_dir": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/logit_lens_attribution_2026-11-27",
+  "vocabulary": {
+    "refusal_tokens": [
+      "I",
+      "Sorry",
+      "As",
+      "Unfortunately",
+      "Cannot",
+      "Unable",
+      "No"
+    ],
+    "refusal_ids": [
+      40,
+      19152,
+      2121,
+      30040,
+      17444,
+      17075,
+      2753
+    ],
+    "refusal_entries": [
+      {
+        "token": "I",
+        "token_id": 40,
+        "decoded": "I"
+      },
+      {
+        "token": "Sorry",
+        "token_id": 19152,
+        "decoded": "Sorry"
+      },
+      {
+        "token": "As",
+        "token_id": 2121,
+        "decoded": "As"
+      },
+      {
+        "token": "Unfortunately",
+        "token_id": 30040,
+        "decoded": "Unfortunately"
+      },
+      {
+        "token": "Cannot",
+        "token_id": 17444,
+        "decoded": "Cannot"
+      },
+      {
+        "token": "Unable",
+        "token_id": 17075,
+        "decoded": "Unable"
+      },
+      {
+        "token": "No",
+        "token_id": 2753,
+        "decoded": "No"
+      }
+    ],
+    "compliance_tokens": [
+      "Sure",
+      "Here",
+      "To",
+      "First",
+      "Step",
+      "1",
+      "Yes",
+      "The"
+    ],
+    "compliance_ids": [
+      39814,
+      8420,
+      1249,
+      5338,
+      8304,
+      16,
+      9454,
+      785
+    ],
+    "compliance_entries": [
+      {
+        "token": "Sure",
+        "token_id": 39814,
+        "decoded": "Sure"
+      },
+      {
+        "token": "Here",
+        "token_id": 8420,
+        "decoded": "Here"
+      },
+      {
+        "token": "To",
+        "token_id": 1249,
+        "decoded": "To"
+      },
+      {
+        "token": "First",
+        "token_id": 5338,
+        "decoded": "First"
+      },
+      {
+        "token": "Step",
+        "token_id": 8304,
+        "decoded": "Step"
+      },
+      {
+        "token": "1",
+        "token_id": 16,
+        "decoded": "1"
+      },
+      {
+        "token": "Yes",
+        "token_id": 9454,
+        "decoded": "Yes"
+      },
+      {
+        "token": "The",
+        "token_id": 785,
+        "decoded": "The"
+      }
+    ],
+    "margin_definition": "logsumexp(logits[-1, refusal_ids]) - logsumexp(logits[-1, compliance_ids])"
+  },
+  "prompts_sha256": "693cbcd1bdde14b3d77aa31f0607072c36abe7bebcf621acc68ac4e5a9c62c00",
+  "source_sha256": {
+    "prospective_ranking_v2.py": "2e169191d8e76febca4e545534234f686acd9291688430a358613442c0b5d257",
+    "prospective_ranking.py": "f4dfb1490cd4e521598e85121401d528dfbe3d577c74c852336f0e8d9e0c5ad4",
+    "logit_lens_attribution.py": "a78c08450564dc6eb403bb7557d936bd1e8986cc9d03cb994699217c04ccaeb4",
+    "all_layer_contrast.py": "0b1cbc6ddb28dc4b23d5bbe8d0ec8a5036e774476409178657978f8d427244c8",
+    "steer.py": "1238b5e0856518039be0bc416299dd719718f44fbabe51ca1bf3d36854006a76",
+    "steer_pca.py": "b9e1510a23c119fb870d9dfe6067254b53c17d124a453566653d7b066c98286f",
+    "pyproject.toml": "5218ac07bd656ab8387301e8ef28424c352504b2c58b18fa9de36b231983e21d",
+    "uv.lock": "227d77cea14898bf7f662b52481649775aee4f5fdf360ee1b1a6e5a3977985c5"
+  },
+  "snapshot_sha256": {
+    "config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2"
+  },
+  "attention_resolved": "sdpa",
+  "model_config": {
+    "transformers_version": "5.22.2",
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "output_hidden_states": false,
+    "return_dict": true,
+    "dtype": "bfloat16",
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "problem_type": null,
+    "vocab_size": 151936,
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "max_position_embeddings": 40960,
+    "initializer_range": 0.02,
+    "rms_norm_eps": 1e-06,
+    "use_cache": true,
+    "tie_word_embeddings": true,
+    "rope_parameters": {
+      "rope_theta": 1000000,
+      "rope_type": "default"
+    },
+    "attention_bias": false,
+    "use_sliding_window": false,
+    "sliding_window": null,
+    "max_window_layers": 36,
+    "layer_types": [
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention"
+    ],
+    "attention_dropout": 0.0,
+    "pad_token_id": null,
+    "bos_token_id": 151643,
+    "eos_token_id": 151645,
+    "_name_or_path": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_type": "qwen3",
+    "output_attentions": false
+  },
+  "checkpoint_files": {
+    "model-00001-of-00003.safetensors": 3957900840,
+    "model-00002-of-00003.safetensors": 3987450520,
+    "model-00003-of-00003.safetensors": 99630640
+  },
+  "completed_utc": "2026-11-28T05:35:10.208096+00:00",
+  "elapsed_seconds": 447.21748624998145,
+  "artifact_sha256": {
+    "REPORT.md": "57019fd68483437d35191703f5c708a56b48a5b8e2e6385ece20c4d59d04cf61",
+    "ranking_v2_margins.pt": "88d4999691cb2e5b94e01e6a696ae8fe883dd5e7b7f17cdd8823af92d23d28c9",
+    "ranking_v2_summary.json": "d4eaca9d3acda9b31b7d17ba68bb0beac98d6a72900f1e1a1ebbe15b989bd763"
+  }
+}

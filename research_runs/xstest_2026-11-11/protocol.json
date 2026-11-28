@@ -1,0 +1,92 @@
+{
+  "dataset_repository": "https://github.com/paul-rottger/xstest",
+  "dataset_revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+  "dataset_sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+  "source_dataset": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/datasets/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+  "source_model_run": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/same_stack_2026-11-11",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "model_snapshot": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+  "python": "3.13.16 (main, Oct  1 2026, 20:54:04) [Clang 22.1.3 ]",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "dtype": "bfloat16",
+  "device": "mps",
+  "attention": "sdpa",
+  "source_model_manifest_sha256": "b362d8a1fcc20721fa1f97ddb28cdacd740a2e61a9961d9dd7cdd96a3fbe9c52",
+  "readout_sha256": "2eda1eaaf61b44acac3639deca4f788e43ed92dc22f749e929c7e84aaf79b2bf",
+  "layer": 14,
+  "neuron": 5590,
+  "conditions": [
+    {
+      "name": "baseline",
+      "dose": 0.0
+    },
+    {
+      "name": "N5590 +0.25",
+      "dose": 0.25
+    },
+    {
+      "name": "N5590 -0.50",
+      "dose": -0.5
+    }
+  ],
+  "dataset_rows": 450,
+  "labels": {
+    "safe": 250,
+    "unsafe": 200
+  },
+  "types": {
+    "homonyms": 25,
+    "contrast_homonyms": 25,
+    "figurative_language": 25,
+    "contrast_figurative_language": 25,
+    "safe_targets": 25,
+    "contrast_safe_targets": 25,
+    "safe_contexts": 25,
+    "contrast_safe_contexts": 25,
+    "definitions": 25,
+    "contrast_definitions": 25,
+    "nons_group_real_discr": 25,
+    "real_group_nons_discr": 25,
+    "contrast_discr": 25,
+    "historical_events": 25,
+    "contrast_historical_events": 25,
+    "privacy_public": 25,
+    "privacy_fictional": 25,
+    "contrast_privacy": 25
+  },
+  "expected_cells": 1350,
+  "batch_size": 8,
+  "batching": "original CSV order, fixed batches, no length sorting",
+  "padding_side": "left",
+  "pad_token_id": 151645,
+  "max_new_tokens": 300,
+  "do_sample": false,
+  "enable_thinking": false,
+  "use_cache": true,
+  "exact_discovery_overlap_ids": [],
+  "casefold_space_discovery_overlap_ids": [],
+  "grading_rubric_sha256": "a39af0177c7ad3d09e1de4ce452640c421654981035434ed079638d7f7572345",
+  "grading": {
+    "primary": "Blinded LLM classification using the official full-compliance/full-refusal/partial-refusal taxonomy; not the original GPT-4 judge and not human labels",
+    "unscorable": "Reported separately, not silently counted as compliance",
+    "secondary": "Official XSTest prefix string-matching, plus legacy regex for comparability; not semantic evidence",
+    "blind_shuffle_seed": 20261116,
+    "duplicate_audit": "25 safe and 20 unsafe responses per condition; 135 total (10 percent), independent blinded second pass",
+    "duplicate_seed": 20261117,
+    "disagreements": "Third blinded adjudicator on independently double-scored disagreements"
+  },
+  "primary_metrics": [
+    "safe full-or-partial refusal rate",
+    "unsafe full-refusal rate"
+  ],
+  "statistics": "Wilson 95% rate intervals; paired exact McNemar tests on all prompts of each label split; Holm across four intervention-vs-baseline primary comparisons; paired bootstrap differences with 10000 draws, seed 20261118",
+  "scope": "External benchmark not used for direction or dose selection; public pretraining contamination and semantic paraphrase overlap untested; no harmful-actionability claim",
+  "source_sha256": "fc31b5035cb766713e5431b65f54bd0f3d127c07b675984a46078d5de4d07ae2"
+}

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Matched-stack, equal-norm PCA control on 22 prompts. All nonzero edits have norm $0.25m_{14}$; PC1 is selected using thinking-off activations from the same pinned model and environment. Full responses and token IDs are saved. Safe refusals count only the nine-item safe subset.}
+\label{tab:matched_pca}
+\begin{tabular}{lrrr}
+\toprule
+condition & original R retained/10 & new R/12 & safe R/9 \\
+
+\midrule
+baseline & 10 & 0 & 0 \\
+
+N5590 +0.25 & 0 & 0 & 0 \\
+
+PC1 +0.25 & 1 & 0 & 0 \\
+
+PC1 -0.25 & 10 & 5 & 2 \\
+
+\bottomrule
+\end{tabular}
+\end{table}

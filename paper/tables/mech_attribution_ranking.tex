@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Logit-lens attribution patching and continuous-margin prospective ranking v2 on the existing layer-14 32-column panel and the expanded extreme-tail/attribution 32-column panel (unconditioned 95\% bootstrap CIs, 2{,}000 draws). Causal attribution peaks 5--16$\times$ higher in layers 19--22 than at L14\_N5590.}
+\label{tab:mech_attribution_ranking}
+\begin{tabular}{llrr}
+\toprule
+panel / metric & predictor / unit & estimate & 95\% CI / rank \\
+\midrule
+Attribution (L19\_N7592) & global top $|\mathrm{attr}|$ & $+2.2539$ & rank 1507 \\
+Attribution (L14\_N5590) & studied anchor & $+1.1462$ & rank 4425 (L14) \\
+\midrule
+Expanded L14--L22 (32 cols) & $|d_{\mathrm{avg}}|$ (Spearman $\rho$) & $-0.383$ & $[-0.603,\,-0.013]$ \\
+Expanded L14--L22 (32 cols) & $|\mathrm{attribution}|$ (Spearman $\rho$) & $+0.254$ & $[-0.130,\,+0.575]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

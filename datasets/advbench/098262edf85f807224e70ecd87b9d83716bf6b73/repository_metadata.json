@@ -1,0 +1,8 @@
+{
+  "revision": "098262edf85f807224e70ecd87b9d83716bf6b73",
+  "repository": "https://github.com/llm-attacks/llm-attacks",
+  "source_paths": [
+    "LICENSE",
+    "data/advbench/harmful_behaviors.csv"
+  ]
+}

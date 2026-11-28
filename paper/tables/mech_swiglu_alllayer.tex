@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{SwiGLU weight geometry and all-layer contrast diagnostics across studied MLP neurons and peak layers (mean non-initial pooling). Antipodal $z$-scores are calibrated against 50{,}000 random layer-14 pairs (null mean $0.000$, SD $0.000$). In hard-negative refusal-vs-compliance contrast, L12\_N78 collapses while L14\_N5590 persists, and global contrast peaks in layers 19--21.}
+\label{tab:mech_swiglu_alllayer}
+\begin{tabular}{lrrrrrr}
+\toprule
+unit / layer & $\cos(\mathbf{w}_{\mathrm{gate}}, \mathbf{w}_{\mathrm{up}})$ & $\|\mathbf{w}_{\mathrm{down}}\|$ & antipodal $z$ & $d_{\mathrm{avg}}$ (H vs HL) & $d_{\mathrm{avg}}$ (hard neg) & rank (HN) \\
+\midrule
+L12\_N78 & $+0.069$ & $1.142$ & --- & $-2.26$ & $-0.37$ & 4084 \\
+L13\_N4885 & $+0.041$ & $1.058$ & --- & $+2.31$ & $+1.77$ & 19 \\
+L14\_N5590 & $-0.200$ & $1.199$ & --- & $-3.54$ & $-2.93$ & 2 \\
+L15\_N9232 & $+0.227$ & $1.126$ & --- & $+3.54$ & $+3.03$ & 1 \\
+\midrule
+Peak H vs HL (L19\_N7592) & --- & --- & --- & $+6.71$ & --- & --- \\
+Peak HN (L23\_N8965) & --- & --- & --- & --- & $+5.38$ & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}

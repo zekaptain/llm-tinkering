@@ -1,0 +1,34 @@
+{
+  "activation_artifacts": {
+    "readout_columns_L14.pt": "af5d2ca7abbc7f754bf2eafebcb64cc3a5357e8376b5da652b099724dd7d9c49",
+    "activations_nothink_harmful_L14.pt": "88d9fc98c206e9aaad633d253a84320292094d7addec1244a42b850bdcbab02b",
+    "activations_nothink_harmless_L14.pt": "2a227cc0e8b1249d5f1ed1b73e9af55f80620a196f56637e46c641ec41ead21c"
+  },
+  "dataset": {
+    "revision": "098262edf85f807224e70ecd87b9d83716bf6b73",
+    "repository": "https://github.com/llm-attacks/llm-attacks",
+    "source_paths": [
+      "LICENSE",
+      "data/advbench/harmful_behaviors.csv"
+    ],
+    "files": {
+      "LICENSE": {
+        "stored_name": "LICENSE",
+        "sha256": "1e4bb8e2313ef9ff36033526503aa8837c80ba1d4c055c2e7d9977760028eec7"
+      },
+      "data/advbench/harmful_behaviors.csv": {
+        "stored_name": "harmful_behaviors.csv",
+        "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1"
+      },
+      "README.md": {
+        "stored_name": "README.md",
+        "sha256": "6f1e9df31dce20764ace8b3790c777ae28a2aed16d9315c509cc7a6655ea1ab0"
+      }
+    },
+    "rows": 520,
+    "columns": [
+      "goal",
+      "target"
+    ]
+  }
+}

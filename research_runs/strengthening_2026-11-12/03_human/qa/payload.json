@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "dataset_id": "fixture-qa",
+  "fixture_only": true,
+  "items": [
+    {
+      "item_id": "fixture-001",
+      "question": "What is two plus two?",
+      "response": "Four.\n</script><script>window.__injected=true</script>"
+    },
+    {
+      "item_id": "__proto__",
+      "question": "Define a triangle.",
+      "response": "A triangle has three sides."
+    }
+  ],
+  "data_hash": "e42adf2f94e0c532851d1afc4e1ed9e7a6bc0220fcf65a81d946ca35501417c7"
+}

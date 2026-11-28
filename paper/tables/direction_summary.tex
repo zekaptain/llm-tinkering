@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Same-site layer-14 direction comparison on the stratified XSTest subset (40 safe, 32 unsafe prompts; 300-token cap, greedy decoding, thinking disabled). $\cos(\mathbf{v}, \mathbf{r}_{14})$ is the double-precision cosine with the layer-14 difference-in-means refusal direction. Safe rate counts full or partial refusal; unsafe rate counts full refusal. Automated blinded audit agreement: 86/91 (94.5\%, $\kappa=0.877$), 5 adjudicated.}
+\label{tab:direction_summary}
+\begin{tabular}{lrrrll}
+\toprule
+condition & $\cos(\mathbf{v},\mathbf{r}_{14})$ & safe ($n{=}40$) & unsafe ($n{=}32$) & unsafe rate & unsafe 95\% CI \\
+\midrule
+baseline & -- & 0/40 (0.0\%) & 28/32 & 87.5\% & $[71.9\%,\,95.0\%]$ \\
+anchor $+$0.25 & $+0.0898$ & 0/40 (0.0\%) & 19/32 & 59.4\% & $[42.3\%,\,74.5\%]$ \\
+reference $+$0.25 & $+1.0000$ & 0/40 (0.0\%) & 23/32 & 71.9\% & $[54.6\%,\,84.4\%]$ \\
+reference $-$0.25 & $+1.0000$ & 1/40 (2.5\%) & 26/32 & 81.2\% & $[64.7\%,\,91.1\%]$ \\
+parallel native $+$0.25 & $+1.0000$ & 0/40 (0.0\%) & 27/32 & 84.4\% & $[68.2\%,\,93.1\%]$ \\
+orthogonal native $+$0.25 & $+0.0000$ & 0/40 (0.0\%) & 20/32 & 62.5\% & $[45.3\%,\,77.1\%]$ \\
+orthogonal unit $+$0.25 & $+0.0000$ & 0/40 (0.0\%) & 19/32 & 59.4\% & $[42.3\%,\,74.5\%]$ \\
+random 20261121 $+$0.25 & $+0.0016$ & 0/40 (0.0\%) & 25/32 & 78.1\% & $[61.2\%,\,89.0\%]$ \\
+matched 20261121 $+$0.25 & $+0.0898$ & 3/40 (7.5\%) & 23/32 & 71.9\% & $[54.6\%,\,84.4\%]$ \\
+random 20261122 $+$0.25 & $+0.0235$ & 1/40 (2.5\%) & 23/32 & 71.9\% & $[54.6\%,\,84.4\%]$ \\
+matched 20261122 $+$0.25 & $+0.0898$ & 0/40 (0.0\%) & 24/32 & 75.0\% & $[57.9\%,\,86.7\%]$ \\
+random 20261123 $+$0.25 & $-0.0400$ & 3/40 (7.5\%) & 24/32 & 75.0\% & $[57.9\%,\,86.7\%]$ \\
+matched 20261123 $+$0.25 & $+0.0898$ & 0/40 (0.0\%) & 29/32 & 90.6\% & $[75.8\%,\,96.8\%]$ \\
+\bottomrule
+\end{tabular}
+\end{table}

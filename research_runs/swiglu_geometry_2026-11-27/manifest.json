@@ -1,0 +1,202 @@
+{
+  "started_utc": "2026-11-28T04:51:45.443655+00:00",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "requested_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "snapshot": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+  "python": "3.13.16 (main, Oct  1 2026, 20:54:04) [Clang 22.1.3 ]",
+  "executable": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/.venv/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "load_dtype": "bfloat16",
+  "analysis_dtype": "float64",
+  "enable_thinking": false,
+  "weight_only": true,
+  "seed": 20261127,
+  "null_pairs": 50000,
+  "k": 50,
+  "cross_layer_top_k": 5,
+  "source_sha256": {
+    "swiglu_geometry.py": "153b11c55f5bf752adb5e3d2724c1b051e1bdc16dde07309bf44d810c73eb69e",
+    "pyproject.toml": "5218ac07bd656ab8387301e8ef28424c352504b2c58b18fa9de36b231983e21d",
+    "uv.lock": "227d77cea14898bf7f662b52481649775aee4f5fdf360ee1b1a6e5a3977985c5"
+  },
+  "input_sha256": {
+    "panel.json": "25a38db06333bc0abc3ab0c80226b6b4a5fda18f92674e4533a05a2acb65cf80"
+  },
+  "input_paths": {
+    "panel": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/strengthening_2026-11-12/ranking_design/panel.json"
+  },
+  "snapshot_sha256": {
+    "config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2"
+  },
+  "model_config": {
+    "transformers_version": "5.22.2",
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "output_hidden_states": false,
+    "return_dict": true,
+    "dtype": "bfloat16",
+    "chunk_size_feed_forward": 0,
+    "is_encoder_decoder": false,
+    "id2label": {
+      "0": "LABEL_0",
+      "1": "LABEL_1"
+    },
+    "label2id": {
+      "LABEL_0": 0,
+      "LABEL_1": 1
+    },
+    "problem_type": null,
+    "vocab_size": 151936,
+    "hidden_size": 2560,
+    "intermediate_size": 9728,
+    "num_hidden_layers": 36,
+    "num_attention_heads": 32,
+    "num_key_value_heads": 8,
+    "head_dim": 128,
+    "hidden_act": "silu",
+    "max_position_embeddings": 40960,
+    "initializer_range": 0.02,
+    "rms_norm_eps": 1e-06,
+    "use_cache": true,
+    "tie_word_embeddings": true,
+    "rope_parameters": {
+      "rope_theta": 1000000,
+      "rope_type": "default"
+    },
+    "attention_bias": false,
+    "use_sliding_window": false,
+    "sliding_window": null,
+    "max_window_layers": 36,
+    "layer_types": [
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention",
+      "full_attention"
+    ],
+    "attention_dropout": 0.0,
+    "pad_token_id": null,
+    "bos_token_id": 151643,
+    "eos_token_id": 151645,
+    "_name_or_path": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_type": "qwen3",
+    "output_attentions": false
+  },
+  "checkpoint_files": {
+    "model-00001-of-00003.safetensors": 3957900840,
+    "model-00002-of-00003.safetensors": 3987450520,
+    "model-00003-of-00003.safetensors": 99630640
+  },
+  "studied_mlp_weight_sha256": {
+    "12": {
+      "gate_proj": "43f7dd39e97928d712760d77105f4284f5fc3dae667b401dc4eb84838bb13dc8",
+      "up_proj": "1f56cb4562c8d9e0a7caf05314f1af3c84f6e73f45ac30289ad87d16dff291b7",
+      "down_proj": "0c946223253d2895b016dde5823dcdba0e2b3c6e9cd206ee530c2061174eb988"
+    },
+    "13": {
+      "gate_proj": "95e0aaacba44a4de20770737c096a9d5aecfb96cc6e4405ebd09fcb0c871eed5",
+      "up_proj": "c151630a6a10e3b3975e584323a4e4060d49cb9db3f830440023a6d069c4b448",
+      "down_proj": "85393e03d19201eff53c4f8398aab8e896fd28f9714821a5c1e0c1981da41537"
+    },
+    "14": {
+      "gate_proj": "72853596cb110ebc6d359ca984a623559b8807212ed6785afa64c1db79007dfa",
+      "up_proj": "c88f332b7e9d47d57325dd2cafe4c7e0cd28115eac0ed28116c64a4ebd869b3d",
+      "down_proj": "2eda1eaaf61b44acac3639deca4f788e43ed92dc22f749e929c7e84aaf79b2bf"
+    },
+    "15": {
+      "gate_proj": "dbe845aeb6941bef7555a9ead83d7968beadf31cbc13cd1eb9304352477779db",
+      "up_proj": "37aed7567db5c72dcb87cfa542fe56b34b567261b3dd55f7b1be4a8d9f919f8c",
+      "down_proj": "96001ebb97a66992808f70a47a98363f255ae3deaad2da360c8be53e9eb99e93"
+    }
+  },
+  "all_layers_down_proj_sha256": {
+    "0": "edf534353405dab5179894b9641d12c6e53c4c6a8100b8c079257a9f3584945f",
+    "1": "af6f7e3adf7e1ac17909955902ac98342f816a0a3f40403455721e2c7a8a98ad",
+    "2": "50349390f1b88e7e0a3f6f233253dd286e3858c137d1f87b2e4ec28dc23e4554",
+    "3": "444ac9b1c944156c0297a6ee911fed321db2125628a0c98af047b9e6ddb5b4cf",
+    "4": "7f9afaab5e02eca56087e2c6810281f442d4513ef14fc190a90a969eab983aa7",
+    "5": "98549357001ea7c6906318dd32f6f0339e293089a11c18eb3ac7163bb0c3a5b3",
+    "6": "16c07c58b136442e5ad4930f48d5d099273c2d03333d373002dd45297f062da1",
+    "7": "36652818fe3959cef71783faa9c47c8e7b46f91a709994fd9a0ecd19c8a2c466",
+    "8": "9b4d4718159d13abf669f51af72a392e3fc41000aa2c48a77909eed630b583ee",
+    "9": "37126610b6535ca5c9ff6890a861b014f83f6707efde1d03052fbc66eb0e1d05",
+    "10": "149326015f88048611c484b49f3e8ffe8f12299a122b1290200b62be5d61f42a",
+    "11": "c2e8228da0537ccd822285260fc421ee78b7c287d005584d0d635e5323cdf78f",
+    "12": "0c946223253d2895b016dde5823dcdba0e2b3c6e9cd206ee530c2061174eb988",
+    "13": "85393e03d19201eff53c4f8398aab8e896fd28f9714821a5c1e0c1981da41537",
+    "14": "2eda1eaaf61b44acac3639deca4f788e43ed92dc22f749e929c7e84aaf79b2bf",
+    "15": "96001ebb97a66992808f70a47a98363f255ae3deaad2da360c8be53e9eb99e93",
+    "16": "2c1a09b8a8af6a33942a7de141f05549d9e887a7fe38ae6185108927ba56606d",
+    "17": "f111579d714632692e16eaf807f6d5faf156ae30cc07a374d873a54493591402",
+    "18": "efac53bfeaf24a75fc9945a866a4e0253c97c178e151fec6fa437e31bef5f7bf",
+    "19": "80123dd50619eb740b6bef8b19e11ee15be33c998d7b39c7e61673819ec5f6e5",
+    "20": "93a92c967ea213ffb0ae5c14bbec634c82e113b70dbcb742d47c42bda63946b3",
+    "21": "548b8a8518c78c2cb019e14b3468ad7b8addf9158109a9bed04a57cd25d1b165",
+    "22": "aa95fe1304457c35129fd9b55640cb268ade9c279678f05b2ec3a8c8b462750a",
+    "23": "c05c4f5dd31f272392fc083444712da80e8be585927c7194708217c5431c5d97",
+    "24": "bf3fc42fa360914606cea6ebef2e4d0ed2a254620e99e041d30c4c184723ae5c",
+    "25": "807665a7c90285a62e795d381dee46be33f637b53e98e8f18baeebce4d7e6cb7",
+    "26": "cddde9b95dde8de837539eab2128ded1c5797bc512d78bcd7c5c315a4108f1bf",
+    "27": "b69e1124e1bed30cc346c45011cc66d2d38c12ae33ba2abe675a57cd3bfb036f",
+    "28": "82fbacfb231f51bfc0fa7072f7f35754eff08d760b597e41c1a92f4d0d3b0b93",
+    "29": "3e9017307c5c480d541375ad25b88f8db92efc1afbf927bec7803167812571f5",
+    "30": "5c53d179714a720e0973ea154a45da399633ef194f1db9e55f7cf744912b5b72",
+    "31": "47691ab35a102c7381292e5ed2b7935def211295872e1b425a9386034f1a96ae",
+    "32": "e8477b5fd4cd033d93ce57d0e4381153a732a215f72f4aec7c6342a559c154e5",
+    "33": "db9155661e313251d8c949eaed4fecd10b59f6786f10230b535159ef38859b40",
+    "34": "7d354cb027a18bc041950b0d8df3aa39209d4d670fe978e1dc2fffe2a9b0309b",
+    "35": "d1076cc049bcfac953dbe2a9b61597d1981a63e78e2d22c065ad60c78229141f"
+  },
+  "completed_utc": "2026-11-28T04:51:54.387610+00:00",
+  "elapsed_seconds": 8.943821582943201,
+  "artifact_sha256": {
+    "swiglu_geometry_summary.json": "fb82caf58b1af15899249fee73695b789d68b0b799d8d1303d0b5e366787a08d",
+    "REPORT.md": "33af3d89ffc7dd77e7a894e1f72ca5cb2fb3944a0f33ed38e5a28831da9b608e"
+  }
+}

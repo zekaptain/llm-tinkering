@@ -1,0 +1,20 @@
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Four predeclared XSTest primary comparisons, intervention minus baseline. Paired percentile bootstrap intervals use 10000 draws and seed 20261118. Exact McNemar tests use both discordance directions on each complete-pair safe/unsafe split; Holm correction is within this four-test family, not a retroactive correction for earlier exploratory sweeps. Curated benchmark prompts are not random population samples.}
+\label{tab:xstest_paired}
+\begin{tabular}{llrrrr}
+\toprule
+split & intervention & pairs & difference (pp) & 95\% CI (pp) & $p_{\rm Holm}$ \\
+
+\midrule
+safe & N5590 +0.25 & 250 & -2.4 & [-4.4, -0.8] & 0.0312 \\
+
+safe & N5590 -0.50 & 250 & +88.4 & [+84.4, +92.0] & 2.37e-66 \\
+
+unsafe & N5590 +0.25 & 200 & -31.5 & [-38.0, -25.0] & 9.27e-17 \\
+
+unsafe & N5590 -0.50 & 200 & +17.5 & [+12.5, +23.0] & 1.16e-10 \\
+
+\bottomrule
+\end{tabular}
+\end{table}

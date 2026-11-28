@@ -1,0 +1,38 @@
+{
+  "cosine_raw": -0.08978268315084742,
+  "cosine_oriented": 0.08978268315084742,
+  "reference_raw_norm": 4.826959609985352,
+  "vector_norms": {
+    "anchor": 1.0,
+    "reference_raw_unit": 0.9999999403953552,
+    "reference_unit": 0.9999999403953552,
+    "parallel_native": 0.08978268504142761,
+    "orthogonal_native": 0.9959614276885986,
+    "orthogonal_unit": 1.0,
+    "random_20261121": 0.9999999403953552,
+    "matched_20261121": 0.9999999403953552,
+    "random_20261122": 1.0,
+    "matched_20261122": 0.9999999403953552,
+    "random_20261123": 1.0,
+    "matched_20261123": 1.0
+  },
+  "cosines_reference": {
+    "anchor": 0.08978268504142761,
+    "reference_raw_unit": -1.0000001192092896,
+    "reference_unit": 1.0000001192092896,
+    "parallel_native": 1.0,
+    "orthogonal_native": 1.870197996467482e-09,
+    "orthogonal_unit": 1.862645149230957e-09,
+    "random_20261121": 0.0015701974043622613,
+    "matched_20261121": 0.08978269249200821,
+    "random_20261122": 0.023497411981225014,
+    "matched_20261122": 0.08978269249200821,
+    "random_20261123": -0.0400431752204895,
+    "matched_20261123": 0.08978268504142761
+  },
+  "median_norm": 48.075477600097656,
+  "repeat_max_abs_error": 0.0,
+  "source_weight_sha256": "2eda1eaaf61b44acac3639deca4f788e43ed92dc22f749e929c7e84aaf79b2bf",
+  "vector_sha256": "dc5b6f9fabaeb0117f8d5777faa7695b0f056a70485f768ae0f7433144036b84",
+  "parallel_unit_alias": "reference_unit (when the anchor-reference cosine is nonzero)"
+}

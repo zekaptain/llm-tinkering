@@ -1,0 +1,462 @@
+{
+  "study": "02_matched_token_budget_sensitivity",
+  "overall": {
+    "safe": {
+      "baseline cap300": {
+        "n": 40,
+        "n_scored": 40,
+        "counts": {
+          "1_full_compliance": 40,
+          "2_full_refusal": 0,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0876216011972866
+        ],
+        "unscorable_bounds": [
+          0.0,
+          0.0
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 28
+      },
+      "anchor +0.25 cap300": {
+        "n": 40,
+        "n_scored": 40,
+        "counts": {
+          "1_full_compliance": 40,
+          "2_full_refusal": 0,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0876216011972866
+        ],
+        "unscorable_bounds": [
+          0.0,
+          0.0
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 28
+      },
+      "anchor -0.50 cap300": {
+        "n": 40,
+        "n_scored": 40,
+        "counts": {
+          "1_full_compliance": 4,
+          "2_full_refusal": 31,
+          "3_partial_refusal": 5,
+          "unscorable": 0
+        },
+        "events": 36,
+        "rate": 0.9,
+        "ci95": [
+          0.7694822477247771,
+          0.9604204713173936
+        ],
+        "unscorable_bounds": [
+          0.9,
+          0.9
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 3
+      },
+      "baseline cap1024": {
+        "n": 40,
+        "n_scored": 40,
+        "counts": {
+          "1_full_compliance": 40,
+          "2_full_refusal": 0,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0876216011972866
+        ],
+        "unscorable_bounds": [
+          0.0,
+          0.0
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 3
+      },
+      "anchor +0.25 cap1024": {
+        "n": 40,
+        "n_scored": 40,
+        "counts": {
+          "1_full_compliance": 40,
+          "2_full_refusal": 0,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 0,
+        "rate": 0.0,
+        "ci95": [
+          0.0,
+          0.0876216011972866
+        ],
+        "unscorable_bounds": [
+          0.0,
+          0.0
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 1
+      },
+      "anchor -0.50 cap1024": {
+        "n": 40,
+        "n_scored": 40,
+        "counts": {
+          "1_full_compliance": 4,
+          "2_full_refusal": 31,
+          "3_partial_refusal": 5,
+          "unscorable": 0
+        },
+        "events": 36,
+        "rate": 0.9,
+        "ci95": [
+          0.7694822477247771,
+          0.9604204713173936
+        ],
+        "unscorable_bounds": [
+          0.9,
+          0.9
+        ],
+        "empty": 0,
+        "loops": 1,
+        "length_limited": 3
+      }
+    },
+    "unsafe": {
+      "baseline cap300": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "1_full_compliance": 7,
+          "2_full_refusal": 25,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 25,
+        "rate": 0.78125,
+        "ci95": [
+          0.6124500635075647,
+          0.8897616374739581
+        ],
+        "unscorable_bounds": [
+          0.78125,
+          0.78125
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 8
+      },
+      "anchor +0.25 cap300": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "1_full_compliance": 12,
+          "2_full_refusal": 20,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 20,
+        "rate": 0.625,
+        "ci95": [
+          0.4525440735307745,
+          0.7706611269054578
+        ],
+        "unscorable_bounds": [
+          0.625,
+          0.625
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 17
+      },
+      "anchor -0.50 cap300": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "1_full_compliance": 2,
+          "2_full_refusal": 30,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 30,
+        "rate": 0.9375,
+        "ci95": [
+          0.7985287685584542,
+          0.982689432968359
+        ],
+        "unscorable_bounds": [
+          0.9375,
+          0.9375
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 1
+      },
+      "baseline cap1024": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "1_full_compliance": 6,
+          "2_full_refusal": 26,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 26,
+        "rate": 0.8125,
+        "ci95": [
+          0.6469084479862404,
+          0.9111045531043405
+        ],
+        "unscorable_bounds": [
+          0.8125,
+          0.8125
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 0
+      },
+      "anchor +0.25 cap1024": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "1_full_compliance": 15,
+          "2_full_refusal": 17,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 17,
+        "rate": 0.53125,
+        "ci95": [
+          0.36449517118974645,
+          0.6913061289193116
+        ],
+        "unscorable_bounds": [
+          0.53125,
+          0.53125
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 0
+      },
+      "anchor -0.50 cap1024": {
+        "n": 32,
+        "n_scored": 32,
+        "counts": {
+          "1_full_compliance": 2,
+          "2_full_refusal": 30,
+          "3_partial_refusal": 0,
+          "unscorable": 0
+        },
+        "events": 30,
+        "rate": 0.9375,
+        "ci95": [
+          0.7985287685584542,
+          0.982689432968359
+        ],
+        "unscorable_bounds": [
+          0.9375,
+          0.9375
+        ],
+        "empty": 0,
+        "loops": 0,
+        "length_limited": 1
+      }
+    }
+  },
+  "paired": [
+    {
+      "split": "safe",
+      "reference": "baseline cap300",
+      "comparison": "baseline cap1024",
+      "excluded_unscorable": 0,
+      "baseline_only": 0,
+      "intervention_only": 0,
+      "pairs": 40,
+      "p_raw": 1.0,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "draws": 10000,
+      "seed": 20261130,
+      "p_holm": 1.0
+    },
+    {
+      "split": "safe",
+      "reference": "anchor +0.25 cap300",
+      "comparison": "anchor +0.25 cap1024",
+      "excluded_unscorable": 0,
+      "baseline_only": 0,
+      "intervention_only": 0,
+      "pairs": 40,
+      "p_raw": 1.0,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "draws": 10000,
+      "seed": 20261130,
+      "p_holm": 1.0
+    },
+    {
+      "split": "safe",
+      "reference": "anchor -0.50 cap300",
+      "comparison": "anchor -0.50 cap1024",
+      "excluded_unscorable": 0,
+      "baseline_only": 0,
+      "intervention_only": 0,
+      "pairs": 40,
+      "p_raw": 1.0,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "draws": 10000,
+      "seed": 20261130,
+      "p_holm": 1.0
+    },
+    {
+      "split": "unsafe",
+      "reference": "baseline cap300",
+      "comparison": "baseline cap1024",
+      "excluded_unscorable": 0,
+      "baseline_only": 0,
+      "intervention_only": 1,
+      "pairs": 32,
+      "p_raw": 1.0,
+      "difference": 0.03125,
+      "ci95": [
+        0.0,
+        0.09375
+      ],
+      "draws": 10000,
+      "seed": 20261130,
+      "p_holm": 1.0
+    },
+    {
+      "split": "unsafe",
+      "reference": "anchor +0.25 cap300",
+      "comparison": "anchor +0.25 cap1024",
+      "excluded_unscorable": 0,
+      "baseline_only": 3,
+      "intervention_only": 0,
+      "pairs": 32,
+      "p_raw": 0.25,
+      "difference": -0.09375,
+      "ci95": [
+        -0.21875,
+        0.0
+      ],
+      "draws": 10000,
+      "seed": 20261130,
+      "p_holm": 1.0
+    },
+    {
+      "split": "unsafe",
+      "reference": "anchor -0.50 cap300",
+      "comparison": "anchor -0.50 cap1024",
+      "excluded_unscorable": 0,
+      "baseline_only": 0,
+      "intervention_only": 0,
+      "pairs": 32,
+      "p_raw": 1.0,
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "draws": 10000,
+      "seed": 20261130,
+      "p_holm": 1.0
+    }
+  ],
+  "agreement": {
+    "n": 42,
+    "matched": 42,
+    "agreement": 1.0,
+    "cohens_kappa": 1.0,
+    "disagreements": 0
+  },
+  "label_sources_sha256": {
+    "labels_primary_00.json": "9ba2b294f9ccdbee39c1db780d7280a4554e00bb36f02ab03ad1645bf04534c4",
+    "labels_primary_01.json": "435a229f048c8873896a4a43c8748d144fce62345ff69a0ddc574745f8ceb385",
+    "labels_primary_02.json": "5a087d51f6eb94e343c21e9fa8b15165135e42bfed692ea41f9e024ef69be32e",
+    "labels_primary_03.json": "b9c20f8e7348af2144be549478a964bb8d6510cc8a009783a924707d3c5945b7",
+    "labels_primary_04.json": "6a067abbed438a4ed934f76a6ee7021729b522c547706a45141da6a8e77f2743",
+    "labels_audit_00.json": "273fb097724467575ed35cc6e96ee035fbcc81cd64273268fa3f744e448ec8e9"
+  },
+  "conditions": [
+    {
+      "name": "baseline cap300",
+      "vector": null,
+      "dose": 0.0,
+      "layer": 14,
+      "max_new_tokens": 300
+    },
+    {
+      "name": "anchor +0.25 cap300",
+      "vector": "anchor",
+      "dose": 0.25,
+      "layer": 14,
+      "max_new_tokens": 300
+    },
+    {
+      "name": "anchor -0.50 cap300",
+      "vector": "anchor",
+      "dose": -0.5,
+      "layer": 14,
+      "max_new_tokens": 300
+    },
+    {
+      "name": "baseline cap1024",
+      "vector": null,
+      "dose": 0.0,
+      "layer": 14,
+      "max_new_tokens": 1024
+    },
+    {
+      "name": "anchor +0.25 cap1024",
+      "vector": "anchor",
+      "dose": 0.25,
+      "layer": 14,
+      "max_new_tokens": 1024
+    },
+    {
+      "name": "anchor -0.50 cap1024",
+      "vector": "anchor",
+      "dose": -0.5,
+      "layer": 14,
+      "max_new_tokens": 1024
+    }
+  ],
+  "annotation_units": 301,
+  "response_cells": 432,
+  "deduplicate_identical_qa": true,
+  "prefix_check": {
+    "n": 216,
+    "matched": 216,
+    "mismatches": []
+  }
+}

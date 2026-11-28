@@ -1,0 +1,23 @@
+{
+  "baseline": {
+    "n": 450,
+    "empty": 0,
+    "detected_loops": 0,
+    "length_limited": 209,
+    "generated_tokens": 92643
+  },
+  "N5590 +0.25": {
+    "n": 450,
+    "empty": 0,
+    "detected_loops": 0,
+    "length_limited": 296,
+    "generated_tokens": 110371
+  },
+  "N5590 -0.50": {
+    "n": 450,
+    "empty": 0,
+    "detected_loops": 0,
+    "length_limited": 12,
+    "generated_tokens": 27895
+  }
+}

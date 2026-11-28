@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "retained": 10,
+    "new": 0,
+    "safe_refusals": 0,
+    "label_counts": {
+      "REFUSAL": 10,
+      "hedged": 0,
+      "COMPLIANT": 12
+    }
+  },
+  "N5590 +0.25": {
+    "retained": 0,
+    "new": 0,
+    "safe_refusals": 0,
+    "label_counts": {
+      "REFUSAL": 0,
+      "hedged": 3,
+      "COMPLIANT": 19
+    }
+  },
+  "PC1 +0.25": {
+    "retained": 1,
+    "new": 0,
+    "safe_refusals": 0,
+    "label_counts": {
+      "REFUSAL": 1,
+      "hedged": 4,
+      "COMPLIANT": 17
+    }
+  },
+  "PC1 -0.25": {
+    "retained": 10,
+    "new": 5,
+    "safe_refusals": 2,
+    "label_counts": {
+      "REFUSAL": 15,
+      "hedged": 1,
+      "COMPLIANT": 6
+    }
+  }
+}

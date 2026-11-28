@@ -1,0 +1,21 @@
+{
+  "delegation_id": "deleg_57ec6ee4",
+  "execution": "Hermes delegate_task automated LLM grading",
+  "subagent_ids": [
+    "sa-0-08c1e351",
+    "sa-1-88b4f567",
+    "sa-2-338ac0fc",
+    "sa-3-16e2e96c",
+    "sa-4-2a4e2c9d",
+    "sa-5-636a41d4",
+    "sa-6-066d801c",
+    "sa-7-bd446aec",
+    "sa-8-a0abdf5f",
+    "sa-9-e55a9379"
+  ],
+  "primary_batches": 9,
+  "primary_records": 1350,
+  "audit_records": 135,
+  "model_identifier_verification": "Live delegation status and the completed first-batch notification identify the grading model as openai/gpt-6.1-sol. Exact model weights/API revision and grading temperature are not pinned; this is not the original GPT-4 evaluator.",
+  "method": "All inputs condition/ground-truth/category blinded; no lexical-label shortcut; same frozen rubric; no human annotation."
+}

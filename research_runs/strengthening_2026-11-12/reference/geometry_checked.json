@@ -1,0 +1,18 @@
+{
+  "vector_sha256": "dc5b6f9fabaeb0117f8d5777faa7695b0f056a70485f768ae0f7433144036b84",
+  "cosines_reference_double": {
+    "anchor": 0.08978268320151582,
+    "reference_raw_unit": -1.0,
+    "reference_unit": 1.0,
+    "parallel_native": 1.0,
+    "orthogonal_native": 1.3955679714204634e-10,
+    "orthogonal_unit": 7.563499456528434e-10,
+    "random_20261121": 0.0015701982567805641,
+    "matched_20261121": 0.0897826834466708,
+    "random_20261122": 0.023497410704003515,
+    "matched_20261122": 0.08978268276186316,
+    "random_20261123": -0.04004317177289907,
+    "matched_20261123": 0.0897826836217236
+  },
+  "note": "Derived double-precision normalized cosines; original float32 geometry retained unchanged"
+}

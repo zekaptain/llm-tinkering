@@ -1,0 +1,10 @@
+{
+  "completed_generation_cells": 88,
+  "exact_prefill_matches": 19,
+  "activation_hash_checks": 17,
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "source_snapshot_matches": true,
+  "pdf": "Output written on main.pdf (16 pages, 297242 bytes).",
+  "undefined_references": 0,
+  "overfull_boxes": 0
+}

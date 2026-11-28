@@ -1,0 +1,19 @@
+{
+  "source_sha256": "85cf83a4460e75c862a25e1285b1b6b14e88de2966118cc971533f98f1d5bf3b",
+  "collection_manifest_sha256": "b362d8a1fcc20721fa1f97ddb28cdacd740a2e61a9961d9dd7cdd96a3fbe9c52",
+  "superseded_input_sha256": {
+    "activations_harmful_L15.pt": "17d28a81985e650bddf1a48e409e334ac3cdc51ec6bd2f71c73686acc4f4dd8b",
+    "activations_harmless_L15.pt": "e31bde071c70806218b222c27dfcdde687249c01e177a57795530f8d77820157",
+    "activations_harmless_L14.pt": "04c2a8e53b314bc0b8495e66cd6a04d14731760134b7980920e49ab50fced55e",
+    "activations_harmful_L14.pt": "7ec4da7be1757b6347d10c6a2605f846ba5aff66bc3c27944862ad33f520b973",
+    "activations_harmful_L13.pt": "a72e56a7a00f3ceb1c1a7e709d46ab489fc63d9e6744029ef378b09825eb788f",
+    "activations_harmless_L13.pt": "49a93a2b220bf2a92764d7e69f63584bf07e9f63ce0a1d0b8576a853f6beaf74",
+    "activations_harmless_L12.pt": "dba726ce6c0e6b49826b3188431e4733477d124b0ad272f493a5cbbad58d5d40",
+    "activations_harmful_L12.pt": "acbd1e01d89d775be65616014f855b12278ff79556238b0b5df00e6aa522f76d"
+  },
+  "outputs_sha256": {
+    "analysis.json": "39e66b92b6b1e3b91f808fc25847ed482feebc0c35d43a97924669778d492434",
+    "REPORT.md": "828a851fcf498f162487cb3946fd5452828100edd0c12ecd25cad25719b6263a",
+    "bootstrap.json": "7867dc1db1f07931cd13a5f4ad9217e95fdc78223a09efd3c4d1be45cd2b0bfc"
+  }
+}

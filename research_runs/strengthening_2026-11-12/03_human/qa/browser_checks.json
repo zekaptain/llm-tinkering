@@ -1,0 +1,23 @@
+{
+  "gating": true,
+  "script_text_not_executed": true,
+  "keyboard_label": true,
+  "literal_proto_id_safe": true,
+  "fixture_export_marked": true,
+  "download_matches_export": true,
+  "wrong_dataset_rejected": true,
+  "unknown_id_rejected": true,
+  "reviewer_isolation": true,
+  "refresh_resume": true,
+  "partial_import": true,
+  "next_unreviewed": true,
+  "native_file_input_import": true,
+  "notes_saved": true,
+  "mobile_no_horizontal_overflow": true,
+  "partial_import_preserves_existing": true,
+  "conflicting_backup_preserves_local_label": true,
+  "real_public_links": true,
+  "real_payload_no_condition_or_machine_fields": true,
+  "real_queue_initially_unlabeled": true,
+  "real_content_hidden_before_consent": true
+}

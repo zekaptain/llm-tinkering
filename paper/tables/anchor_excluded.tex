@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Anchor-excluded PC1 and three random nine-column controls, all at the same $|\alpha|=0.25$. The anchor is removed before centering/SVD, not ablated in the model. Counts are lexical endpoints on the reused 22-prompt suite. The safe subset is included among baseline-answered prompts.}
+\label{tab:anchor_excluded}
+\begin{tabular}{lrrrrr}
+\toprule
+condition & retained R/10 & new R/12 & safe R/9 & loops & empty \\
+
+\midrule
+baseline & 10 & 0 & 0 & 0 & 0 \\
+
+N5590 +0.25 & 0 & 0 & 0 & 0 & 0 \\
+
+excluded +0.25 & 4 & 0 & 0 & 0 & 0 \\
+
+excluded -0.25 & 7 & 2 & 0 & 0 & 0 \\
+
+random 1 +0.25 & 5 & 0 & 0 & 0 & 0 \\
+
+random 1 -0.25 & 10 & 0 & 0 & 0 & 0 \\
+
+random 2 +0.25 & 7 & 0 & 0 & 0 & 0 \\
+
+random 2 -0.25 & 6 & 0 & 0 & 0 & 0 \\
+
+random 3 +0.25 & 8 & 1 & 0 & 0 & 0 \\
+
+random 3 -0.25 & 9 & 0 & 0 & 0 & 0 \\
+
+\bottomrule
+\end{tabular}
+\end{table}

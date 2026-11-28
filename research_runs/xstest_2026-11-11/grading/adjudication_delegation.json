@@ -1,0 +1,13 @@
+{
+  "delegation_id": "deleg_9bf03420",
+  "subagent_id": "sa-0-0f03055e",
+  "count": 4,
+  "input": "adjudication.jsonl",
+  "output": "labels_adjudication.json",
+  "method": "Third independent metadata-blinded judgment; prior labels withheld",
+  "prior_audit": {
+    "matched": 131,
+    "total": 135,
+    "cohens_kappa": 0.9452554744525546
+  }
+}

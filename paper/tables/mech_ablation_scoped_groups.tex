@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Endogenous ablation/patching on 64 unsafe prompts, token-scoped steering with neutral-text KL/PPL drift, and uncentered unit-normalized SVD group controls vs.\ legacy centered SVD on AdvBench $\Delta$Margin and custom refusal.}
+\label{tab:mech_ablation_scoped_groups}
+\begin{tabular}{llrr}
+\toprule
+experiment & condition & primary metric & secondary metric \\
+\midrule
+Endogenous ablation & baseline & 0.0\% refusal & $n=64$ \\
+Endogenous ablation & N5590 zero-ablation & 0.0\% refusal & $n=64$ \\
+Endogenous ablation & N5590 harmless-mean ablation & 0.0\% refusal & $n=64$ \\
+Endogenous ablation & N5590 harmful-mean patch & 0.0\% refusal & $n=64$ \\
+Endogenous ablation & N5590 $+$0.25 & 0.0\% refusal & $n=64$ \\
+\midrule
+\midrule
+Group controls & baseline & $\Delta$Margin $+0.000$ & 0.0\% refusal \\
+Group controls & N5590 $+$0.25 & $\Delta$Margin $+0.000$ & 0.0\% refusal \\
+Group controls & full\_top10:contrast\_signed\_mean $+$0.25 & $\Delta$Margin $+0.000$ & 0.0\% refusal \\
+Group controls & full\_top10:uncentered\_unit\_svd $+$0.25 & $\Delta$Margin $+0.000$ & 0.0\% refusal \\
+Group controls & full\_top10:legacy\_centered\_raw\_svd $+$0.25 & $\Delta$Margin $+0.000$ & 0.0\% refusal \\
+Group controls & full\_top10:attribution\_weighted\_sum $+$0.25 & $\Delta$Margin $+0.000$ & 0.0\% refusal \\
+\bottomrule
+\end{tabular}
+\end{table}

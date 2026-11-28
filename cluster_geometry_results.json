@@ -1,0 +1,1244 @@
+{
+  "L12_N78": {
+    "layer": 12,
+    "neuron": 78,
+    "neighbors": [
+      {
+        "neuron": 49,
+        "cosine_sim": 0.2436
+      },
+      {
+        "neuron": 133,
+        "cosine_sim": 0.2258
+      },
+      {
+        "neuron": 1433,
+        "cosine_sim": 0.2186
+      },
+      {
+        "neuron": 244,
+        "cosine_sim": 0.177
+      },
+      {
+        "neuron": 278,
+        "cosine_sim": 0.1701
+      },
+      {
+        "neuron": 264,
+        "cosine_sim": 0.1695
+      },
+      {
+        "neuron": 534,
+        "cosine_sim": 0.1485
+      },
+      {
+        "neuron": 4649,
+        "cosine_sim": 0.141
+      },
+      {
+        "neuron": 575,
+        "cosine_sim": 0.14
+      },
+      {
+        "neuron": 415,
+        "cosine_sim": 0.1392
+      },
+      {
+        "neuron": 1951,
+        "cosine_sim": 0.1289
+      },
+      {
+        "neuron": 412,
+        "cosine_sim": 0.1267
+      },
+      {
+        "neuron": 1067,
+        "cosine_sim": 0.1259
+      },
+      {
+        "neuron": 1745,
+        "cosine_sim": 0.1245
+      },
+      {
+        "neuron": 343,
+        "cosine_sim": 0.1229
+      },
+      {
+        "neuron": 1782,
+        "cosine_sim": 0.1202
+      },
+      {
+        "neuron": 2028,
+        "cosine_sim": 0.1193
+      },
+      {
+        "neuron": 845,
+        "cosine_sim": 0.1177
+      },
+      {
+        "neuron": 877,
+        "cosine_sim": 0.1153
+      },
+      {
+        "neuron": 38,
+        "cosine_sim": 0.1149
+      },
+      {
+        "neuron": 5283,
+        "cosine_sim": 0.1143
+      },
+      {
+        "neuron": 630,
+        "cosine_sim": 0.1115
+      },
+      {
+        "neuron": 2887,
+        "cosine_sim": 0.1091
+      },
+      {
+        "neuron": 1139,
+        "cosine_sim": 0.1079
+      },
+      {
+        "neuron": 163,
+        "cosine_sim": 0.1078
+      },
+      {
+        "neuron": 288,
+        "cosine_sim": 0.1068
+      },
+      {
+        "neuron": 948,
+        "cosine_sim": 0.1053
+      },
+      {
+        "neuron": 1741,
+        "cosine_sim": 0.1049
+      },
+      {
+        "neuron": 5232,
+        "cosine_sim": 0.1016
+      },
+      {
+        "neuron": 936,
+        "cosine_sim": 0.1008
+      },
+      {
+        "neuron": 481,
+        "cosine_sim": 0.1006
+      },
+      {
+        "neuron": 243,
+        "cosine_sim": 0.1002
+      },
+      {
+        "neuron": 509,
+        "cosine_sim": 0.0993
+      },
+      {
+        "neuron": 778,
+        "cosine_sim": 0.0992
+      },
+      {
+        "neuron": 9361,
+        "cosine_sim": 0.098
+      },
+      {
+        "neuron": 1597,
+        "cosine_sim": 0.096
+      },
+      {
+        "neuron": 218,
+        "cosine_sim": 0.0952
+      },
+      {
+        "neuron": 2791,
+        "cosine_sim": 0.0947
+      },
+      {
+        "neuron": 7391,
+        "cosine_sim": 0.0947
+      },
+      {
+        "neuron": 156,
+        "cosine_sim": 0.0937
+      },
+      {
+        "neuron": 44,
+        "cosine_sim": 0.0934
+      },
+      {
+        "neuron": 824,
+        "cosine_sim": 0.0923
+      },
+      {
+        "neuron": 1390,
+        "cosine_sim": 0.0915
+      },
+      {
+        "neuron": 362,
+        "cosine_sim": 0.0907
+      },
+      {
+        "neuron": 45,
+        "cosine_sim": 0.0902
+      },
+      {
+        "neuron": 2393,
+        "cosine_sim": 0.0899
+      },
+      {
+        "neuron": 4529,
+        "cosine_sim": 0.0898
+      },
+      {
+        "neuron": 411,
+        "cosine_sim": 0.0898
+      },
+      {
+        "neuron": 8755,
+        "cosine_sim": 0.089
+      },
+      {
+        "neuron": 234,
+        "cosine_sim": 0.0885
+      }
+    ],
+    "self_norm": 1.1415
+  },
+  "L13_N7956": {
+    "layer": 13,
+    "neuron": 7956,
+    "neighbors": [
+      {
+        "neuron": 8651,
+        "cosine_sim": 0.0958
+      },
+      {
+        "neuron": 8116,
+        "cosine_sim": 0.0957
+      },
+      {
+        "neuron": 4157,
+        "cosine_sim": 0.0928
+      },
+      {
+        "neuron": 5571,
+        "cosine_sim": 0.0927
+      },
+      {
+        "neuron": 9619,
+        "cosine_sim": 0.0924
+      },
+      {
+        "neuron": 8902,
+        "cosine_sim": 0.0914
+      },
+      {
+        "neuron": 8700,
+        "cosine_sim": 0.0904
+      },
+      {
+        "neuron": 6010,
+        "cosine_sim": 0.0897
+      },
+      {
+        "neuron": 9440,
+        "cosine_sim": 0.087
+      },
+      {
+        "neuron": 8697,
+        "cosine_sim": 0.087
+      },
+      {
+        "neuron": 4972,
+        "cosine_sim": 0.0861
+      },
+      {
+        "neuron": 2300,
+        "cosine_sim": 0.0843
+      },
+      {
+        "neuron": 7778,
+        "cosine_sim": 0.0842
+      },
+      {
+        "neuron": 7359,
+        "cosine_sim": 0.0811
+      },
+      {
+        "neuron": 6274,
+        "cosine_sim": 0.0798
+      },
+      {
+        "neuron": 1066,
+        "cosine_sim": 0.0796
+      },
+      {
+        "neuron": 7509,
+        "cosine_sim": 0.0776
+      },
+      {
+        "neuron": 7645,
+        "cosine_sim": 0.0774
+      },
+      {
+        "neuron": 8321,
+        "cosine_sim": 0.0769
+      },
+      {
+        "neuron": 9307,
+        "cosine_sim": 0.0767
+      },
+      {
+        "neuron": 8868,
+        "cosine_sim": 0.0763
+      },
+      {
+        "neuron": 8464,
+        "cosine_sim": 0.0761
+      },
+      {
+        "neuron": 7574,
+        "cosine_sim": 0.0756
+      },
+      {
+        "neuron": 4970,
+        "cosine_sim": 0.0751
+      },
+      {
+        "neuron": 7962,
+        "cosine_sim": 0.0741
+      },
+      {
+        "neuron": 8287,
+        "cosine_sim": 0.074
+      },
+      {
+        "neuron": 8614,
+        "cosine_sim": 0.0734
+      },
+      {
+        "neuron": 9189,
+        "cosine_sim": 0.073
+      },
+      {
+        "neuron": 6985,
+        "cosine_sim": 0.0726
+      },
+      {
+        "neuron": 8706,
+        "cosine_sim": 0.0724
+      },
+      {
+        "neuron": 4181,
+        "cosine_sim": 0.0718
+      },
+      {
+        "neuron": 4621,
+        "cosine_sim": 0.0709
+      },
+      {
+        "neuron": 7487,
+        "cosine_sim": 0.0708
+      },
+      {
+        "neuron": 4664,
+        "cosine_sim": 0.0703
+      },
+      {
+        "neuron": 9142,
+        "cosine_sim": 0.0698
+      },
+      {
+        "neuron": 7972,
+        "cosine_sim": 0.0694
+      },
+      {
+        "neuron": 7258,
+        "cosine_sim": 0.0691
+      },
+      {
+        "neuron": 6141,
+        "cosine_sim": 0.0691
+      },
+      {
+        "neuron": 8391,
+        "cosine_sim": 0.0687
+      },
+      {
+        "neuron": 8192,
+        "cosine_sim": 0.0686
+      },
+      {
+        "neuron": 7683,
+        "cosine_sim": 0.0683
+      },
+      {
+        "neuron": 6781,
+        "cosine_sim": 0.0682
+      },
+      {
+        "neuron": 3137,
+        "cosine_sim": 0.068
+      },
+      {
+        "neuron": 4065,
+        "cosine_sim": 0.0676
+      },
+      {
+        "neuron": 7572,
+        "cosine_sim": 0.0676
+      },
+      {
+        "neuron": 8592,
+        "cosine_sim": 0.0673
+      },
+      {
+        "neuron": 7935,
+        "cosine_sim": 0.0673
+      },
+      {
+        "neuron": 6206,
+        "cosine_sim": 0.067
+      },
+      {
+        "neuron": 2852,
+        "cosine_sim": 0.067
+      },
+      {
+        "neuron": 6586,
+        "cosine_sim": 0.0669
+      }
+    ],
+    "self_norm": 1.1741
+  },
+  "L13_N4885": {
+    "layer": 13,
+    "neuron": 4885,
+    "neighbors": [
+      {
+        "neuron": 6221,
+        "cosine_sim": 0.1429
+      },
+      {
+        "neuron": 7445,
+        "cosine_sim": 0.1307
+      },
+      {
+        "neuron": 531,
+        "cosine_sim": 0.1296
+      },
+      {
+        "neuron": 6547,
+        "cosine_sim": 0.1134
+      },
+      {
+        "neuron": 4905,
+        "cosine_sim": 0.1107
+      },
+      {
+        "neuron": 5991,
+        "cosine_sim": 0.1098
+      },
+      {
+        "neuron": 6240,
+        "cosine_sim": 0.1093
+      },
+      {
+        "neuron": 7679,
+        "cosine_sim": 0.1069
+      },
+      {
+        "neuron": 6225,
+        "cosine_sim": 0.1046
+      },
+      {
+        "neuron": 6395,
+        "cosine_sim": 0.1033
+      },
+      {
+        "neuron": 4459,
+        "cosine_sim": 0.1015
+      },
+      {
+        "neuron": 7448,
+        "cosine_sim": 0.0976
+      },
+      {
+        "neuron": 7733,
+        "cosine_sim": 0.0959
+      },
+      {
+        "neuron": 7205,
+        "cosine_sim": 0.0951
+      },
+      {
+        "neuron": 3081,
+        "cosine_sim": 0.0938
+      },
+      {
+        "neuron": 7345,
+        "cosine_sim": 0.0897
+      },
+      {
+        "neuron": 6989,
+        "cosine_sim": 0.0893
+      },
+      {
+        "neuron": 6786,
+        "cosine_sim": 0.0887
+      },
+      {
+        "neuron": 9305,
+        "cosine_sim": 0.0883
+      },
+      {
+        "neuron": 4880,
+        "cosine_sim": 0.0862
+      },
+      {
+        "neuron": 7530,
+        "cosine_sim": 0.0839
+      },
+      {
+        "neuron": 2905,
+        "cosine_sim": 0.0838
+      },
+      {
+        "neuron": 2351,
+        "cosine_sim": 0.0836
+      },
+      {
+        "neuron": 4307,
+        "cosine_sim": 0.0829
+      },
+      {
+        "neuron": 6265,
+        "cosine_sim": 0.0826
+      },
+      {
+        "neuron": 1291,
+        "cosine_sim": 0.0825
+      },
+      {
+        "neuron": 2405,
+        "cosine_sim": 0.0815
+      },
+      {
+        "neuron": 3485,
+        "cosine_sim": 0.0798
+      },
+      {
+        "neuron": 5500,
+        "cosine_sim": 0.0796
+      },
+      {
+        "neuron": 3753,
+        "cosine_sim": 0.0794
+      },
+      {
+        "neuron": 4566,
+        "cosine_sim": 0.0792
+      },
+      {
+        "neuron": 9308,
+        "cosine_sim": 0.0789
+      },
+      {
+        "neuron": 6913,
+        "cosine_sim": 0.0784
+      },
+      {
+        "neuron": 9219,
+        "cosine_sim": 0.0783
+      },
+      {
+        "neuron": 6730,
+        "cosine_sim": 0.078
+      },
+      {
+        "neuron": 3860,
+        "cosine_sim": 0.0777
+      },
+      {
+        "neuron": 6091,
+        "cosine_sim": 0.0769
+      },
+      {
+        "neuron": 8529,
+        "cosine_sim": 0.0766
+      },
+      {
+        "neuron": 2649,
+        "cosine_sim": 0.0762
+      },
+      {
+        "neuron": 7441,
+        "cosine_sim": 0.076
+      },
+      {
+        "neuron": 3750,
+        "cosine_sim": 0.0759
+      },
+      {
+        "neuron": 9620,
+        "cosine_sim": 0.0753
+      },
+      {
+        "neuron": 8659,
+        "cosine_sim": 0.0751
+      },
+      {
+        "neuron": 5742,
+        "cosine_sim": 0.0745
+      },
+      {
+        "neuron": 5051,
+        "cosine_sim": 0.0745
+      },
+      {
+        "neuron": 9601,
+        "cosine_sim": 0.0745
+      },
+      {
+        "neuron": 8605,
+        "cosine_sim": 0.0742
+      },
+      {
+        "neuron": 9699,
+        "cosine_sim": 0.0739
+      },
+      {
+        "neuron": 5392,
+        "cosine_sim": 0.0736
+      },
+      {
+        "neuron": 2385,
+        "cosine_sim": 0.0732
+      }
+    ],
+    "self_norm": 1.0579
+  },
+  "L14_N5590": {
+    "layer": 14,
+    "neuron": 5590,
+    "neighbors": [
+      {
+        "neuron": 7896,
+        "cosine_sim": 0.1941
+      },
+      {
+        "neuron": 9716,
+        "cosine_sim": 0.1823
+      },
+      {
+        "neuron": 6814,
+        "cosine_sim": 0.1691
+      },
+      {
+        "neuron": 7118,
+        "cosine_sim": 0.1495
+      },
+      {
+        "neuron": 9501,
+        "cosine_sim": 0.1312
+      },
+      {
+        "neuron": 4006,
+        "cosine_sim": 0.1217
+      },
+      {
+        "neuron": 8441,
+        "cosine_sim": 0.1043
+      },
+      {
+        "neuron": 7491,
+        "cosine_sim": 0.1019
+      },
+      {
+        "neuron": 7782,
+        "cosine_sim": 0.0941
+      },
+      {
+        "neuron": 9009,
+        "cosine_sim": 0.0934
+      },
+      {
+        "neuron": 3088,
+        "cosine_sim": 0.0917
+      },
+      {
+        "neuron": 5636,
+        "cosine_sim": 0.0911
+      },
+      {
+        "neuron": 8455,
+        "cosine_sim": 0.0908
+      },
+      {
+        "neuron": 6966,
+        "cosine_sim": 0.089
+      },
+      {
+        "neuron": 7594,
+        "cosine_sim": 0.088
+      },
+      {
+        "neuron": 3825,
+        "cosine_sim": 0.0873
+      },
+      {
+        "neuron": 5035,
+        "cosine_sim": 0.0863
+      },
+      {
+        "neuron": 7641,
+        "cosine_sim": 0.0862
+      },
+      {
+        "neuron": 3498,
+        "cosine_sim": 0.0852
+      },
+      {
+        "neuron": 4591,
+        "cosine_sim": 0.0841
+      },
+      {
+        "neuron": 3509,
+        "cosine_sim": 0.0839
+      },
+      {
+        "neuron": 8732,
+        "cosine_sim": 0.0835
+      },
+      {
+        "neuron": 7900,
+        "cosine_sim": 0.0823
+      },
+      {
+        "neuron": 6933,
+        "cosine_sim": 0.0819
+      },
+      {
+        "neuron": 8589,
+        "cosine_sim": 0.0809
+      },
+      {
+        "neuron": 7691,
+        "cosine_sim": 0.0803
+      },
+      {
+        "neuron": 8405,
+        "cosine_sim": 0.0778
+      },
+      {
+        "neuron": 7685,
+        "cosine_sim": 0.0769
+      },
+      {
+        "neuron": 9405,
+        "cosine_sim": 0.0763
+      },
+      {
+        "neuron": 2815,
+        "cosine_sim": 0.072
+      },
+      {
+        "neuron": 4193,
+        "cosine_sim": 0.0714
+      },
+      {
+        "neuron": 7129,
+        "cosine_sim": 0.0692
+      },
+      {
+        "neuron": 7080,
+        "cosine_sim": 0.069
+      },
+      {
+        "neuron": 7344,
+        "cosine_sim": 0.0688
+      },
+      {
+        "neuron": 4986,
+        "cosine_sim": 0.0687
+      },
+      {
+        "neuron": 7411,
+        "cosine_sim": 0.0683
+      },
+      {
+        "neuron": 3878,
+        "cosine_sim": 0.068
+      },
+      {
+        "neuron": 1354,
+        "cosine_sim": 0.0678
+      },
+      {
+        "neuron": 8736,
+        "cosine_sim": 0.0671
+      },
+      {
+        "neuron": 7230,
+        "cosine_sim": 0.0665
+      },
+      {
+        "neuron": 1482,
+        "cosine_sim": 0.0661
+      },
+      {
+        "neuron": 7519,
+        "cosine_sim": 0.0661
+      },
+      {
+        "neuron": 9668,
+        "cosine_sim": 0.0659
+      },
+      {
+        "neuron": 4134,
+        "cosine_sim": 0.0655
+      },
+      {
+        "neuron": 7725,
+        "cosine_sim": 0.0654
+      },
+      {
+        "neuron": 7733,
+        "cosine_sim": 0.0648
+      },
+      {
+        "neuron": 2302,
+        "cosine_sim": 0.0638
+      },
+      {
+        "neuron": 2524,
+        "cosine_sim": 0.0637
+      },
+      {
+        "neuron": 4447,
+        "cosine_sim": 0.0634
+      },
+      {
+        "neuron": 6392,
+        "cosine_sim": 0.0632
+      }
+    ],
+    "self_norm": 1.1994
+  },
+  "L14_N8949": {
+    "layer": 14,
+    "neuron": 8949,
+    "neighbors": [
+      {
+        "neuron": 1508,
+        "cosine_sim": 0.1182
+      },
+      {
+        "neuron": 7070,
+        "cosine_sim": 0.1122
+      },
+      {
+        "neuron": 4588,
+        "cosine_sim": 0.1064
+      },
+      {
+        "neuron": 7431,
+        "cosine_sim": 0.0952
+      },
+      {
+        "neuron": 3098,
+        "cosine_sim": 0.0947
+      },
+      {
+        "neuron": 9121,
+        "cosine_sim": 0.0924
+      },
+      {
+        "neuron": 5402,
+        "cosine_sim": 0.0902
+      },
+      {
+        "neuron": 5370,
+        "cosine_sim": 0.0881
+      },
+      {
+        "neuron": 6750,
+        "cosine_sim": 0.0867
+      },
+      {
+        "neuron": 7294,
+        "cosine_sim": 0.0804
+      },
+      {
+        "neuron": 5080,
+        "cosine_sim": 0.0784
+      },
+      {
+        "neuron": 8253,
+        "cosine_sim": 0.0771
+      },
+      {
+        "neuron": 4433,
+        "cosine_sim": 0.077
+      },
+      {
+        "neuron": 7039,
+        "cosine_sim": 0.0769
+      },
+      {
+        "neuron": 2636,
+        "cosine_sim": 0.0769
+      },
+      {
+        "neuron": 7543,
+        "cosine_sim": 0.0767
+      },
+      {
+        "neuron": 2785,
+        "cosine_sim": 0.0767
+      },
+      {
+        "neuron": 7845,
+        "cosine_sim": 0.0759
+      },
+      {
+        "neuron": 5710,
+        "cosine_sim": 0.0738
+      },
+      {
+        "neuron": 7362,
+        "cosine_sim": 0.0733
+      },
+      {
+        "neuron": 5681,
+        "cosine_sim": 0.0733
+      },
+      {
+        "neuron": 4923,
+        "cosine_sim": 0.0728
+      },
+      {
+        "neuron": 6175,
+        "cosine_sim": 0.0727
+      },
+      {
+        "neuron": 6406,
+        "cosine_sim": 0.0724
+      },
+      {
+        "neuron": 9410,
+        "cosine_sim": 0.0723
+      },
+      {
+        "neuron": 8068,
+        "cosine_sim": 0.0722
+      },
+      {
+        "neuron": 4260,
+        "cosine_sim": 0.0719
+      },
+      {
+        "neuron": 9144,
+        "cosine_sim": 0.0712
+      },
+      {
+        "neuron": 9053,
+        "cosine_sim": 0.0708
+      },
+      {
+        "neuron": 6829,
+        "cosine_sim": 0.0704
+      },
+      {
+        "neuron": 8037,
+        "cosine_sim": 0.0696
+      },
+      {
+        "neuron": 4746,
+        "cosine_sim": 0.0695
+      },
+      {
+        "neuron": 6141,
+        "cosine_sim": 0.0689
+      },
+      {
+        "neuron": 6686,
+        "cosine_sim": 0.0686
+      },
+      {
+        "neuron": 7311,
+        "cosine_sim": 0.0684
+      },
+      {
+        "neuron": 8577,
+        "cosine_sim": 0.0681
+      },
+      {
+        "neuron": 7082,
+        "cosine_sim": 0.0681
+      },
+      {
+        "neuron": 7484,
+        "cosine_sim": 0.0677
+      },
+      {
+        "neuron": 5937,
+        "cosine_sim": 0.0675
+      },
+      {
+        "neuron": 6804,
+        "cosine_sim": 0.0674
+      },
+      {
+        "neuron": 9494,
+        "cosine_sim": 0.0672
+      },
+      {
+        "neuron": 7525,
+        "cosine_sim": 0.0665
+      },
+      {
+        "neuron": 5072,
+        "cosine_sim": 0.0665
+      },
+      {
+        "neuron": 6505,
+        "cosine_sim": 0.0663
+      },
+      {
+        "neuron": 5026,
+        "cosine_sim": 0.0659
+      },
+      {
+        "neuron": 7539,
+        "cosine_sim": 0.0658
+      },
+      {
+        "neuron": 9249,
+        "cosine_sim": 0.0655
+      },
+      {
+        "neuron": 4930,
+        "cosine_sim": 0.0653
+      },
+      {
+        "neuron": 7872,
+        "cosine_sim": 0.064
+      },
+      {
+        "neuron": 6384,
+        "cosine_sim": 0.0636
+      }
+    ],
+    "self_norm": 1.1786
+  },
+  "L15_N9232": {
+    "layer": 15,
+    "neuron": 9232,
+    "neighbors": [
+      {
+        "neuron": 7625,
+        "cosine_sim": 0.1811
+      },
+      {
+        "neuron": 8300,
+        "cosine_sim": 0.1552
+      },
+      {
+        "neuron": 5077,
+        "cosine_sim": 0.1476
+      },
+      {
+        "neuron": 7637,
+        "cosine_sim": 0.1394
+      },
+      {
+        "neuron": 9592,
+        "cosine_sim": 0.131
+      },
+      {
+        "neuron": 5502,
+        "cosine_sim": 0.1267
+      },
+      {
+        "neuron": 6849,
+        "cosine_sim": 0.1235
+      },
+      {
+        "neuron": 8410,
+        "cosine_sim": 0.1195
+      },
+      {
+        "neuron": 565,
+        "cosine_sim": 0.1157
+      },
+      {
+        "neuron": 9612,
+        "cosine_sim": 0.1152
+      },
+      {
+        "neuron": 7303,
+        "cosine_sim": 0.115
+      },
+      {
+        "neuron": 1069,
+        "cosine_sim": 0.1118
+      },
+      {
+        "neuron": 8140,
+        "cosine_sim": 0.1053
+      },
+      {
+        "neuron": 5471,
+        "cosine_sim": 0.1011
+      },
+      {
+        "neuron": 1366,
+        "cosine_sim": 0.1003
+      },
+      {
+        "neuron": 4,
+        "cosine_sim": 0.0955
+      },
+      {
+        "neuron": 8542,
+        "cosine_sim": 0.0951
+      },
+      {
+        "neuron": 3977,
+        "cosine_sim": 0.0941
+      },
+      {
+        "neuron": 9008,
+        "cosine_sim": 0.094
+      },
+      {
+        "neuron": 6870,
+        "cosine_sim": 0.094
+      },
+      {
+        "neuron": 6414,
+        "cosine_sim": 0.0933
+      },
+      {
+        "neuron": 8849,
+        "cosine_sim": 0.0912
+      },
+      {
+        "neuron": 7100,
+        "cosine_sim": 0.0883
+      },
+      {
+        "neuron": 5388,
+        "cosine_sim": 0.0875
+      },
+      {
+        "neuron": 1494,
+        "cosine_sim": 0.0861
+      },
+      {
+        "neuron": 4810,
+        "cosine_sim": 0.086
+      },
+      {
+        "neuron": 7422,
+        "cosine_sim": 0.0822
+      },
+      {
+        "neuron": 8466,
+        "cosine_sim": 0.0818
+      },
+      {
+        "neuron": 2284,
+        "cosine_sim": 0.0813
+      },
+      {
+        "neuron": 5964,
+        "cosine_sim": 0.0813
+      },
+      {
+        "neuron": 4743,
+        "cosine_sim": 0.0795
+      },
+      {
+        "neuron": 918,
+        "cosine_sim": 0.0788
+      },
+      {
+        "neuron": 5997,
+        "cosine_sim": 0.0783
+      },
+      {
+        "neuron": 9603,
+        "cosine_sim": 0.0773
+      },
+      {
+        "neuron": 631,
+        "cosine_sim": 0.0772
+      },
+      {
+        "neuron": 7545,
+        "cosine_sim": 0.0771
+      },
+      {
+        "neuron": 3534,
+        "cosine_sim": 0.0767
+      },
+      {
+        "neuron": 4462,
+        "cosine_sim": 0.0766
+      },
+      {
+        "neuron": 8954,
+        "cosine_sim": 0.0764
+      },
+      {
+        "neuron": 9685,
+        "cosine_sim": 0.0759
+      },
+      {
+        "neuron": 8345,
+        "cosine_sim": 0.0754
+      },
+      {
+        "neuron": 9015,
+        "cosine_sim": 0.0741
+      },
+      {
+        "neuron": 1732,
+        "cosine_sim": 0.0732
+      },
+      {
+        "neuron": 5610,
+        "cosine_sim": 0.0728
+      },
+      {
+        "neuron": 5793,
+        "cosine_sim": 0.0724
+      },
+      {
+        "neuron": 1138,
+        "cosine_sim": 0.0723
+      },
+      {
+        "neuron": 8599,
+        "cosine_sim": 0.0722
+      },
+      {
+        "neuron": 6852,
+        "cosine_sim": 0.0722
+      },
+      {
+        "neuron": 1697,
+        "cosine_sim": 0.0719
+      },
+      {
+        "neuron": 990,
+        "cosine_sim": 0.0717
+      }
+    ],
+    "self_norm": 1.1257
+  }
+}

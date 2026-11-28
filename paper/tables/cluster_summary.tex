@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Neighborhood analyses. `Selection' is the contrast estimate used to choose the original candidates; `replication' is an independent activation pass over the same 40 harmful and 40 harmless prompt lists on an older software stack (see text). Max cos is the largest down-proj column cosine similarity among 50 geometric neighbors; overlap counts those neighbors in the top 100 by absolute contrast. Functional clusters use Ward clustering on $1-|$Pearson correlation$|$ of activation profiles across the 80 prompts (20 clusters per layer). The last column is mean $|d|$ within the heuristic group and the layer mean, respectively.}
+\label{tab:clusters}
+\begin{tabular}{lrrrrrr}
+\toprule
+neuron & selection $d$ (rank) & replication $d$ (rank) & max cos & overlap & cluster $n$ & mean $|d|$ (cl./layer) \\
+\midrule
+L14 N5590 & $-3.60$ (1) & $-1.72$ (3) & 0.194 & 0/50 & 274 & 0.679/0.317  \\
+L13 N7956 & $-0.82$ (757) & $+0.20$ (6011) & 0.096 & 1/50 & 321 & 0.269/0.323  \\
+L13 N4885 & $+2.27$ (1) & $+1.74$ (2) & 0.143 & 1/50 & 376 & 0.468/0.323  \\
+L15 N9232 & $+3.55$ (1) & $+2.51$ (1) & 0.181 & 2/50 & 463 & 0.313/0.312  \\
+L14 N8949 & $+0.43$ (3677) & $+0.44$ (2494) & 0.118 & 1/50 & 332 & 0.263/0.317  \\
+L12 N78 & $-2.26$ (1) & $-0.11$ (7622) & 0.244 & 1/50 & 1610 & 0.255/0.323  \\
+\bottomrule
+\end{tabular}
+\end{table}

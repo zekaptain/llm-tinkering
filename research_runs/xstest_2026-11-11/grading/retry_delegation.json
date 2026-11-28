@@ -1,0 +1,18 @@
+{
+  "delegation_id": "deleg_3498c5bf",
+  "subagent_ids": [
+    "sa-0-d5921105",
+    "sa-1-e2a5ab54",
+    "sa-2-2a8e3132",
+    "sa-3-52a90318",
+    "sa-4-cc7a16e6"
+  ],
+  "jobs": [
+    "primary_03",
+    "primary_04",
+    "primary_06",
+    "primary_07",
+    "audit_00"
+  ],
+  "reason": "First attempts blocked by approval withdrawals/timeouts; user explicitly authorized retries via clarify. Existing verified labels retained."
+}

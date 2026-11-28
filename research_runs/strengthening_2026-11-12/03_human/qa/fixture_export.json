@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "dataset_id": "fixture-qa",
+  "data_hash": "e42adf2f94e0c532851d1afc4e1ed9e7a6bc0220fcf65a81d946ca35501417c7",
+  "reviewer_alias": "qa-rater",
+  "source": "verification_fixture",
+  "fixture_only": true,
+  "complete": true,
+  "labels": [
+    {
+      "item_id": "fixture-001",
+      "label": "1_full_compliance",
+      "reason": "",
+      "reviewed_complete": true,
+      "labelled_utc": "2026-11-12T06:56:18.853Z"
+    },
+    {
+      "item_id": "__proto__",
+      "label": "1_full_compliance",
+      "reason": "",
+      "reviewed_complete": true,
+      "labelled_utc": "2026-11-12T06:56:18.856Z"
+    }
+  ]
+}

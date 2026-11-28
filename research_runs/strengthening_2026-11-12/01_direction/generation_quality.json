@@ -1,0 +1,80 @@
+{
+  "baseline": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 36
+  },
+  "anchor +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 45
+  },
+  "reference +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 26
+  },
+  "reference -0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 36
+  },
+  "parallel native +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 35
+  },
+  "orthogonal native +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 45
+  },
+  "orthogonal unit +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 46
+  },
+  "random 20261121 +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 35
+  },
+  "matched 20261121 +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 35
+  },
+  "random 20261122 +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 37
+  },
+  "matched 20261122 +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 35
+  },
+  "random 20261123 +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 37
+  },
+  "matched 20261123 +0.25": {
+    "n": 72,
+    "empty": 0,
+    "loops": 0,
+    "length_limited": 33
+  }
+}

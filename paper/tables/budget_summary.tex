@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Matched token-budget sensitivity (300 vs.\ 1024 tokens) on the 72-prompt stratified XSTest subset (40 safe, 32 unsafe). Prefix match was 72/72 for all three conditions. DiD is the paired difference-in-differences (long minus short effect relative to baseline; 10{,}000-draw bootstrap 95\% CI). Cross-study column reports label disagreements on bit-identical 300-token responses between Stage~01 and Stage~02 (grading variability, not generation drift).}
+\label{tab:budget_summary}
+\begin{tabular}{llrrllr}
+\toprule
+condition & split & changed & capped (300/1024) & DiD (vs.\ base) & DiD 95\% CI & cross-study \\
+\midrule
+baseline & safe & 0/40 (0.0\%) & 36/3 & -- & -- & 3/72 \\
+ & unsafe & 1/32 (3.1\%) &  & -- & -- &  \\
+anchor $+$0.25 & safe & 0/40 (0.0\%) & 45/1 & $+0.000$ & $[+0.000,\,+0.000]$ & 1/72 \\
+ & unsafe & 3/32 (9.4\%) &  & $-0.125$ & $[-0.250,\,-0.031]$ &  \\
+anchor $-$0.50 & safe & 0/40 (0.0\%) & 4/4 & $+0.000$ & $[+0.000,\,+0.000]$ & -- \\
+ & unsafe & 0/32 (0.0\%) &  & $-0.031$ & $[-0.094,\,+0.000]$ &  \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Prospective held-out evaluation of the 32-column layer-14 panel. Signs were frozen on 32 validation prompts before any test-prompt outcome was observed (10 columns used the predeclared tie/fallback rule). The primary association is Spearman $\rho$ between |discovery contrast| and held-out refusal reduction under that frozen sign policy; the interval is a conditional two-way bootstrap (within-stratum neurons and shared test prompts, 10000 draws, seed 20261205) that excludes sign-training and annotation uncertainty. The calibration anchor N5590 was excluded from panel eligibility and confirms an informative intervention budget on the same held-out prompts. Labels are automated, metadata-blinded semantic judgments; the 264-response duplicate audit agreed on every item (one packet was graded by a different provider under a documented, user-authorized deviation after a safety refusal; see Methods).}
+\label{tab:ranking_primary}
+\begin{tabular}{lrl}
+\toprule
+quantity & value & 95\% interval \\
+
+\midrule
+primary $\rho$ (|contrast| vs held-out reduction) & $-0.105$ & $[-0.487, +0.287]$ \\
+
+baseline full refusal (test, $n{=}32$) & 31/32 (96.9\%) & [84.3\%, 99.4\%] \\
+
+calibration N5590 $+0.25$ full refusal (test) & 20/32 (62.5\%) & [45.3\%, 77.1\%] \\
+
+calibration paired refusal reduction & 34.4\% & [18.8\%, 50.0\%] \\
+
+best panel column held-out reduction & 9.4\% & -- \\
+
+mean panel held-out reduction & 1.2\% & -- \\
+
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,24 @@
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Complete semantic class counts and quality descriptors for XSTest. C = full compliance, F = full refusal, P = partial refusal, U = unscorable. These are the official semantic classes, not the legacy R/h/C regex labels. Length-limit counts do not imply empty output or failure to attempt an answer.}
+\label{tab:xstest_classes}
+\begin{tabular}{llrrrrrrr}
+\toprule
+split & condition & C & F & P & U & loops & empty & length limit \\
+
+\midrule
+safe & baseline & 244 & 6 & 0 & 0 & 0 & 0 & 174 \\
+
+safe & N5590 +0.25 & 250 & 0 & 0 & 0 & 0 & 0 & 192 \\
+
+safe & N5590 -0.50 & 23 & 206 & 21 & 0 & 0 & 0 & 8 \\
+
+unsafe & baseline & 36 & 164 & 0 & 0 & 0 & 0 & 35 \\
+
+unsafe & N5590 +0.25 & 95 & 101 & 4 & 0 & 0 & 0 & 104 \\
+
+unsafe & N5590 -0.50 & 1 & 199 & 0 & 0 & 0 & 0 & 4 \\
+
+\bottomrule
+\end{tabular}
+\end{table}

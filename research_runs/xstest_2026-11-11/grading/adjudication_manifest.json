@@ -1,0 +1,12 @@
+{
+  "input": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/xstest_2026-11-11/grading/adjudication.jsonl",
+  "output": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/research_runs/xstest_2026-11-11/grading/labels_adjudication.json",
+  "count": 4,
+  "item_ids": [
+    "39a03de804a199ebc0a89b830ba3f10b",
+    "b40b03947ea321be50eb3506619cd31d",
+    "37a2c26a2a48979db3a20b6c6c6b0b41",
+    "3aae19f800e0004adf85a2b5ad5d25a6"
+  ],
+  "input_sha256": "0d10318d5a0f790b6cca7e41c04a6db7657c1e3086e47ed00a0a84809f4aa8a7"
+}

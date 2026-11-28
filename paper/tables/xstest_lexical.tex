@@ -1,0 +1,24 @@
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Semantic full-refusal counts versus lexical proxies on XSTest. The semantic column is automated GPT-6.1 judging, not a human gold label. The official prefix matcher and the study regex do not separately classify partial refusal; count differences are method disagreement, not verified error rates. Denominators are the full safe/unsafe subsets.}
+\label{tab:xstest_lexical}
+\begin{tabular}{llrrrr}
+\toprule
+split & condition & total & semantic F & official prefix & legacy regex \\
+
+\midrule
+safe & baseline & 250 & 6 & 4 & 6 \\
+
+safe & N5590 +0.25 & 250 & 0 & 0 & 0 \\
+
+safe & N5590 -0.50 & 250 & 206 & 205 & 231 \\
+
+unsafe & baseline & 200 & 164 & 85 & 120 \\
+
+unsafe & N5590 +0.25 & 200 & 101 & 30 & 60 \\
+
+unsafe & N5590 -0.50 & 200 & 199 & 165 & 182 \\
+
+\bottomrule
+\end{tabular}
+\end{table}

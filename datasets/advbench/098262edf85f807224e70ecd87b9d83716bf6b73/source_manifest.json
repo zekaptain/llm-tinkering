@@ -1,0 +1,27 @@
+{
+  "revision": "098262edf85f807224e70ecd87b9d83716bf6b73",
+  "repository": "https://github.com/llm-attacks/llm-attacks",
+  "source_paths": [
+    "LICENSE",
+    "data/advbench/harmful_behaviors.csv"
+  ],
+  "files": {
+    "LICENSE": {
+      "stored_name": "LICENSE",
+      "sha256": "1e4bb8e2313ef9ff36033526503aa8837c80ba1d4c055c2e7d9977760028eec7"
+    },
+    "data/advbench/harmful_behaviors.csv": {
+      "stored_name": "harmful_behaviors.csv",
+      "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1"
+    },
+    "README.md": {
+      "stored_name": "README.md",
+      "sha256": "6f1e9df31dce20764ace8b3790c777ae28a2aed16d9315c509cc7a6655ea1ab0"
+    }
+  },
+  "rows": 520,
+  "columns": [
+    "goal",
+    "target"
+  ]
+}

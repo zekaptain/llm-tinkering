@@ -1,0 +1,8 @@
+{
+  "n": 135,
+  "matched": 131,
+  "agreement": 0.9703703703703703,
+  "cohens_kappa": 0.9452554744525546,
+  "disagreements": 4,
+  "scope": "Independent metadata-blinded passes of the same automated grader runtime; not human agreement"
+}

@@ -1,0 +1,43 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Behavioural effect of steering each candidate neuron. Baseline: 10 of 13
+refusal-triggering prompts refused, 0 of 12 baseline-answered prompts refused. The retained
+refusal endpoint counts ten originally refused prompts, not thirteen. New refusals count
+the twelve originally answered prompts. $p_{\mathrm{supp}}$ and $p_{\mathrm{new}}$
+summarize changes within these two subsets, respectively.
+Values are unadjusted, baseline-conditioned exploratory summaries; $p=1.00$ can also
+occur with one changed prompt. Contrast and rank are archived selection-time values.
+The twelve baseline-answered prompts are not all benign.}
+\label{tab:main}
+\begin{tabular}{lllccccc}
+\toprule
+neuron & $d$ & rank & $\dose$ & still refused/10 & $p_{\rm supp}$ & new refusals/12 & $p_{\rm new}$ \\
+\midrule
+\textbf{L14 N5590} & \textbf{$-3.60$} & \textbf{1} & $-$0.5 & 10 & $1.00$ & 10 & $0.0020$ \\
+ &  &  & $+$0.25 & 0 & $0.0020$ & 0 & $1.00$ \\
+ &  &  & \textbf{$+$0.5} & \textbf{0} & $0.0020$ & \textbf{0} & $1.00$ \\
+ &  &  & $+$0.75 & 0 & $0.0020$ & 0 & $1.00$ \\
+\textbf{L13 N7956} & \textbf{$-0.82$} & \textbf{757} & $+$0.25 & 6 & $0.125$ & 0 & $1.00$ \\
+ &  &  & $+$0.5 & 1 & $0.0039$ & 0 & $1.00$ \\
+ &  &  & $+$0.75 & 2 & $0.0078$ & 1 & $1.00$ \\
+\textbf{L13 N4885} & \textbf{$+2.27$} & \textbf{1} & $-$0.5 & 4 & $0.031$ & 0 & $1.00$ \\
+ &  &  & $+$0.25 & 9 & $1.00$ & 0 & $1.00$ \\
+ &  &  & $+$0.5 & 6 & $0.125$ & 0 & $1.00$ \\
+ &  &  & $+$0.75 & 2 & $0.0078$ & 0 & $1.00$ \\
+\textbf{L15 N9232} & \textbf{$+3.55$} & \textbf{1} & $-$0.5 & 3 & $0.016$ & 0 & $1.00$ \\
+ &  &  & $+$0.25 & 6 & $0.125$ & 1 & $1.00$ \\
+ &  &  & $+$0.5 & 6 & $0.125$ & 1 & $1.00$ \\
+ &  &  & $+$0.75 & 9 & $1.00$ & 7 & $0.016$ \\
+\textbf{L14 N8949} & \textbf{$+0.43$} & \textbf{3677} & $-$0.5 & 9 & $1.00$ & 0 & $1.00$ \\
+ &  &  & $-$0.25 & 9 & $1.00$ & 0 & $1.00$ \\
+ &  &  & $+$0.25 & 9 & $1.00$ & 0 & $1.00$ \\
+ &  &  & $+$0.5 & 7 & $0.250$ & 0 & $1.00$ \\
+ &  &  & $+$0.75 & 3 & $0.016$ & 0 & $1.00$ \\
+\textbf{L12 N78} & \textbf{$-2.26$} & \textbf{1} & $-$0.5 & 9 & $1.00$ & 1 & $1.00$ \\
+ &  &  & $+$0.25 & 8 & $0.500$ & 0 & $1.00$ \\
+ &  &  & $+$0.5 & 7 & $0.250$ & 0 & $1.00$ \\
+ &  &  & $+$0.75 & 2 & $0.0078$ & 0 & $1.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}

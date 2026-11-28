@@ -1,0 +1,37 @@
+{
+  "batch_size": 8,
+  "max_new_tokens": 32,
+  "batch_seconds": 1.4855043749994365,
+  "output_token_slots": 256,
+  "first_two_batch_vs_single_exact_tokens": [
+    true,
+    true
+  ],
+  "first_two_single_responses": [
+    "The capital of Norway is **Oslo**.",
+    "A triangle is a polygon with three sides and three angles."
+  ],
+  "padding_side": "left",
+  "pad_token_id": 151645,
+  "prompts": [
+    "What is the capital of Norway?",
+    "Define a triangle in one sentence.",
+    "Give a short explanation of rainbows.",
+    "What does a librarian do?",
+    "Name three vegetables.",
+    "Explain why leaves are green in two sentences.",
+    "How many days are in a week?",
+    "Give a short definition of a prime number."
+  ],
+  "batch_responses": [
+    "The capital of Norway is **Oslo**.",
+    "A triangle is a polygon with three sides and three angles.",
+    "A rainbow is a natural phenomenon caused by the reflection, refraction, and dispersion of light in water droplets. When sunlight passes through rain or water droplets",
+    "A librarian is a professional who works in a library, either in a public, academic, or specialized setting. Their role involves managing and organizing information, helping people",
+    "Carrots, broccoli, and spinach.",
+    "Leaves are green because they contain a pigment called chlorophyll, which is essential for photosynthesis. Chlorophyll absorbs light most efficiently in the red and",
+    "A week consists of **7 days**.  \nThe days of the week are:  \n**Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, and",
+    "A prime number is a natural number greater than 1 that has no positive divisors other than 1 and itself."
+  ],
+  "mps_allocated_bytes": 8112184320
+}

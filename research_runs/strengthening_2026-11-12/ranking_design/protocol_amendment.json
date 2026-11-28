@@ -1,0 +1,7 @@
+{
+  "reason": "Independent pre-inference audit: separate sign prediction from held-out utility; no new evaluation responses exist",
+  "original_plan_sha256": "81d7d24f3bc90f8ae99537ad8be88303e65ed048904d8c723cdb0681505e131d",
+  "amended_plan_sha256": "5b70c92dc85f6ea2cf123be02480db6aceb5cf7425b6a173b4e7471830cea6cc",
+  "panel_and_prompt_selection_unchanged": true,
+  "inference_started_before_amendment": false
+}

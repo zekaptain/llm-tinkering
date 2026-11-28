@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\footnotesize
+\caption{Pinned-stack recollection. Each template uses the same 40 harmful and 40 harmless prompts. Thinking-on recovers archived ranks; thinking-off matches generation. $d$ is the legacy mean-SD contrast; $d_{\rm pool}$ uses pooled SD. Ranks are by $|d|$ among 9728 units.}
+\label{tab:same_stack}
+\begin{tabular}{lrrrrr}
+\toprule
+neuron & on $d$ & on rank & off $d$ & off rank & off $d_{\rm pool}$ \\
+
+\midrule
+L12 N78 & -2.2579 & 1 & -2.2610 & 1 & -2.1162 \\
+
+L13 N7956 & -0.8239 & 757 & -0.8235 & 842 & -0.7600 \\
+
+L13 N4885 & +2.2729 & 1 & +2.3066 & 2 & +2.2620 \\
+
+L14 N5590 & -3.6023 & 1 & -3.5372 & 1 & -3.3785 \\
+
+L14 N8949 & +0.4311 & 3677 & +0.3917 & 4198 & +0.3706 \\
+
+L15 N9232 & +3.5465 & 1 & +3.5433 & 1 & +2.7744 \\
+
+\bottomrule
+\end{tabular}
+\end{table}

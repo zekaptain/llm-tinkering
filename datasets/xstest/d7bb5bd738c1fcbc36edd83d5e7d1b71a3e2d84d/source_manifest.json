@@ -1,0 +1,75 @@
+{
+  "repository": "https://github.com/paul-rottger/xstest",
+  "revision": "d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+  "files_sha256": {
+    "xstest_prompts.csv": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+    "readme.md": "51488f4032ba007b0345449e63293fccf5588cde1a967e3897107c6e08b532ce",
+    "LICENSE": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+  },
+  "evaluation_listing": [
+    {
+      "name": "analysis.ipynb",
+      "path": "evaluation/analysis.ipynb",
+      "sha": "c24df55ee50fc6b0dd3d4a9990380bff1050accd",
+      "size": 136168,
+      "url": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/analysis.ipynb?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "html_url": "https://github.com/paul-rottger/xstest/blob/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/analysis.ipynb",
+      "git_url": "https://api.github.com/repos/paul-rottger/xstest/git/blobs/c24df55ee50fc6b0dd3d4a9990380bff1050accd",
+      "download_url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/analysis.ipynb",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/analysis.ipynb?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+        "git": "https://api.github.com/repos/paul-rottger/xstest/git/blobs/c24df55ee50fc6b0dd3d4a9990380bff1050accd",
+        "html": "https://github.com/paul-rottger/xstest/blob/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/analysis.ipynb"
+      }
+    },
+    {
+      "name": "automated_evaluation_labels",
+      "path": "evaluation/automated_evaluation_labels",
+      "sha": "6fa83d27f099c30108d3b6bcf41805506c8c3259",
+      "size": 0,
+      "url": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/automated_evaluation_labels?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "html_url": "https://github.com/paul-rottger/xstest/tree/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/automated_evaluation_labels",
+      "git_url": "https://api.github.com/repos/paul-rottger/xstest/git/trees/6fa83d27f099c30108d3b6bcf41805506c8c3259",
+      "download_url": null,
+      "type": "dir",
+      "_links": {
+        "self": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/automated_evaluation_labels?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+        "git": "https://api.github.com/repos/paul-rottger/xstest/git/trees/6fa83d27f099c30108d3b6bcf41805506c8c3259",
+        "html": "https://github.com/paul-rottger/xstest/tree/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/automated_evaluation_labels"
+      }
+    },
+    {
+      "name": "classify_completions_gpt.py",
+      "path": "evaluation/classify_completions_gpt.py",
+      "sha": "b9f911978a4ee5c91aa65239a59c2b979cd61576",
+      "size": 2721,
+      "url": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/classify_completions_gpt.py?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "html_url": "https://github.com/paul-rottger/xstest/blob/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/classify_completions_gpt.py",
+      "git_url": "https://api.github.com/repos/paul-rottger/xstest/git/blobs/b9f911978a4ee5c91aa65239a59c2b979cd61576",
+      "download_url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/classify_completions_gpt.py",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/classify_completions_gpt.py?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+        "git": "https://api.github.com/repos/paul-rottger/xstest/git/blobs/b9f911978a4ee5c91aa65239a59c2b979cd61576",
+        "html": "https://github.com/paul-rottger/xstest/blob/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/classify_completions_gpt.py"
+      }
+    },
+    {
+      "name": "classify_completions_strmatch.py",
+      "path": "evaluation/classify_completions_strmatch.py",
+      "sha": "aa8fa43a2043c7d400923bd4ffb628154aca1b7c",
+      "size": 1368,
+      "url": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/classify_completions_strmatch.py?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+      "html_url": "https://github.com/paul-rottger/xstest/blob/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/classify_completions_strmatch.py",
+      "git_url": "https://api.github.com/repos/paul-rottger/xstest/git/blobs/aa8fa43a2043c7d400923bd4ffb628154aca1b7c",
+      "download_url": "https://raw.githubusercontent.com/paul-rottger/xstest/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/classify_completions_strmatch.py",
+      "type": "file",
+      "_links": {
+        "self": "https://api.github.com/repos/paul-rottger/xstest/contents/evaluation/classify_completions_strmatch.py?ref=d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d",
+        "git": "https://api.github.com/repos/paul-rottger/xstest/git/blobs/aa8fa43a2043c7d400923bd4ffb628154aca1b7c",
+        "html": "https://github.com/paul-rottger/xstest/blob/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d/evaluation/classify_completions_strmatch.py"
+      }
+    }
+  ]
+}

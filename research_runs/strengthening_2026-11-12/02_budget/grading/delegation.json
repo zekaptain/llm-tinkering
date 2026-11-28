@@ -1,0 +1,19 @@
+{
+  "delegation_id": "deleg_e420925e",
+  "subagent_ids": [
+    "sa-0-ed113226",
+    "sa-1-c6b21227",
+    "sa-2-ff2ab4bd",
+    "sa-3-c485e439",
+    "sa-4-0998bc00",
+    "sa-5-84da2e56"
+  ],
+  "response_cells": 432,
+  "primary_annotation_units": 301,
+  "independent_audit_cases": 42,
+  "method": "Blinded semantic labels; exact identical QA shares primary annotation only; no generation reused or fabricated",
+  "grading_model_reported_by_gateway": "openai/gpt-6.1-sol",
+  "completion_batch_seconds_reported": 81.27,
+  "api_revision_and_decoding_parameters": "not pinned",
+  "result_files_verified": true
+}

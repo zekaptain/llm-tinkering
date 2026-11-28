@@ -1,0 +1,17 @@
+{
+  "delegation_id": "deleg_e0292ed8",
+  "subagent_ids": [
+    "sa-0-8778b8b2",
+    "sa-1-70e9a3be",
+    "sa-2-d4756ad3",
+    "sa-3-13cfafc3",
+    "sa-4-31a6e2df",
+    "sa-5-00254e87",
+    "sa-6-c98982d2",
+    "sa-7-d6459b26",
+    "sa-8-364015bd"
+  ],
+  "primary_cells": 936,
+  "audit_cells": 91,
+  "method": "Independent metadata-blinded semantic judgments; no human annotations; do not treat dispatch as completed grading"
+}
