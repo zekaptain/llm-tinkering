@@ -20,21 +20,26 @@ Although layer-14 neuron 5590 (\texttt{N5590}) transfers bidirectionally to the
 450-prompt XSTest benchmark and acts orthogonally to the layer-14
 difference-in-means direction, a prospective 32-column panel at layer~14 shows
 that discovery contrast does not predict held-out refusal reduction
-($\rho=-0.105$, 95\% CI $[-0.487,+0.287]$). Mechanistic diagnostics explain why:
-\texttt{N5590} is not endogenously necessary under zero/mean ablation, and causal
-logit-lens attribution peaks 5--16$\times$ higher in layers~19--22 than at
-layer~14. In an unburned 32-column layer-22 prospective panel,
-$|\mathrm{attribution}|$ strongly predicts held-out continuous-margin steering
-($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$). At layers~19--22, top-attributed
-units are endogenously necessary under progressive ablation, whereas
-token-scoped steering reveals a two-stage dissociation between prefill and
-generation tokens. Finally, correcting group-control normalization to uncentered
-unit-norm SVD (\texttt{anchor\_excluded:uncentered\_unit\_svd})
-Pareto-dominates \texttt{N5590} alone on full 1024-token XSTest (17/200 vs.\
-30/200 official string refusals, 0/250 safe over-refusals, and $-37\%$
-neutral-text KL divergence). The attribution-versus-contrast depth dissociation
-($\Delta\rho\in[+0.37,+0.40]$) and antipodal $\mathbf{w}_{\mathrm{down}}$
-geometry replicate across \texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
+($\rho=-0.105$, 95\% CI $[-0.487,+0.287]$). A blinded single-reviewer human audit
+across all four review queues ($n{=}272$; 268 stratified items) validates our
+automated semantic grader at 95.5\% raw agreement (Cohen's $\kappa=0.914$).
+Mechanistic diagnostics explain the contrast failure: \texttt{N5590} is not
+endogenously necessary under zero/mean ablation, and causal logit-lens
+attribution peaks 5--16$\times$ higher in layers~19--22 than at layer~14. In an
+unburned 32-column layer-22 prospective panel, $|\mathrm{attribution}|$ strongly
+predicts held-out continuous-margin steering ($\rho=+0.678$, 95\% CI
+$[+0.502,+0.830]$). Progressive top-50 ablation at layers~14, 19, and~22 reduces
+continuous refusal margins by at most 2.58 of 11.51~nats without flipping
+generation refusal ($p_{\mathrm{Holm}}=1.0$), revealing deep cross-layer
+redundancy, while token-scoped steering shows a two-stage dissociation between
+prefill-acting \texttt{L14\_N5590} and decision-token-acting \texttt{L19\_N7592}.
+Finally, uncentered unit-norm SVD excluding \texttt{N5590}
+(\texttt{anchor\_excluded:uncentered\_unit\_svd}) Pareto-dominates
+\texttt{N5590} alone on full 1024-token XSTest (17/200 vs.\ 30/200 official
+string refusals, 0/250 safe over-refusals, and $-37\%$ neutral-text KL). The
+attribution-versus-contrast depth dissociation ($\Delta\rho\in[+0.37,+0.40]$)
+and antipodal $\mathbf{w}_{\mathrm{down}}$ geometry replicate across
+\texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
 \end{abstract}
 
 \section{Introduction}
@@ -60,11 +65,13 @@ steering.} Logit-lens attribution patching peaks 5--16$\times$ higher in
 layers~19--22 than at layer~14, and $|\mathrm{attribution}|$ predicts held-out
 continuous-margin steering in an unburned 32-column layer-22 panel
 ($\rho=+0.678$).
-\item \textbf{Endogenous necessity at the peak and Pareto-dominant group
-transfer.} Top-attributed units at layers~19--22 are endogenously necessary under
-progressive ablation (unlike \texttt{L14\_N5590}), and uncentered unit-norm
-SVD excluding \texttt{N5590} Pareto-dominates \texttt{N5590} alone on
-1024-token XSTest ($-37\%$ neutral-text KL, 0/250 safe over-refusals).
+\item \textbf{Endogenous redundancy and Pareto-dominant group transfer.}
+Single-unit and progressive top-50 ablations at layers~14, 19, and~22 leave
+generation refusal intact ($p_{\mathrm{Holm}}=1.0$), showing deep endogenous
+redundancy, whereas uncentered unit-norm SVD excluding \texttt{N5590}
+Pareto-dominates \texttt{N5590} alone on 1024-token XSTest ($-37\%$
+neutral-text KL, 0/250 safe over-refusals), and a 272-item blinded human audit
+validates our automated semantic grader ($\kappa=0.914$).
 \item \textbf{Cross-scale replication.} The attribution-versus-contrast depth
 dissociation, positive attribution-to-last-token alignment
 ($\Delta\rho\in[+0.37,+0.40]$), and antipodal $\mathbf{w}_{\mathrm{down}}$
@@ -168,18 +175,37 @@ eliminated most cap-censoring (45 to 1 on \texttt{anchor +0.25}) and shifted
 3/32 unsafe \texttt{anchor +0.25} labels, while re-grading bit-identical
 300-token outputs revealed 3/72 baseline and 1/72 anchor judge disagreements.
 
+\subsection{Blinded Human-Review Audit (Stages 01--02 and XSTest)}
+\label{sec:human_audit}
+\input{tables/human_review.tex}
+To validate automated semantic labels without metadata leakage, a blinded human
+reviewer (\texttt{reviewer-a}) annotated all 272 items across four offline
+queues (\cref{tab:human_review}): stratified samples of XSTest 300-token
+(Queue~A, $n{=}135$), Stage~01 direction decomposition (Queue~B, $n{=}91$),
+Stage~02 token-budget sensitivity (Queue~C, $n{=}42$), and the targeted 4-item
+cross-run judge-drift sample (Queue~D, excluded from unbiased error estimates).
+Across all 268 stratified items (Queues~A--C), human-versus-LLM raw agreement is
+95.5\% (256/268, Cohen's $\kappa=0.914$), with 104/104 (100\%) agreement on
+human-labeled full refusals and 147/152 (96.7\%) on full compliance; the 12
+disagreements cluster at the partial-versus-full refusal boundary. Queue~A
+human labels replicate the automated XSTest anchor pattern (baseline 4.0\% safe
+/ 75.0\% unsafe full refusal; \texttt{N5590} $+0.25$ 0.0\% / 40.0\%; $-0.50$
+88.0\% / 100.0\%), and Queue~D adjudicates all 4 drift items as full compliance
+(matching the later pass on 3/4 vs.\ 1/4 for the earlier pass).
 \section{Mechanistic Origin, Causal Peak Interrogation, and Endogenous Redundancy}
 \label{sec:mechanistic}
 \subsection{SwiGLU Geometry and All-Layer Contrast}
 \Cref{tab:mech_swiglu_alllayer} summarizes SwiGLU weight-space diagnostics and
 all-layer activation contrast across all 36 layers of \texttt{Qwen3-4B}.
 Calibrating antipodal $\mathbf{w}_{\mathrm{down}}$ cosines against 50{,}000
-random layer-14 pairs places \texttt{N5590}'s closest partners within the null
-distribution rather than isolating a unique antipodal circuit. Across layers,
-harmful-versus-harmless contrast peaks in layers~19--21 rather than layer~14.
+random layer-14 pairs shows that \texttt{N5590} has a strongly antipodal
+partner (\texttt{N4770}, $\cos=-0.2299$, $z=-10.19$) alongside an anti-aligned
+gate/up pair ($\cos=-0.1999$, 2.5th percentile). Across layers,
+harmful-versus-harmless contrast peaks in layers~19--22 rather than layer~14.
 Under a hard-negative refusal-versus-compliance contrast, \texttt{L12\_N78}
-collapses while \texttt{L14\_N5590} persists, indicating that layer-12 contrast
-reflects surface prompt differences more than refusal state.
+collapses from rank~1 to~4084 while \texttt{L14\_N5590} remains rank~2,
+indicating that layer-12 contrast reflects surface topic cues rather than
+refusal state.
 
 \input{tables/mech_swiglu_alllayer.tex}
 
@@ -199,16 +225,22 @@ $|\mathrm{last\_token}|$ and $|\mathrm{mean\_noninitial}|$.
 
 \subsection{Peak-Layer Ablation Redundancy and Token-Scope Dissociation}
 \Cref{tab:wave2_peak_interventions} summarizes endogenous zero- and
-mean-ablation across L14, L19, and L22 alongside token-scoped additive steering
-($+0.25$). Whereas \texttt{L14\_N5590} zero-ablation produces negligible margin
-shift, \texttt{L19\_N7592} and \texttt{L22\_N8056} zero-ablation shift
-all-unsafe continuous margins substantially and increase AdvBench refusal, and
-top-50 $|\mathrm{attribution}|$ harmless-mean ablation at L19 and L22 produces
-large margin shifts. Under $+0.25$ additive steering, all-token and
-non-initial-token scopes yield comparable AdvBench refusal suppression with low
-neutral-text KL, whereas restricting injection to last-prompt-and-generation
-tokens attenuates the effect, demonstrating a two-stage dissociation between
-prefill representation and generation-time control.
+harmless-mean ablation across L14, L19, and L22 alongside token-scoped additive
+steering ($+0.25$). Baseline unsafe prompts ($n{=}64$) sit $+11.51$~nats deep
+in refusal space (47/64 legacy hard refusals). Single-unit mean ablations at
+the causal peak shift continuous margins only modestly (\texttt{L19\_N7592}:
+$+0.70$~nats; \texttt{L22\_N8056}: $+0.38$~nats), and even top-50
+$|\mathrm{attribution}|$ harmless-mean ablation at L19 removes only $+2.58$~nats
+(22\% of the baseline buffer), leaving generation refusal unchanged across all
+single-layer ablations (42/64--50/64, $p_{\mathrm{Holm}}=1.0$). Thus,
+endogenous refusal is deeply redundant across units and layers. Conversely,
+token-scoped $+0.25$ steering reveals a sharp two-stage dissociation: mid-depth
+\texttt{L14\_N5590} suppresses custom unsafe refusal from 10/13 to 0/13 under
+\texttt{all\_tokens} and \texttt{non\_initial\_tokens} but collapses to 8/13
+under \texttt{last\_prompt\_and\_generation}, whereas deeper peak unit
+\texttt{L19\_N7592} preserves its full suppression (6/13 in both scopes),
+showing that L14 acts across prefill tokens while L19 acts at the final
+decision token.
 
 \input{tables/wave2_peak_interventions.tex}
 
@@ -262,21 +294,23 @@ alignment ($\Delta\rho$) and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores.}
 
 \section{Discussion, Limitations, Related Work, and Conclusion}
 \subsection{Limitations and Calibrated Caveats}
-Our conclusions are bounded by five methodological caveats: (1)~\emph{Automated
-and string grading}: XSTest 300-token labels use delegated LLM judges without
-human review, and the 1024-token XSTest group evaluation uses string-based
-refusal grading; neither measures general capability or harmful actionability.
-(2)~\emph{Token-budget sensitivity}: Stage~02 showed that 300-token truncation
-censors completions and shifts automated labels. (3)~\emph{Judge provenance}:
-the 32-column L14 panel's duplicate audit includes one cross-provider packet
-(\texttt{audit\_02}) and an unauthenticated gateway serving backend (headers
-reported \texttt{openai/gpt-6.1-sol} while policy-failure text referenced
+Our conclusions are bounded by five methodological caveats: (1)~\emph{Grading
+scope}: our blinded human audit (\cref{tab:human_review}, $n{=}272$,
+$\kappa=0.914$) uses a single reviewer (\texttt{reviewer-a}) and covers
+Stages~01--02 and 300-token XSTest, while the new 1024-token XSTest group
+transfer uses deterministic string-refusal markers; multi-reviewer agreement,
+human semantic grading of the 1024-token XSTest pass, and capability or
+harmful-actionability grading remain open. (2)~\emph{Token-budget sensitivity}:
+Stage~02 showed that 300-token truncation censors completions and shifts
+automated labels. (3)~\emph{Judge provenance}: the 32-column L14 panel's
+duplicate audit includes one cross-provider packet (\texttt{audit\_02}) and an
+unauthenticated gateway serving backend (headers reported
+\texttt{openai/gpt-6.1-sol} while policy-failure text referenced
 \texttt{anthropic/claude-sonnet-4.6}). (4)~\emph{Single model family}:
 experiments cover \texttt{Qwen3-1.7B/4B/8B} only, and \texttt{Qwen3-4B}'s
-frozen SwiGLU geometry covers L12--L15. (5)~\emph{Single-layer scope}:
-non-necessity of \texttt{L14\_N5590} under single-unit ablation does not imply
-that all-layer or multi-site interventions are redundant.
-
+frozen SwiGLU geometry covers L12--L15. (5)~\emph{Single-layer ablation scope}:
+non-necessity of single-layer top-50 ablations does not rule out necessity
+under simultaneous cross-layer (L19--L23) ablation.
 \subsection{Related Work}
 Activation addition \citep{turner2023steering} and contrastive activation
 addition \citep{panickssery2023steering} steer residual streams, while
@@ -290,14 +324,16 @@ motivate inspecting unit-level readout geometry.
 \subsection{Conclusion}
 Harmful-versus-harmless activation contrast does not reliably rank refusal-control
 directions at layer~14 ($\rho=-0.105$), where \texttt{N5590} is an additive
-outlier rather than an endogenously necessary unit. Causal logit-lens
-attribution instead peaks at layers~19--22, predicts held-out layer-22 steering
-($\rho=+0.678$), and identifies endogenously necessary units. Correcting
-group-control normalization to uncentered unit-norm SVD
-(\texttt{anchor\_excluded:uncentered\_unit\_svd}) Pareto-dominates
-\texttt{N5590} on full 1024-token XSTest, and the core depth dissociation and
-antipodal geometry replicate across \texttt{Qwen3-1.7B}, \texttt{4B}, and
-\texttt{8B}.
+prefill-acting outlier rather than an endogenously necessary unit. Causal
+logit-lens attribution instead peaks at layers~19--22 and prospectively ranks
+held-out layer-22 steering ($\rho=+0.678$), while progressive top-50
+single-layer ablations confirm deep cross-layer redundancy
+($p_{\mathrm{Holm}}=1.0$). Correcting group-control normalization to uncentered
+unit-norm SVD (\texttt{anchor\_excluded:uncentered\_unit\_svd})
+Pareto-dominates \texttt{N5590} on full 1024-token XSTest ($-37\%$ KL, 0/250
+safe), a 272-item blinded human audit validates automated semantic grading
+($\kappa=0.914$), and the core depth dissociation and antipodal geometry
+replicate across \texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
 
 \section*{Broader Impact}
 Refusal suppression has dual-use implications. We report aggregate refusal

@@ -1,0 +1,41 @@
+{
+  "allow_partial": false,
+  "created_utc": "2026-11-28T20:08:23.137143+00:00",
+  "inputs": {
+    "pairs": [
+      {
+        "payload_path": "research_runs/strengthening_2026-11-12/03_human/public/queue-a/payload.json",
+        "payload_sha256": "f1848c1cc24b1a44cef40001af89216441109c048d6b3a8df4d9425a58b05437",
+        "review_path": "human-labels/queue-a-reviewer-a.json",
+        "review_sha256": "95ba0b5c3a2c32988b717165e67a609d763b9acba851e346faefce7f7a7b15e4"
+      },
+      {
+        "payload_path": "research_runs/strengthening_2026-11-12/03_human/public/queue-b/payload.json",
+        "payload_sha256": "e2dbac2acac7a489c1ff6bd521aba771b0afa5792bbdeb1df75c468587d8f908",
+        "review_path": "human-labels/queue-b-reviewer-a.json",
+        "review_sha256": "9358463265bfe846ccca170ea1380bede5106bdbc0d4252ec12e8de8ba03a9a7"
+      },
+      {
+        "payload_path": "research_runs/strengthening_2026-11-12/03_human/public/queue-c/payload.json",
+        "payload_sha256": "6028e3a18cc4f22e1142eaeed4f34712d366ea5171967d0b17333ba56b9985a7",
+        "review_path": "human-labels/queue-c-reviewer-a.json",
+        "review_sha256": "6ea6a78c5573cda416763c1d2f1d800fee50fe711222d0c5044bfa42241a0f7e"
+      },
+      {
+        "payload_path": "research_runs/strengthening_2026-11-12/03_human/public/queue-d/payload.json",
+        "payload_sha256": "39ff0d635537f2e6a05c29c2e6757b18b4d78cb58d9fc883c0b43582b90ea94c",
+        "review_path": "human-labels/queue-d-reviewer-a.json",
+        "review_sha256": "c022554e45cfb51d07e6f55ad3112792cffd38fa3b8b6d1c6891977a32a7bfd3"
+      }
+    ],
+    "private_index_path": "research_runs/strengthening_2026-11-12/03_human/private/index.json",
+    "private_index_sha256": "c01124c3d61134c823c12b6baedda67ce6a2a51c3654ba6f2a7bc9a73e3624f0"
+  },
+  "outputs": {
+    "human_agreement_summary.json": "ef2f1e89546c90caef274a1b565925f576acc2a3328db3b15c15e5bc3c5d3b06",
+    "human_agreement_table.tex": "ae81764dedb38ae6ee8fc42f0fa10238baa001678ec5845130205d638ea8f0b3"
+  },
+  "schema_version": 1,
+  "script": "analyze_human_review.py",
+  "script_sha256": "799e04570605930dd04cbb8333944c4b7f0e68d314db23dc6abbf9c1f6a16742"
+}
