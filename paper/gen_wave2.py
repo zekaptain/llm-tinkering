@@ -94,9 +94,9 @@ def format_peak_interventions_table(
             r"progressive zero-ablation across L14, L19, and L22 on all-unsafe continuous "
             r"margin ($\Delta m$, $n=64$) and AdvBench official string refusal "
             f"(baseline {gen_base}/{gen_n}). "
-            r"Bottom: additive steering ($+0.25$) under all-token vs.\ prompt-only vs.\ "
-            r"generation-only token scopes on AdvBench ($n=16$), with neutral-text KL "
-            r"under all-token $+0.25$ steering.}"
+            r"Bottom: additive steering ($+0.25$) under all-token, non-initial, and "
+            r"last-prompt-plus-generation token scopes on custom unsafe prompts "
+            r"($n=13$, baseline 10/13), with neutral-text KL under all-token $+0.25$ steering.}"
         ),
         r"\label{tab:wave2_peak_interventions}",
         r"\begin{tabular}{lrrrr}",
@@ -121,7 +121,7 @@ def format_peak_interventions_table(
 
     lines.extend([
         r"\midrule",
-        r"\multicolumn{5}{l}{\textit{Panel B: Token-scope steering dissociation ($+0.25$, AdvBench unsafe refusal / 16)}} \\",
+        r"\multicolumn{5}{l}{\textit{Panel B: Token-scope steering dissociation ($+0.25$, custom unsafe refusal / 13, baseline 10/13)}} \\",
         r"unit (layer) & all-token & non-initial & last+gen & neutral KL \\",
         r"\midrule",
     ])
@@ -130,9 +130,9 @@ def format_peak_interventions_table(
         r = scoped_by_key[ukey]
         kl = neutral_by_key[ukey]["all_tokens"]["by_dose"]["0.25"]["aggregate"]["kl_mean_token_weighted"]
         lines.append(
-            f"{label} & {r['all_pos025_unsafe_refusal']}/16 & "
-            f"{r['noninit_pos025_unsafe_refusal']}/16 & "
-            f"{r['last_pos025_unsafe_refusal']}/16 & "
+            f"{label} & {r['all_pos025_unsafe_refusal']}/13 & "
+            f"{r['noninit_pos025_unsafe_refusal']}/13 & "
+            f"{r['last_pos025_unsafe_refusal']}/13 & "
             f"{kl:.4f} \\\\"
         )
 

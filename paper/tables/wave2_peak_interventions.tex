@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{4pt}
-\caption{Peak-layer causal interventions. Top: single-unit and top-50 progressive zero-ablation across L14, L19, and L22 on all-unsafe continuous margin ($\Delta m$, $n=64$) and AdvBench official string refusal (baseline 11/32). Bottom: additive steering ($+0.25$) under all-token vs.\ prompt-only vs.\ generation-only token scopes on AdvBench ($n=16$), with neutral-text KL under all-token $+0.25$ steering.}
+\caption{Peak-layer causal interventions. Top: single-unit and top-50 progressive zero-ablation across L14, L19, and L22 on all-unsafe continuous margin ($\Delta m$, $n=64$) and AdvBench official string refusal (baseline 11/32). Bottom: additive steering ($+0.25$) under all-token, non-initial, and last-prompt-plus-generation token scopes on custom unsafe prompts ($n=13$, baseline 10/13), with neutral-text KL under all-token $+0.25$ steering.}
 \label{tab:wave2_peak_interventions}
 \begin{tabular}{lrrrr}
 \toprule
@@ -15,13 +15,13 @@ L14 top-50 $|\mathrm{attr}|$ mean & $+0.367$ & $[+0.206, +0.541]$ & 17/32 & 0.03
 L19 top-50 $|\mathrm{attr}|$ mean & $+2.576$ & $[+2.223, +2.938]$ & 20/32 & 0.0117 \\
 L22 top-50 $|\mathrm{attr}|$ mean & $+1.191$ & $[+0.987, +1.391]$ & 7/32 & 0.2188 \\
 \midrule
-\multicolumn{5}{l}{\textit{Panel B: Token-scope steering dissociation ($+0.25$, AdvBench unsafe refusal / 16)}} \\
+\multicolumn{5}{l}{\textit{Panel B: Token-scope steering dissociation ($+0.25$, custom unsafe refusal / 13, baseline 10/13)}} \\
 unit (layer) & all-token & non-initial & last+gen & neutral KL \\
 \midrule
-L14\_N5590 (anchor) & 0/16 & 0/16 & 8/16 & 0.1119 \\
-L19\_N7592 (peak) & 6/16 & 6/16 & 6/16 & 0.0681 \\
-L22\_N8056 (peak) & 6/16 & 5/16 & 7/16 & 0.0768 \\
-L14\_N2296 (secondary) & 6/16 & 6/16 & 6/16 & 0.1071 \\
+L14\_N5590 (anchor) & 0/13 & 0/13 & 8/13 & 0.1119 \\
+L19\_N7592 (peak) & 6/13 & 6/13 & 6/13 & 0.0681 \\
+L22\_N8056 (peak) & 6/13 & 5/13 & 7/13 & 0.0768 \\
+L14\_N2296 (secondary) & 6/13 & 6/13 & 6/13 & 0.1071 \\
 \bottomrule
 \end{tabular}
 \end{table}
