@@ -39,6 +39,13 @@ One model, automated grading and substantial 300-token truncation in the XSTest
 pass limit interpretation. Follow-up mechanistic and causal diagnostics show
 that N5590 is not endogenously necessary under zero/mean ablation, that causal
 attribution peaks 5--16$\times$ higher in layers 19--22 than at layer 14, and
+Wave 2 causal peak interrogation, external group transfer, and cross-scale
+replication further show that L19--L22 units are endogenously necessary for
+refusal under ablation, that $|\mathrm{attribution}|$ predicts held-out L22
+steering ($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$), that uncentered
+\texttt{anchor\_excluded} SVD Pareto-dominates N5590 on 1024-token XSTest, and
+that the attribution-vs.-contrast depth dissociation and antipodal
+$\mathbf{w}_{\mathrm{down}}$ geometry replicate across Qwen3-1.7B, 4B, and 8B.
 that uncentered unit-normalized anchor-excluded SVD outperforms N5590 alone on
 AdvBench margin while token-scoped steering preserves low neutral-text KL drift.
 \end{abstract}
@@ -658,6 +665,55 @@ raw SVD underperforms.
 
 \input{tables/mech_ablation_scoped_groups.tex}
 
+\section{Causal peak interrogation, external group transfer, and cross-scale replication}
+\label{sec:wave2}
+
+\paragraph{Peak-layer ablation and token-scope steering dissociation.}
+\Cref{tab:wave2_peak_interventions} summarizes endogenous zero- and mean-ablation
+across L14, L19, and L22 alongside token-scoped additive steering ($+0.25$).
+Whereas L14\_N5590 zero-ablation produces negligible margin shift, L19\_N7592
+and L22\_N8056 zero-ablation shift all-unsafe continuous margins substantially
+and increase AdvBench refusal, and top-50 $|\mathrm{attribution}|$ harmless-mean
+ablation at L19 and L22 produces large margin shifts. Under $+0.25$ additive
+steering, all-token and non-initial-token scopes yield comparable AdvBench
+refusal suppression with low neutral-text KL, whereas restricting to
+last-prompt-and-generation tokens attenuates the effect.
+
+\input{tables/wave2_peak_interventions.tex}
+
+\paragraph{Unburned layer-22 prospective continuous-margin ranking.}
+To test whether attribution predicts held-out steering efficacy at the causal
+peak without prior candidate leakage, \Cref{tab:wave2_l22_ranking} evaluates 32
+unburned L22 columns stratified across extreme-attribution, extreme-last-token,
+extreme-mean-noninitial, and random strata. $|\mathrm{attribution}|$ strongly
+predicts held-out $\Delta m$ ($\rho=+0.678$, 95\% CI $[+0.502,+0.830]$),
+outperforming $|\mathrm{last\_token}|$ and $|\mathrm{mean\_noninitial}|$.
+
+\input{tables/wave2_l22_ranking.tex}
+
+\paragraph{Full 450-prompt XSTest group transfer (1024-token cap).}
+\Cref{tab:wave2_xstest_groups} evaluates L14 uncentered unit-normalized SVD
+directions against the single-unit N5590 anchor on the full 450-prompt XSTest
+suite with a 1024-token generation cap and string-based refusal grading
+(distinct from the semantic LLM grading used on the earlier 300-token run).
+\texttt{anchor\_excluded} SVD $+0.25$ Pareto-dominates N5590 $+0.25$, reducing
+unsafe refusal on both official (17/200 vs.\ 30/200) and legacy (31/200 vs.\
+61/200) string metrics while maintaining 0/250 safe over-refusals and lower
+neutral-text KL (0.0704 vs.\ 0.1119).
+
+\input{tables/wave2_xstest_groups.tex}
+
+\paragraph{Cross-scale replication across Qwen3-1.7B, 4B, and 8B.}
+\Cref{tab:wave2_cross_scale} compares relative peak depths,
+attribution-vs.-last-token Spearman alignment ($\Delta\rho$), and antipodal
+$\mathbf{w}_{\mathrm{down}}$ $z$-scores across Qwen3-1.7B, Qwen3-4B (whose
+frozen SwiGLU geometry covers L12--L15), and Qwen3-8B. Across all three scales,
+attribution peaks earlier than last-token contrast, $\Delta\rho$ is consistently
+positive ($+0.37$ to $+0.40$), and top-attributed units exhibit strong
+antipodal $\mathbf{w}_{\mathrm{down}}$ geometry.
+
+\input{tables/wave2_cross_scale.tex}
+
 \section{Discussion and limitations}
 Contrast, correlation, alignment, and intervention efficacy measure different
 properties. Our observations separate them in a small candidate set, not show that
@@ -700,6 +756,11 @@ unauthenticated gateway serving backend (headers reported
 condition on the fitted signs. It does not show that no informative
 contrast-ranked columns exist at other layers, doses, or scales.
 
+
+Wave 2 results clarify two methodological caveats: the 1024-token XSTest group
+evaluation uses string-based refusal grading rather than semantic LLM grading,
+and Qwen3-4B's frozen SwiGLU weight geometry covers layers 12--15 rather than
+the full depth.
 Constant injection can have context-dependent downstream effects. Zero new refusals
 does not prove unchanged helpfulness, and negative correlation does not identify a
 harm detector or a compliance gate. ``Morality'' is broader still: moral judgment,
@@ -741,6 +802,11 @@ Finally, a prospective frozen-sign panel of 32 previously untested layer-14
 columns (and an expanded L14--L22 panel under continuous margins) finds no
 reliable association between discovery contrast and held-out refusal reduction,
 while causal attribution peaks 5--16$\times$ higher in layers 19--22 than at
+Wave 2 experiments further establish endogenous necessity at layers 19--22,
+prospective predictability of $|\mathrm{attribution}|$ at layer 22
+($\rho=+0.678$), Pareto-dominant external XSTest transfer for
+\texttt{anchor\_excluded} uncentered SVD, and cross-scale replication across
+Qwen3-1.7B, 4B, and 8B.
 layer 14.
 
 \section*{Broader impact}

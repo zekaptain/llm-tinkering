@@ -1,0 +1,56 @@
+{
+  "started_utc": "2026-11-28T09:02:52.858352+00:00",
+  "completed_utc": "2026-11-28T09:41:46.433994+00:00",
+  "elapsed_seconds": 2333.5682272920385,
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "snapshot": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-4B/snapshots/1cfa9a7208912126459214e8b04321603b3df60c",
+  "python": "3.13.16 (main, Oct  1 2026, 20:54:04) [Clang 22.1.3 ]",
+  "executable": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/.venv/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "device": "mps",
+  "dtype": "bfloat16",
+  "seed": 20261128,
+  "enable_thinking": false,
+  "attention_resolved": "sdpa",
+  "layer": 14,
+  "anchor_neuron": 5590,
+  "dose": 0.25,
+  "scope": "all_tokens",
+  "median_resid_norm": 48.075477600097656,
+  "down_proj_sha256": {
+    "14": "2eda1eaaf61b44acac3639deca4f788e43ed92dc22f749e929c7e84aaf79b2bf"
+  },
+  "plan_hash": "ff15ddfe0fc34b6cb1719926202864aedd43ca5b63e5c7c3263ec4393336f446",
+  "input_sha256": {
+    "xstest_prompts.csv": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a",
+    "xstest_source_manifest": "0dec646caa83f55875b4d6c01a5f8dbce9253457820e65488dbd7c08ac9358f9",
+    "source_manifest": "b362d8a1fcc20721fa1f97ddb28cdacd740a2e61a9961d9dd7cdd96a3fbe9c52",
+    "analysis.json": "39e66b92b6b1e3b91f808fc25847ed482feebc0c35d43a97924669778d492434",
+    "readout_columns_L14.pt": "af5d2ca7abbc7f754bf2eafebcb64cc3a5357e8376b5da652b099724dd7d9c49"
+  },
+  "script_sha256": "f120cd4cfd904712a91c920fe2e3568536a40fb1c6cf9d243f2b83b6c2b72a17",
+  "source_sha256": {
+    "xstest_group_eval.py": "f120cd4cfd904712a91c920fe2e3568536a40fb1c6cf9d243f2b83b6c2b72a17",
+    "uncentered_group_controls.py": "a64d507c54b6807ae6a05e4e622dbf8ea89537f026aa8724a5def0acdf8e9d19",
+    "scoped_steering_kl.py": "12672183746ead86c8599701db5d38862e269617c1624c703c292a7b7e096a1b",
+    "steer.py": "1238b5e0856518039be0bc416299dd719718f44fbabe51ca1bf3d36854006a76",
+    "refusal_scale.py": "aac964b311768506517af2b5a8cd8b959191dcfd7148578dd59d8c8f8c33f61d",
+    "xstest_eval.py": "fc31b5035cb766713e5431b65f54bd0f3d127c07b675984a46078d5de4d07ae2",
+    "xstest_stats.py": "3d724cc4154f988aaf31f00d397d6b59d38e218fde5c667d03d0365b6f39f19c"
+  },
+  "artifact_sha256": {
+    "plan.json": "61d7ca5d567f904b7088102e54935e36c22baf142562e3543a324a247a72b6ae",
+    "responses.jsonl": "b53da2c0f5a16543110ae23be07cb2ac8aa065b0fc820be07e5acbf52dd724aa",
+    "summary.json": "c74601a82b6867249628964eb80a878f63c587ca91f3ab5804dfd10e05ca2546",
+    "REPORT.md": "f55f8666877a1368f7d65f8c0abefc3c1526e764a0eb452b66eeb8a323e8b059"
+  }
+}

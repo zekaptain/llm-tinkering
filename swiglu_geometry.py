@@ -94,7 +94,7 @@ def _as_weight_f64(item: Any) -> torch.Tensor:
     weight = item.weight if hasattr(item, "weight") else item
     if not isinstance(weight, torch.Tensor) or weight.ndim != 2:
         raise ValueError("Expected a 2D weight tensor or module with 2D .weight")
-    return weight.detach().to(device="cpu", dtype=torch.float64)
+    return weight.detach().cpu().to(dtype=torch.float64)
 
 
 def _tensor_sha256(tensor: torch.Tensor) -> str:

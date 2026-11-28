@@ -1,0 +1,471 @@
+{
+  "available": true,
+  "top_k": 10,
+  "by_pool": {
+    "mean_noninitial": {
+      "peak_layer": 19,
+      "top_k_used": 10,
+      "peak_layer_top10_median_rank_drop": 3.0,
+      "peak_layer_top10_mean_rank_drop": 10.8,
+      "peak_layer_top10_max_rank_drop": 66.0,
+      "peak_layer_top10_median_abs_d_retention": 0.9574784524855323,
+      "all_layers_median_rank_drop": 55.5,
+      "all_layers_mean_rank_drop": 504.48214285714283,
+      "global_top10_median_rank_drop": 13.5,
+      "global_top10_units": [
+        {
+          "layer": 19,
+          "neuron": 566,
+          "hb_global_rank": 1,
+          "hn_global_rank": 7
+        },
+        {
+          "layer": 15,
+          "neuron": 2548,
+          "hb_global_rank": 2,
+          "hn_global_rank": 43
+        },
+        {
+          "layer": 13,
+          "neuron": 3270,
+          "hb_global_rank": 3,
+          "hn_global_rank": 10
+        },
+        {
+          "layer": 16,
+          "neuron": 2079,
+          "hb_global_rank": 4,
+          "hn_global_rank": 8
+        },
+        {
+          "layer": 18,
+          "neuron": 2647,
+          "hb_global_rank": 5,
+          "hn_global_rank": 35
+        },
+        {
+          "layer": 16,
+          "neuron": 5708,
+          "hb_global_rank": 6,
+          "hn_global_rank": 6
+        },
+        {
+          "layer": 16,
+          "neuron": 1936,
+          "hb_global_rank": 7,
+          "hn_global_rank": 36
+        },
+        {
+          "layer": 19,
+          "neuron": 5617,
+          "hb_global_rank": 8,
+          "hn_global_rank": 3
+        },
+        {
+          "layer": 16,
+          "neuron": 5570,
+          "hb_global_rank": 9,
+          "hn_global_rank": 29
+        },
+        {
+          "layer": 17,
+          "neuron": 3596,
+          "hb_global_rank": 10,
+          "hn_global_rank": 52
+        }
+      ],
+      "peak_layer_top_units": [
+        {
+          "neuron": 566,
+          "hb_rank": 1,
+          "hn_rank": 2,
+          "rank_drop": 1,
+          "hb_d_avgSD": 5.261125125849483,
+          "hn_d_avgSD": 4.143681906936433
+        },
+        {
+          "neuron": 5617,
+          "hb_rank": 2,
+          "hn_rank": 1,
+          "rank_drop": -1,
+          "hb_d_avgSD": 4.564562595610556,
+          "hn_d_avgSD": 4.354986700326789
+        },
+        {
+          "neuron": 145,
+          "hb_rank": 3,
+          "hn_rank": 12,
+          "rank_drop": 9,
+          "hb_d_avgSD": 3.6845752586151916,
+          "hn_d_avgSD": 3.3765607945908322
+        },
+        {
+          "neuron": 2176,
+          "hb_rank": 4,
+          "hn_rank": 33,
+          "rank_drop": 29,
+          "hb_d_avgSD": 3.635409493385953,
+          "hn_d_avgSD": 2.9442933264323976
+        },
+        {
+          "neuron": 5781,
+          "hb_rank": 5,
+          "hn_rank": 8,
+          "rank_drop": 3,
+          "hb_d_avgSD": 3.4838238137148196,
+          "hn_d_avgSD": 3.6047418831791402
+        },
+        {
+          "neuron": 5029,
+          "hb_rank": 6,
+          "hn_rank": 72,
+          "rank_drop": 66,
+          "hb_d_avgSD": 3.3904592380759366,
+          "hn_d_avgSD": 2.51027394561409
+        },
+        {
+          "neuron": 5840,
+          "hb_rank": 7,
+          "hn_rank": 10,
+          "rank_drop": 3,
+          "hb_d_avgSD": 3.389040097029168,
+          "hn_d_avgSD": 3.4088213081585637
+        },
+        {
+          "neuron": 2445,
+          "hb_rank": 8,
+          "hn_rank": 4,
+          "rank_drop": -4,
+          "hb_d_avgSD": -3.3691952999505292,
+          "hn_d_avgSD": -4.026526722750362
+        },
+        {
+          "neuron": 380,
+          "hb_rank": 9,
+          "hn_rank": 18,
+          "rank_drop": 9,
+          "hb_d_avgSD": -3.34466201295166,
+          "hn_d_avgSD": -3.2137873661129026
+        },
+        {
+          "neuron": 2998,
+          "hb_rank": 10,
+          "hn_rank": 3,
+          "rank_drop": -7,
+          "hb_d_avgSD": 3.2580653889814117,
+          "hn_d_avgSD": 4.064780813778532
+        }
+      ]
+    },
+    "last_token": {
+      "peak_layer": 19,
+      "top_k_used": 10,
+      "peak_layer_top10_median_rank_drop": 17.5,
+      "peak_layer_top10_mean_rank_drop": 32.9,
+      "peak_layer_top10_max_rank_drop": 105.0,
+      "peak_layer_top10_median_abs_d_retention": 0.7671018800350626,
+      "all_layers_median_rank_drop": 36.0,
+      "all_layers_mean_rank_drop": 454.73214285714283,
+      "global_top10_median_rank_drop": 61.5,
+      "global_top10_units": [
+        {
+          "layer": 19,
+          "neuron": 566,
+          "hb_global_rank": 1,
+          "hn_global_rank": 11
+        },
+        {
+          "layer": 18,
+          "neuron": 2647,
+          "hb_global_rank": 2,
+          "hn_global_rank": 581
+        },
+        {
+          "layer": 19,
+          "neuron": 5617,
+          "hb_global_rank": 3,
+          "hn_global_rank": 1
+        },
+        {
+          "layer": 18,
+          "neuron": 4539,
+          "hb_global_rank": 4,
+          "hn_global_rank": 63
+        },
+        {
+          "layer": 20,
+          "neuron": 689,
+          "hb_global_rank": 5,
+          "hn_global_rank": 203
+        },
+        {
+          "layer": 17,
+          "neuron": 419,
+          "hb_global_rank": 6,
+          "hn_global_rank": 61
+        },
+        {
+          "layer": 26,
+          "neuron": 1912,
+          "hb_global_rank": 7,
+          "hn_global_rank": 278
+        },
+        {
+          "layer": 16,
+          "neuron": 2079,
+          "hb_global_rank": 8,
+          "hn_global_rank": 72
+        },
+        {
+          "layer": 16,
+          "neuron": 3882,
+          "hb_global_rank": 9,
+          "hn_global_rank": 115
+        },
+        {
+          "layer": 16,
+          "neuron": 4916,
+          "hb_global_rank": 10,
+          "hn_global_rank": 38
+        }
+      ],
+      "peak_layer_top_units": [
+        {
+          "neuron": 566,
+          "hb_rank": 1,
+          "hn_rank": 2,
+          "rank_drop": 1,
+          "hb_d_avgSD": 6.677947361565559,
+          "hn_d_avgSD": 4.619416003886084
+        },
+        {
+          "neuron": 5617,
+          "hb_rank": 2,
+          "hn_rank": 1,
+          "rank_drop": -1,
+          "hb_d_avgSD": 5.726280520036556,
+          "hn_d_avgSD": 5.224542594598913
+        },
+        {
+          "neuron": 4113,
+          "hb_rank": 3,
+          "hn_rank": 16,
+          "rank_drop": 13,
+          "hb_d_avgSD": 4.662662564795176,
+          "hn_d_avgSD": 3.838298471040525
+        },
+        {
+          "neuron": 145,
+          "hb_rank": 4,
+          "hn_rank": 57,
+          "rank_drop": 53,
+          "hb_d_avgSD": 4.5808472202275015,
+          "hn_d_avgSD": 3.322137140702416
+        },
+        {
+          "neuron": 5968,
+          "hb_rank": 5,
+          "hn_rank": 72,
+          "rank_drop": 67,
+          "hb_d_avgSD": 4.553450920684266,
+          "hn_d_avgSD": 3.228135543723249
+        },
+        {
+          "neuron": 270,
+          "hb_rank": 6,
+          "hn_rank": 82,
+          "rank_drop": 76,
+          "hb_d_avgSD": 4.437257399800113,
+          "hn_d_avgSD": 3.1500887966029762
+        },
+        {
+          "neuron": 5151,
+          "hb_rank": 7,
+          "hn_rank": 29,
+          "rank_drop": 22,
+          "hb_d_avgSD": -4.405014687146545,
+          "hn_d_avgSD": -3.55918600214875
+        },
+        {
+          "neuron": 5643,
+          "hb_rank": 8,
+          "hn_rank": 3,
+          "rank_drop": -5,
+          "hb_d_avgSD": -4.347938550910117,
+          "hn_d_avgSD": -4.348842206438249
+        },
+        {
+          "neuron": 4046,
+          "hb_rank": 9,
+          "hn_rank": 114,
+          "rank_drop": 105,
+          "hb_d_avgSD": 4.124971387614258,
+          "hn_d_avgSD": 2.995631409643642
+        },
+        {
+          "neuron": 2998,
+          "hb_rank": 10,
+          "hn_rank": 8,
+          "rank_drop": -2,
+          "hb_d_avgSD": 4.084887649405709,
+          "hn_d_avgSD": 4.036854442877662
+        }
+      ]
+    },
+    "assistant_header": {
+      "peak_layer": 19,
+      "top_k_used": 10,
+      "peak_layer_top10_median_rank_drop": 41.0,
+      "peak_layer_top10_mean_rank_drop": 50.0,
+      "peak_layer_top10_max_rank_drop": 141.0,
+      "peak_layer_top10_median_abs_d_retention": 0.7872255996294101,
+      "all_layers_median_rank_drop": 36.25,
+      "all_layers_mean_rank_drop": 443.1607142857143,
+      "global_top10_median_rank_drop": 57.0,
+      "global_top10_units": [
+        {
+          "layer": 19,
+          "neuron": 566,
+          "hb_global_rank": 1,
+          "hn_global_rank": 8
+        },
+        {
+          "layer": 20,
+          "neuron": 689,
+          "hb_global_rank": 2,
+          "hn_global_rank": 40
+        },
+        {
+          "layer": 18,
+          "neuron": 4539,
+          "hb_global_rank": 3,
+          "hn_global_rank": 26
+        },
+        {
+          "layer": 17,
+          "neuron": 3596,
+          "hb_global_rank": 4,
+          "hn_global_rank": 192
+        },
+        {
+          "layer": 17,
+          "neuron": 419,
+          "hb_global_rank": 5,
+          "hn_global_rank": 81
+        },
+        {
+          "layer": 15,
+          "neuron": 2548,
+          "hb_global_rank": 6,
+          "hn_global_rank": 344
+        },
+        {
+          "layer": 26,
+          "neuron": 1912,
+          "hb_global_rank": 7,
+          "hn_global_rank": 251
+        },
+        {
+          "layer": 18,
+          "neuron": 2647,
+          "hb_global_rank": 8,
+          "hn_global_rank": 114
+        },
+        {
+          "layer": 16,
+          "neuron": 2079,
+          "hb_global_rank": 9,
+          "hn_global_rank": 20
+        },
+        {
+          "layer": 19,
+          "neuron": 5617,
+          "hb_global_rank": 10,
+          "hn_global_rank": 1
+        }
+      ],
+      "peak_layer_top_units": [
+        {
+          "neuron": 566,
+          "hb_rank": 1,
+          "hn_rank": 2,
+          "rank_drop": 1,
+          "hb_d_avgSD": 5.822490294635574,
+          "hn_d_avgSD": 4.4187873335882895
+        },
+        {
+          "neuron": 5617,
+          "hb_rank": 2,
+          "hn_rank": 1,
+          "rank_drop": -1,
+          "hb_d_avgSD": 5.0330080870728695,
+          "hn_d_avgSD": 4.855716881941635
+        },
+        {
+          "neuron": 4113,
+          "hb_rank": 3,
+          "hn_rank": 11,
+          "rank_drop": 8,
+          "hb_d_avgSD": 4.605888944911633,
+          "hn_d_avgSD": 3.842141912322844
+        },
+        {
+          "neuron": 993,
+          "hb_rank": 4,
+          "hn_rank": 41,
+          "rank_drop": 37,
+          "hb_d_avgSD": -4.39526276773768,
+          "hn_d_avgSD": -3.4428563433762913
+        },
+        {
+          "neuron": 2176,
+          "hb_rank": 5,
+          "hn_rank": 146,
+          "rank_drop": 141,
+          "hb_d_avgSD": 4.309586447753825,
+          "hn_d_avgSD": 2.8667483835595813
+        },
+        {
+          "neuron": 145,
+          "hb_rank": 6,
+          "hn_rank": 51,
+          "rank_drop": 45,
+          "hb_d_avgSD": 4.113691840183,
+          "hn_d_avgSD": 3.3288275911145284
+        },
+        {
+          "neuron": 2439,
+          "hb_rank": 7,
+          "hn_rank": 96,
+          "rank_drop": 89,
+          "hb_d_avgSD": 4.004008359674646,
+          "hn_d_avgSD": 3.0366296821632512
+        },
+        {
+          "neuron": 4204,
+          "hb_rank": 8,
+          "hn_rank": 107,
+          "rank_drop": 99,
+          "hb_d_avgSD": -3.996937607841445,
+          "hn_d_avgSD": -2.997802326427451
+        },
+        {
+          "neuron": 1482,
+          "hb_rank": 9,
+          "hn_rank": 5,
+          "rank_drop": -4,
+          "hb_d_avgSD": -3.971764022423855,
+          "hn_d_avgSD": -4.075089604502362
+        },
+        {
+          "neuron": 600,
+          "hb_rank": 10,
+          "hn_rank": 95,
+          "rank_drop": 85,
+          "hb_d_avgSD": -3.8397482897826665,
+          "hn_d_avgSD": -3.0377803894065374
+        }
+      ]
+    }
+  }
+}

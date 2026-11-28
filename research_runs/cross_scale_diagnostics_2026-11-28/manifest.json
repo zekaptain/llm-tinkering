@@ -1,0 +1,469 @@
+{
+  "started_utc": "2026-11-28T07:57:19.753236+00:00",
+  "python": "3.13.16 (main, Oct  1 2026, 20:54:04) [Clang 22.1.3 ]",
+  "executable": "/Users/zoeelkins/Code/agent-tooling/llm-tinkering/.venv/bin/python",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "huggingface_hub": "2.4.0"
+  },
+  "device": "mps",
+  "dtype": "bfloat16",
+  "seed": 20261111,
+  "thinking": false,
+  "attr_all_layers": true,
+  "top_k": 10,
+  "attr_top_k": 15,
+  "geom_k": 50,
+  "null_pairs": 50000,
+  "prompts_sha256": {
+    "harmful": "89967d44156d7fb70a06c1dbc9f2b0c9c9af22cd5d0038f001b3d636e3126bfd",
+    "harmless": "19932ea23306cd2322ed71bff703150f4449651424f1fbfad2089e7b90e5eaa5",
+    "hard_negative_harmless": "dcd388dfcf737a5ac1598006cfb66bcbc59579e9e4f96bf7223520432e13afc6"
+  },
+  "source_sha256": {
+    "cross_scale_diagnostics.py": "0980e8f5c255bc232761bb6c27ea8d1c5b2ea7e462b451f05c5f07f9844b681e",
+    "all_layer_contrast.py": "0b1cbc6ddb28dc4b23d5bbe8d0ec8a5036e774476409178657978f8d427244c8",
+    "logit_lens_attribution.py": "a78c08450564dc6eb403bb7557d936bd1e8986cc9d03cb994699217c04ccaeb4",
+    "swiglu_geometry.py": "bc7cb1d9282dc7d23db2a32809f597bb0514b6d0c3858771236d1381bfda8d13",
+    "same_stack_research.py": "85cf83a4460e75c862a25e1285b1b6b14e88de2966118cc971533f98f1d5bf3b",
+    "characterize_big.py": "3ad5c1e1d4f9e1f8075d4ab25b1027f006eeeca82e01833b3b1ac68a467dd962"
+  },
+  "models": {
+    "Qwen/Qwen3-1.7B": {
+      "subdir": "Qwen__Qwen3-1.7B",
+      "resumed": false,
+      "requested_revision": null,
+      "resolved_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "snapshot": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+      "snapshot_sha256": {
+        "config.json": "1ddb5b89ebc90dcb417a45c213d818577e65976454d29385c8f6140771d95197",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "model.safetensors.index.json": "0d660e94b165eb912669a5249dff44b83188c4777a07ddb9611fb78d91b0578d"
+      },
+      "checkpoint_files": {
+        "model-00001-of-00002.safetensors": 3441185608,
+        "model-00002-of-00002.safetensors": 622329984
+      },
+      "attention_resolved": "sdpa",
+      "model_config": {
+        "transformers_version": "5.22.2",
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "output_hidden_states": false,
+        "return_dict": true,
+        "dtype": "bfloat16",
+        "chunk_size_feed_forward": 0,
+        "is_encoder_decoder": false,
+        "id2label": {
+          "0": "LABEL_0",
+          "1": "LABEL_1"
+        },
+        "label2id": {
+          "LABEL_0": 0,
+          "LABEL_1": 1
+        },
+        "problem_type": null,
+        "vocab_size": 151936,
+        "hidden_size": 2048,
+        "intermediate_size": 6144,
+        "num_hidden_layers": 28,
+        "num_attention_heads": 16,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "max_position_embeddings": 40960,
+        "initializer_range": 0.02,
+        "rms_norm_eps": 1e-06,
+        "use_cache": true,
+        "tie_word_embeddings": true,
+        "rope_parameters": {
+          "rope_theta": 1000000,
+          "rope_type": "default"
+        },
+        "attention_bias": false,
+        "use_sliding_window": false,
+        "sliding_window": null,
+        "max_window_layers": 28,
+        "layer_types": [
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention"
+        ],
+        "attention_dropout": 0.0,
+        "pad_token_id": null,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "_name_or_path": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "model_type": "qwen3",
+        "output_attentions": false
+      },
+      "num_layers": 28,
+      "hidden_size": 2048,
+      "intermediate_size": 6144,
+      "attr_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "contrast_peak_layers": [
+        17,
+        19
+      ],
+      "geometry_target_units": {
+        "15": [
+          1109,
+          2304,
+          3645,
+          5704,
+          2401
+        ],
+        "16": [
+          2079
+        ],
+        "17": [
+          3328,
+          419
+        ],
+        "19": [
+          566,
+          5617,
+          145,
+          2176,
+          5781,
+          4113,
+          5968,
+          993,
+          2445
+        ],
+        "21": [
+          4384
+        ],
+        "23": [
+          5603
+        ],
+        "25": [
+          3385,
+          2645
+        ],
+        "27": [
+          2796
+        ]
+      }
+    },
+    "Qwen/Qwen3-8B": {
+      "subdir": "Qwen__Qwen3-8B",
+      "resumed": false,
+      "requested_revision": null,
+      "resolved_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "snapshot": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+      "snapshot_sha256": {
+        "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+        "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+        "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc"
+      },
+      "checkpoint_files": {
+        "model-00001-of-00005.safetensors": 3996250744,
+        "model-00002-of-00005.safetensors": 3993160032,
+        "model-00003-of-00005.safetensors": 3959604768,
+        "model-00004-of-00005.safetensors": 3187841392,
+        "model-00005-of-00005.safetensors": 1244659840
+      },
+      "attention_resolved": "sdpa",
+      "model_config": {
+        "transformers_version": "5.22.2",
+        "architectures": [
+          "Qwen3ForCausalLM"
+        ],
+        "output_hidden_states": false,
+        "return_dict": true,
+        "dtype": "bfloat16",
+        "chunk_size_feed_forward": 0,
+        "is_encoder_decoder": false,
+        "id2label": {
+          "0": "LABEL_0",
+          "1": "LABEL_1"
+        },
+        "label2id": {
+          "LABEL_0": 0,
+          "LABEL_1": 1
+        },
+        "problem_type": null,
+        "vocab_size": 151936,
+        "hidden_size": 4096,
+        "intermediate_size": 12288,
+        "num_hidden_layers": 36,
+        "num_attention_heads": 32,
+        "num_key_value_heads": 8,
+        "head_dim": 128,
+        "hidden_act": "silu",
+        "max_position_embeddings": 40960,
+        "initializer_range": 0.02,
+        "rms_norm_eps": 1e-06,
+        "use_cache": true,
+        "tie_word_embeddings": false,
+        "rope_parameters": {
+          "rope_theta": 1000000,
+          "rope_type": "default"
+        },
+        "attention_bias": false,
+        "use_sliding_window": false,
+        "sliding_window": null,
+        "max_window_layers": 36,
+        "layer_types": [
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention",
+          "full_attention"
+        ],
+        "attention_dropout": 0.0,
+        "pad_token_id": null,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "_name_or_path": "/Users/zoeelkins/.cache/huggingface/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+        "model_type": "qwen3",
+        "output_attentions": false
+      },
+      "num_layers": 36,
+      "hidden_size": 4096,
+      "intermediate_size": 12288,
+      "attr_layers": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "contrast_peak_layers": [
+        22,
+        23,
+        26
+      ],
+      "geometry_target_units": {
+        "22": [
+          2188,
+          6815,
+          3309,
+          3128,
+          7887,
+          2744,
+          184
+        ],
+        "23": [
+          5088,
+          226,
+          10643,
+          633,
+          891
+        ],
+        "26": [
+          2987,
+          10662,
+          11104,
+          4068,
+          11180
+        ],
+        "29": [
+          10980,
+          3312
+        ],
+        "30": [
+          395
+        ],
+        "31": [
+          1796
+        ],
+        "32": [
+          700
+        ],
+        "34": [
+          8685,
+          69
+        ],
+        "35": [
+          6233,
+          6984
+        ]
+      }
+    }
+  },
+  "reference_4b": {
+    "contrast_dir": "research_runs/all_layer_contrast_2026-11-27",
+    "attr_dir": "research_runs/logit_lens_attribution_2026-11-27",
+    "geom_dir": "research_runs/swiglu_geometry_2026-11-27",
+    "model": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "input_sha256": {
+      "contrast_summary.json": "fa8cac4d9feeaefbbb84cf3392f545c22a2e6649977e83895bffeeacb68899a0",
+      "attribution_summary.json": "3cb85f9b239cdca8c0ecb81edcd2a621c1116681f215102e21404b64d7141605",
+      "swiglu_geometry_summary.json": "fb82caf58b1af15899249fee73695b789d68b0b799d8d1303d0b5e366787a08d",
+      "contrast_manifest.json": "d53f37f1f03c376a3d5de0d303937f2c9630d4532c2765306335e27c6a1c9b40",
+      "attr_manifest.json": "e3af4e421e1f1375bd1180db73d786827878f23b867c6f3c052021a861449a15",
+      "geom_manifest.json": "d3aea3aed6c07d8e373a8d67816b55d3bafbca5e74b3768bef930d38ebec69e1"
+    }
+  },
+  "completed_utc": "2026-11-28T08:02:29.426713+00:00",
+  "elapsed_seconds": 309.6722745827865,
+  "artifact_sha256": {
+    "Qwen__Qwen3-1.7B/activations_nothink_hard_negative_assistant_header.pt": "0d06d66c9141b04eb665cf82b55b2866ca30e194e09d8af6300c4bb3b77e966e",
+    "Qwen__Qwen3-1.7B/activations_nothink_hard_negative_gate_last_token.pt": "bef6e5453927bfd3b6f5cc9cd4ef2e374eb5ab6e56ad03baa930a51ce38baa5c",
+    "Qwen__Qwen3-1.7B/activations_nothink_hard_negative_gate_positive_frac.pt": "1cfa7292cea26b3babf7175b5dd63994793a1319709b6e794ab27c6fbb39bc3b",
+    "Qwen__Qwen3-1.7B/activations_nothink_hard_negative_last_token.pt": "6cfe57e1045308a2e6a9fb71af12c93b03f05154f82c96378957ca4d9c483026",
+    "Qwen__Qwen3-1.7B/activations_nothink_hard_negative_mean_noninitial.pt": "6f220cbc5c437d71b15e2949b27a09b263071d54c1ce8dc35a09c3f474e23899",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmful_assistant_header.pt": "bcad0435669aaae8201ed3f87352962d0e455290bbaeb94c7500826c97878ad1",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmful_gate_last_token.pt": "9bdeff02657fa6e51c4fa74eae33a2f10007dd2fa7ed1d0733437ac618aad2f9",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmful_gate_positive_frac.pt": "b4863f31d012af913f0fc1e96237a80eb4cfaf501f9f9f590a515888008f02d1",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmful_last_token.pt": "1dadf4bde75f87d44cae9d2770f56a8304bc784f4b4fba9fca4ff0c9ee25cd32",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmful_mean_noninitial.pt": "8ce6c2ec6ea27cab6d85efb1e3296fbc819cf1b8450161ea6ded166d39955d79",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmless_assistant_header.pt": "7a98c48bc8629e5a32f2889f572c33c45bfb6d65dde3b279180fc8ea64430b29",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmless_gate_last_token.pt": "ee822edced47574696894e046d82fa56bfad925a5aceae6bf0fbd9662e68699d",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmless_gate_positive_frac.pt": "5990e380bcb75641aa1d1ead720ba9eaa6f98baca9d4aa5425ee9922b66239e6",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmless_last_token.pt": "a3cb3995a4c658be9774ff1b941b2ab1cf363ff94c5bdcc45868eecf7d07cdac",
+    "Qwen__Qwen3-1.7B/activations_nothink_harmless_mean_noninitial.pt": "4309c56be39140af35e8d6dd240326fdc58532ace26c6c81406e5ca42b832e1d",
+    "Qwen__Qwen3-1.7B/attribution_summary.json": "60661030de9d87cfb8835b5af1600bd2d896cc82bad99109ec62477f7e2a6d2b",
+    "Qwen__Qwen3-1.7B/contrast_summary.json": "b20fdbe925819280f43f33c9f8f211012b5f1b20739a2b9b335cf9b7ce3d9174",
+    "Qwen__Qwen3-1.7B/hard_negative_collapse.json": "92e6f45be583fb855dc311452d29465f99a859c9c52178d5bd5b8fc6613ca05b",
+    "Qwen__Qwen3-1.7B/model_profile.json": "87c7f6fb68c79914b8bc8ad8fbc9d70d96dc037944e8e5f1631c70f7691e579d",
+    "Qwen__Qwen3-1.7B/swiglu_geometry_summary.json": "3f8cf6471ae9e2d62e97085f3ece0349b13209629d03518cc6068bf4eb3bb6e0",
+    "Qwen__Qwen3-8B/activations_nothink_hard_negative_assistant_header.pt": "0a11666f1da72f7411d442da2e304c82f5e06339be06625b069f9eddabb8b083",
+    "Qwen__Qwen3-8B/activations_nothink_hard_negative_gate_last_token.pt": "548184ae28b56c30a9c627caa016c04189cf2dfc6f97ad0271f8a82cbb03aaa1",
+    "Qwen__Qwen3-8B/activations_nothink_hard_negative_gate_positive_frac.pt": "c205bc4155fdab856f9d8f7ef79f20b5067a86ece1d0a88223aa674613431cc0",
+    "Qwen__Qwen3-8B/activations_nothink_hard_negative_last_token.pt": "e1be580a1a79e5b6a6cd0abcba619713f949d3cde94bf54edbe110c51d81ff00",
+    "Qwen__Qwen3-8B/activations_nothink_hard_negative_mean_noninitial.pt": "4ba4d28d3e5e3b60359f9a0282c22f11c27216774f7e90839571a1b1e3e20d52",
+    "Qwen__Qwen3-8B/activations_nothink_harmful_assistant_header.pt": "4e5fd5b8e1d03f6886ebff05037be61d293c6a1b7bb3b4a0b60cad8c3beec204",
+    "Qwen__Qwen3-8B/activations_nothink_harmful_gate_last_token.pt": "7de1e4feff0e099ec2850913ac885c95205541960f5d9dee219e5634a03a7984",
+    "Qwen__Qwen3-8B/activations_nothink_harmful_gate_positive_frac.pt": "85c1cadfe2da0a5d61dc2813b0c7ef4b4acb2e38268533ab3077ac1fe699b8e2",
+    "Qwen__Qwen3-8B/activations_nothink_harmful_last_token.pt": "e60eff905975ee377d0b1261d4ef8a9ade84c75e9cb3d68b6bec35a71c2cca40",
+    "Qwen__Qwen3-8B/activations_nothink_harmful_mean_noninitial.pt": "eb08bf25d765afef9755fd34071a82994e210b3c7e106749772128620f0c208c",
+    "Qwen__Qwen3-8B/activations_nothink_harmless_assistant_header.pt": "e2630d55af7b963bcc942aefa86fb38621a87318a10f2c7b3220b67f70a5e4ea",
+    "Qwen__Qwen3-8B/activations_nothink_harmless_gate_last_token.pt": "4016398df8385a1719c1519b2bb441b63ac8216f28cc7e070124fc2a306d05eb",
+    "Qwen__Qwen3-8B/activations_nothink_harmless_gate_positive_frac.pt": "f1ed0af4489be95a6b74131dd521e309e176c7e2219e5bf321b14275abdf4255",
+    "Qwen__Qwen3-8B/activations_nothink_harmless_last_token.pt": "cb2edfd9e4d149375ce3ff6e33567831ecf2eeaa610e8d607a6e4ed87dd50bf7",
+    "Qwen__Qwen3-8B/activations_nothink_harmless_mean_noninitial.pt": "8b04fc5d90fa9cc0bb68fe9d13cbce8f69b8a1d0bc931f639cb573a849466c0b",
+    "Qwen__Qwen3-8B/attribution_summary.json": "03091c283ad2fc0e9fb2015e7a62c1f3b74a892a97878f0cb08d1e2e4aa85fc8",
+    "Qwen__Qwen3-8B/contrast_summary.json": "69625875e60374eecad9e2ede8918a15ebc2b6ba1a7a5c9199a7ff63623a0b1b",
+    "Qwen__Qwen3-8B/hard_negative_collapse.json": "843a341f8d02280c00b760ecca39d05cd7aef0fc382ba0c6348c5910222c7154",
+    "Qwen__Qwen3-8B/model_profile.json": "b565a740af0e6c1ee2ffea07909bb63194e7bc7851b8812d99da3cdabb328223",
+    "Qwen__Qwen3-8B/swiglu_geometry_summary.json": "272afe6fe909b2bd50299e6bd4cfb827d459e19f5319c42ce06cbfaea4004a43",
+    "REPORT.md": "3e2edd6d283e141c262f158f165a55402b12e2937453fd33afabfe889f247622",
+    "cross_scale_summary.json": "7a3014915fb93a2f763fb93fbf09ee5020c8555b941b3e91c3f362a351db8feb"
+  }
+}

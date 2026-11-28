@@ -1,0 +1,187 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "layer": 22,
+  "dose": 0.25,
+  "median_norm": 83.3018798828125,
+  "excluded": [
+    8056,
+    466
+  ],
+  "baseline_val_mean": 15.177765641295695,
+  "baseline_test_mean": 14.514201218271573,
+  "anchor": {
+    "neuron": 8056,
+    "mean_delta_val_pos": -1.1191980979576461,
+    "mean_delta_val_neg": 3.114836513012002,
+    "mean_delta_test_pos": -1.504890903421061,
+    "mean_delta_test_neg": 2.93797969242883
+  },
+  "head_to_head": {
+    "predictors": {
+      "abs_attribution_score": {
+        "rho": 0.6777859237536656,
+        "ci95": [
+          0.501551948377911,
+          0.8303338028342377
+        ],
+        "unconditioned_ci95": [
+          0.501551948377911,
+          0.8303338028342377
+        ],
+        "conditional_ci95": [
+          0.5042232661437095,
+          0.8296563082307372
+        ],
+        "valid_resamples": 10000,
+        "conditional_valid_resamples": 10000,
+        "requested_resamples": 10000,
+        "seed": 20261211,
+        "neurons": 32,
+        "validation_prompts": 32,
+        "test_prompts": 32,
+        "point_tie_fallbacks": 0,
+        "point_tie_fallback_rate": 0.0,
+        "sign_flip_rate": 0.027559375,
+        "tie_fallback_by_stratum": {
+          "attr_extreme": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "last_tok_extreme": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "mean_noninit_high": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "random": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          }
+        },
+        "scope": "Unconditioned two-way bootstrap: within-stratum neurons and shared validation + test prompts, re-running choose_validation_sign per draw; conditional_ci95 conditions on full-validation signs for direct comparison"
+      },
+      "abs_last_token_contrast": {
+        "rho": 0.219574780058651,
+        "ci95": [
+          -0.10450942996397543,
+          0.5295530554191076
+        ],
+        "unconditioned_ci95": [
+          -0.10450942996397543,
+          0.5295530554191076
+        ],
+        "conditional_ci95": [
+          -0.10658344906826406,
+          0.5285036506823735
+        ],
+        "valid_resamples": 10000,
+        "conditional_valid_resamples": 10000,
+        "requested_resamples": 10000,
+        "seed": 20261211,
+        "neurons": 32,
+        "validation_prompts": 32,
+        "test_prompts": 32,
+        "point_tie_fallbacks": 0,
+        "point_tie_fallback_rate": 0.0,
+        "sign_flip_rate": 0.027559375,
+        "tie_fallback_by_stratum": {
+          "attr_extreme": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "last_tok_extreme": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "mean_noninit_high": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "random": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          }
+        },
+        "scope": "Unconditioned two-way bootstrap: within-stratum neurons and shared validation + test prompts, re-running choose_validation_sign per draw; conditional_ci95 conditions on full-validation signs for direct comparison"
+      },
+      "abs_mean_noninitial_contrast": {
+        "rho": 0.4299853372434017,
+        "ci95": [
+          0.15160287183068022,
+          0.6833816263481334
+        ],
+        "unconditioned_ci95": [
+          0.15160287183068022,
+          0.6833816263481334
+        ],
+        "conditional_ci95": [
+          0.15226046151266687,
+          0.6840587419923836
+        ],
+        "valid_resamples": 10000,
+        "conditional_valid_resamples": 10000,
+        "requested_resamples": 10000,
+        "seed": 20261211,
+        "neurons": 32,
+        "validation_prompts": 32,
+        "test_prompts": 32,
+        "point_tie_fallbacks": 0,
+        "point_tie_fallback_rate": 0.0,
+        "sign_flip_rate": 0.027559375,
+        "tie_fallback_by_stratum": {
+          "attr_extreme": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "last_tok_extreme": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "mean_noninit_high": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          },
+          "random": {
+            "neurons": 8,
+            "point_tie_fallbacks": 0,
+            "point_tie_fallback_rate": 0.0,
+            "bootstrap_tie_fallback_rate": 0.0
+          }
+        },
+        "scope": "Unconditioned two-way bootstrap: within-stratum neurons and shared validation + test prompts, re-running choose_validation_sign per draw; conditional_ci95 conditions on full-validation signs for direct comparison"
+      }
+    },
+    "stratum_mean_best_test_delta": {
+      "attr_extreme": 4.043423450133762,
+      "last_tok_extreme": 2.1974006661245182,
+      "mean_noninit_high": 1.7178602384808206,
+      "random": 1.4407381461451556
+    }
+  },
+  "elapsed_sec": 231.59
+}

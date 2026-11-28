@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Unburned layer-22 prospective continuous-margin ranking ($32$ columns, $+0.25$ dose, $32$ validation / $32$ held-out test prompts). Top: Spearman $\rho$ against held-out $\Delta m$ with $10{,}000$-draw prompt-cluster bootstrap 95\% CIs. Bottom: stratum-level held-out $\Delta m$ means.}
+\label{tab:wave2_l22_ranking}
+\begin{tabular}{lrrr}
+\toprule
+\multicolumn{4}{l}{\textit{Panel A: Head-to-head predictor ranking}} \\
+predictor & Spearman $\rho$ & 95\% CI & sign-flip rate \\
+\midrule
+$|\mathrm{attribution}|$ & $+0.6778$ & $[+0.502, +0.830]$ & 0.0276 \\
+$|\mathrm{last\_token}|$ & $+0.2196$ & $[-0.105, +0.530]$ & 0.0276 \\
+$|\mathrm{mean\_noninitial}|$ & $+0.4300$ & $[+0.152, +0.683]$ & 0.0276 \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel B: Stratum held-out $\Delta m$ summary}} \\
+stratum & \multicolumn{3}{r}{mean held-out $\Delta m$} \\
+\midrule
+attr extreme ($n=8$) & \multicolumn{3}{r}{+4.043} \\
+last-token extreme ($n=8$) & \multicolumn{3}{r}{+2.197} \\
+mean-noninit high ($n=8$) & \multicolumn{3}{r}{+1.718} \\
+random ($n=8$) & \multicolumn{3}{r}{+1.441} \\
+\bottomrule
+\end{tabular}
+\end{table}

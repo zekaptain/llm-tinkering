@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-11-28T06:33:12.497366+00:00",
+  "command": "peak_prospective_ranking.py --out research_runs/peak_prospective_ranking_L22_2026-11-28",
+  "model": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "packages": {
+    "torch": "2.15.0",
+    "transformers": "5.22.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "2.4.0"
+  },
+  "files": {
+    "panel.json": "4b861459e29701a6e81e323a872e55daf7d427b2e7a922d1f0d9feb5db12fef4",
+    "summary.json": "0eec210f4f8b5e355cdcedd99414026549ad54ef90134a1eba1a1ec6022f905b",
+    "REPORT.md": "20ebd79570a8443ee4ee99423c6a352f8529c917cf5d2200b04f221f0877387d"
+  }
+}
