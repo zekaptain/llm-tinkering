@@ -39,6 +39,7 @@ VERIFIED_SPECS: tuple[tuple[str, str, str, str], ...] = (
     ("l14_ranking", "prospective_ranking_v2_2026-11-28", "ranking_v2_summary.json", "artifact_sha256"),
     ("l22_ranking", "peak_prospective_ranking_L22_2026-11-28", "summary.json", "files"),
     ("cross_scale", "cross_scale_diagnostics_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
+    ("cross_family_llama", "cross_family_llama32_3b_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
     (
         "contrast_1_7b",
         "cross_scale_diagnostics_2026-11-28",
@@ -52,6 +53,12 @@ VERIFIED_SPECS: tuple[tuple[str, str, str, str], ...] = (
         "artifact_sha256",
     ),
     ("contrast_4b", "all_layer_contrast_2026-11-27", "contrast_summary.json", "artifact_sha256"),
+    (
+        "contrast_llama",
+        "cross_family_llama32_3b_2026-11-28",
+        "unsloth__Llama-3.2-3B-Instruct/contrast_summary.json",
+        "artifact_sha256",
+    ),
 )
 
 
@@ -294,22 +301,26 @@ def make_fig9_cross_scale_depth(
     _apply_pub_style()
     cs = artifacts["cross_scale"]
     table_by_label = {row["model_label"]: row for row in cs["comparison_table"]}
+    for row in artifacts["cross_family_llama"]["comparison_table"]:
+        if row["model_label"] not in table_by_label:
+            table_by_label[row["model_label"]] = row
 
     fig, (ax_a, ax_b) = plt.subplots(
-        1, 2, figsize=(10.5, 4.0), gridspec_kw={"width_ratios": [1.12, 1.0]}
+        1, 2, figsize=(10.8, 4.1), gridspec_kw={"width_ratios": [1.10, 1.05]}
     )
 
-    # --- Panel A: Cross-Scale Relative-Depth Profiles ---
-    ax_a.axvspan(0.54, 0.66, color=ORANGE, alpha=0.14, label="Peak attribution zone (54%–66%)")
-    ax_a.axvspan(0.63, 0.74, color=BLUE, alpha=0.10, label="Peak last_token zone (63%–74%)")
+    # --- Panel A: Cross-Scale & Cross-Family Relative-Depth Profiles ---
+    ax_a.axvspan(0.54, 0.66, color=ORANGE, alpha=0.14, label="Qwen3 attr. peak zone (54%–66%)")
+    ax_a.axvspan(0.63, 0.74, color=BLUE, alpha=0.10, label="Qwen3 last_token zone (63%–74%)")
 
     model_specs = [
-        ("Qwen/Qwen3-1.7B", "Qwen3-1.7B (28L)", "contrast_1_7b", GREEN),
-        ("Qwen/Qwen3-4B", "Qwen3-4B (36L)", "contrast_4b", BLUE),
-        ("Qwen/Qwen3-8B", "Qwen3-8B (36L)", "contrast_8b", VERMILION),
+        ("Qwen/Qwen3-1.7B", "Qwen3-1.7B (28L)", "contrast_1_7b", GREEN, "-"),
+        ("Qwen/Qwen3-4B", "Qwen3-4B (36L)", "contrast_4b", BLUE, "-"),
+        ("Qwen/Qwen3-8B", "Qwen3-8B (36L)", "contrast_8b", VERMILION, "-"),
+        ("unsloth/Llama-3.2-3B-Instruct", "Llama-3.2-3B (28L)", "contrast_llama", PURPLE, "--"),
     ]
 
-    for model_label, disp_label, art_key, color in model_specs:
+    for model_label, disp_label, art_key, color, ls in model_specs:
         c_sum = artifacts[art_key]
         layers_dict = c_sum["comparisons"]["harmful_vs_harmless"]["last_token"]["layers"]
         layer_ids = sorted(int(k) for k in layers_dict.keys())
@@ -318,7 +329,7 @@ def make_fig9_cross_scale_depth(
         vals = np.array([float(layers_dict[str(lid)]["max_abs_d_avgSD"]) for lid in layer_ids], dtype=float)
         norm_vals = vals / vals.max()
 
-        ax_a.plot(rel_depths, norm_vals, color=color, linewidth=1.7, label=disp_label, zorder=3)
+        ax_a.plot(rel_depths, norm_vals, color=color, linestyle=ls, linewidth=1.7, label=disp_label, zorder=3)
 
         row = table_by_label[model_label]
         pk_lt_depth = float(row["peak_last_token_rel_depth"])
@@ -355,8 +366,8 @@ def make_fig9_cross_scale_depth(
     ax_a.set_ylim(0.0, 1.08)
     ax_a.set_xlabel(r"Normalized Layer Depth $\ell / (L - 1)$")
     ax_a.set_ylabel(r"Normalized Peak $|d_{\mathrm{last\_token}}|$")
-    ax_a.set_title("(a) Cross-Scale Relative-Depth Profiles (1.7B, 4B, 8B)")
-    ax_a.legend(loc="upper left", frameon=True, framealpha=0.9, edgecolor="#DDDDDD", fontsize=6.7)
+    ax_a.set_title("(a) Relative-Depth Profiles (Qwen3 & Llama-3.2-3B)")
+    ax_a.legend(loc="upper left", frameon=True, framealpha=0.9, edgecolor="#DDDDDD", fontsize=6.4)
     ax_a.grid(True, alpha=0.22, linestyle="-", linewidth=0.5)
 
     # --- Panel B: Position-Split Alignment at Peak Attribution Layer ---
@@ -364,6 +375,7 @@ def make_fig9_cross_scale_depth(
         ("Qwen/Qwen3-1.7B", "Qwen3-1.7B\n(L15)"),
         ("Qwen/Qwen3-4B", "Qwen3-4B\n(L19)"),
         ("Qwen/Qwen3-8B", "Qwen3-8B\n(L23)"),
+        ("unsloth/Llama-3.2-3B-Instruct", "Llama-3.2-3B\n(L23)"),
     ]
     x = np.arange(len(scales))
     width = 0.34
@@ -421,11 +433,11 @@ def make_fig9_cross_scale_depth(
             bbox=dict(boxstyle="round,pad=0.18", facecolor="#EFF8F5", edgecolor=GREEN, linewidth=0.7),
         )
 
-    ax_b.set_xticks(x, [lbl for _, lbl in scales])
-    ax_b.set_ylim(0.0, 0.85)
+    ax_b.set_xticks(x, [lbl for _, lbl in scales], fontsize=7.8)
+    ax_b.set_ylim(0.0, 0.90)
     ax_b.set_ylabel(r"Spearman $\rho$ at Peak Attribution Layer")
-    ax_b.set_title("(b) Position-Split Alignment at Peak Attribution (3/3 Scales)")
-    ax_b.legend(loc="upper right", frameon=True, framealpha=0.9, edgecolor="#DDDDDD", fontsize=7.0)
+    ax_b.set_title("(b) Position-Split Alignment at Peak Attribution (4/4 Models)")
+    ax_b.legend(loc="upper right", frameon=True, framealpha=0.9, edgecolor="#DDDDDD", fontsize=6.8)
     ax_b.grid(axis="y", alpha=0.22, linestyle="-", linewidth=0.5)
 
     fig.tight_layout(pad=1.0)

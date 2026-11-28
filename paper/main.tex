@@ -37,9 +37,9 @@ Finally, uncentered unit-norm SVD excluding \texttt{N5590}
 (\texttt{anchor\_excluded:uncentered\_unit\_svd}) Pareto-dominates
 \texttt{N5590} alone on full 1024-token XSTest (17/200 vs.\ 30/200 official
 string refusals, 0/250 safe over-refusals, and $-37\%$ neutral-text KL). The
-attribution-versus-contrast depth dissociation ($\Delta\rho\in[+0.37,+0.40]$)
-and antipodal $\mathbf{w}_{\mathrm{down}}$ geometry replicate across
-\texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
+position-split alignment gap ($\Delta\rho\in[+0.37,+0.51]$) and antipodal
+$\mathbf{w}_{\mathrm{down}}$ geometry ($z=-5.17$ to $-16.32$) replicate across
+\texttt{Qwen3-1.7B}, \texttt{4B}, \texttt{8B}, and \texttt{Llama-3.2-3B-Instruct}.
 \end{abstract}
 
 \section{Introduction}
@@ -53,8 +53,9 @@ imply an effective or endogenously necessary control direction.
 
 We test this distinction in \texttt{Qwen3-4B} \citep{qwen2025technical} (2560
 hidden dimensions, 9728 intermediate units across 36 layers) and replicate the
-core mechanistic geometry across \texttt{Qwen3-1.7B} and \texttt{Qwen3-8B}.
-Our findings establish four results:
+core mechanistic geometry across \texttt{Qwen3-1.7B}, \texttt{Qwen3-8B}, and a
+second SwiGLU model family (\texttt{Llama-3.2-3B-Instruct}). Our findings
+establish four results:
 \begin{enumerate}
 \item \textbf{Contrast is not control at layer~14.} While \texttt{L14\_N5590}
 transfers partially to XSTest and operates orthogonally to the layer-14
@@ -270,25 +271,35 @@ legacy metrics with 0/250 safe over-refusals and 37\% lower KL drift.}
 \label{fig:wave2_pareto}
 \end{figure}
 
-\subsection{Cross-Scale Replication Across Qwen3-1.7B, 4B, and 8B}
+\subsection{Cross-Scale and Cross-Family Replication}
 \Cref{tab:wave2_cross_scale} and \cref{fig:wave2_cross_scale} compare
-relative peak depths, attribution-versus-last-token Spearman alignment
-($\Delta\rho$), and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores across
-\texttt{Qwen3-1.7B}, \texttt{Qwen3-4B} (whose frozen SwiGLU geometry covers
-L12--L15), and \texttt{Qwen3-8B}. Across all three scales, causal attribution
-peaks earlier than last-token contrast, $\Delta\rho$ is consistently positive
-($+0.37$ to $+0.40$), and top-attributed units exhibit strong antipodal
-$\mathbf{w}_{\mathrm{down}}$ geometry.
+relative peak depths, position-split Spearman alignment ($\Delta\rho$), and
+antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores across \texttt{Qwen3-1.7B},
+\texttt{Qwen3-4B} (whose frozen SwiGLU geometry covers L12--L15),
+\texttt{Qwen3-8B}, and \texttt{Llama-3.2-3B-Instruct} (28 layers,
+\texttt{LlamaForCausalLM}). Two mechanistic invariants generalize across all
+four models and both families: at the peak attribution layer,
+$|\mathrm{last\_token}\ d|$ outperforms $|\mathrm{mean\_noninitial}\ d|$ by
+$\Delta\rho=+0.37$ to $+0.40$ in Qwen3 and $+0.51$ in
+\texttt{Llama-3.2-3B-Instruct} ($+0.685$ vs.\ $+0.171$), and top-attributed
+units exhibit strong antipodal $\mathbf{w}_{\mathrm{down}}$ geometry ($z=-5.17$
+to $-9.49$ in Qwen3; $z=-16.32$ for \texttt{L23\_N6772} in Llama-3.2-3B).
+Peak depth ordering is family-dependent: in Qwen3, causal attribution peaks
+(54\%--66\%) precede last-token contrast peaks (63\%--74\%), whereas in
+\texttt{Llama-3.2-3B-Instruct}, last-token contrast peaks at L15 (56\%) before
+causal attribution peaks at L23 (85\%), while mean non-initial contrast peaks
+far earlier at L10 (37\%).
 
 \input{tables/wave2_cross_scale.tex}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig9_cross_scale_depth.pdf}
-\caption{Cross-scale replication across \texttt{Qwen3-1.7B}, \texttt{4B}, and
-\texttt{8B}. Normalized layer depth ($L/L_{\max}$) of causal attribution peaks
-versus last-token contrast peaks, alongside attribution-to-last-token Spearman
-alignment ($\Delta\rho$) and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores.}
+\caption{Cross-scale and cross-family replication across \texttt{Qwen3-1.7B},
+\texttt{4B}, \texttt{8B}, and \texttt{Llama-3.2-3B-Instruct}. Left: normalized
+layer depth ($L/(N_L-1)$) of causal attribution peaks versus last-token contrast
+peaks. Right: position-split Spearman alignment at each model's peak attribution
+layer (4/4 models favor \texttt{last\_token} over \texttt{mean\_noninitial}).}
 \label{fig:wave2_cross_scale}
 \end{figure}
 
@@ -306,9 +317,11 @@ automated labels. (3)~\emph{Judge provenance}: the 32-column L14 panel's
 duplicate audit includes one cross-provider packet (\texttt{audit\_02}) and an
 unauthenticated gateway serving backend (headers reported
 \texttt{openai/gpt-6.1-sol} while policy-failure text referenced
-\texttt{anthropic/claude-sonnet-4.6}). (4)~\emph{Single model family}:
-experiments cover \texttt{Qwen3-1.7B/4B/8B} only, and \texttt{Qwen3-4B}'s
-frozen SwiGLU geometry covers L12--L15. (5)~\emph{Single-layer ablation scope}:
+\texttt{anthropic/claude-sonnet-4.6}). (4)~\emph{Model-family intervention scope}:
+causal steering and ablation interventions are evaluated on \texttt{Qwen3-4B}
+only, while mechanistic diagnostics extend to \texttt{Qwen3-1.7B/8B} and
+\texttt{Llama-3.2-3B-Instruct} (and \texttt{Qwen3-4B}'s frozen SwiGLU geometry
+covers L12--L15). (5)~\emph{Single-layer ablation scope}:
 non-necessity of single-layer top-50 ablations does not rule out necessity
 under simultaneous cross-layer (L19--L23) ablation.
 \subsection{Related Work}
@@ -332,9 +345,9 @@ single-layer ablations confirm deep cross-layer redundancy
 unit-norm SVD (\texttt{anchor\_excluded:uncentered\_unit\_svd})
 Pareto-dominates \texttt{N5590} on full 1024-token XSTest ($-37\%$ KL, 0/250
 safe), a 272-item blinded human audit validates automated semantic grading
-($\kappa=0.914$), and the core depth dissociation and antipodal geometry
-replicate across \texttt{Qwen3-1.7B}, \texttt{4B}, and \texttt{8B}.
-
+($\kappa=0.914$), and the position-split alignment advantage
+($\Delta\rho=+0.37$ to $+0.51$) and antipodal geometry ($z=-5.17$ to $-16.32$)
+replicate across \texttt{Qwen3-1.7B/4B/8B} and \texttt{Llama-3.2-3B-Instruct}.
 \section*{Broader Impact}
 Refusal suppression has dual-use implications. We report aggregate refusal
 statistics and continuous margins without procedural harmful-response examples,

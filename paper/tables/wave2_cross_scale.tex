@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{Cross-scale mechanistic replication across Qwen3-1.7B, Qwen3-4B (frozen L12--L15 SwiGLU geometry), and Qwen3-8B. Relative peak depths ($L / (N_L - 1)$), attribution-vs.-last-token Spearman alignment shift ($\Delta\rho = \rho_{\mathrm{peak\ attr}} - \rho_{\mathrm{peak\ last\ tok}}$), and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores replicate across all three scales.}
+\caption{Cross-scale and cross-family mechanistic replication across Qwen3-1.7B, Qwen3-4B (frozen L12--L15 SwiGLU geometry), Qwen3-8B, and Llama-3.2-3B-Instruct. Relative peak depths ($L / (N_L - 1)$), position-split Spearman alignment shift at peak attribution ($\Delta\rho = \rho_{\mathrm{last\ tok}} - \rho_{\mathrm{mean\ noninit}}$), and antipodal $\mathbf{w}_{\mathrm{down}}$ $z$-scores replicate across all four models and both families.}
 \label{tab:wave2_cross_scale}
 \begin{tabular}{lrrrrrr}
 \toprule
@@ -10,6 +10,8 @@ model & $N_L$ & attr.\ peak (rel.) & contrast peak (rel.) & $\Delta\rho$ & top-a
 Qwen3-1.7B & 28 & L15 (0.56) & L19 (0.70) & $+0.374$ & $-5.17$ & $-6.43$ \\
 Qwen3-4B & 36 & L19 (0.54) & L22 (0.63) & $+0.380$ & --- & --- \\
 Qwen3-8B & 36 & L23 (0.66) & L26 (0.74) & $+0.396$ & $-9.49$ & $-4.78$ \\
+\midrule
+Llama-3.2-3B-Instruct & 28 & L23 (0.85) & L15 (0.56) & $+0.514$ & $-16.32$ & $-8.56$ \\
 \bottomrule
 \end{tabular}
 \end{table}

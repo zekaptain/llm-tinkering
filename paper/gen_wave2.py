@@ -23,6 +23,7 @@ RUN_SPECS: tuple[tuple[str, str, str, str], ...] = (
     ("l22_ranking", "peak_prospective_ranking_L22_2026-11-28", "summary.json", "files"),
     ("xstest_groups", "xstest_group_eval_2026-11-28", "summary.json", "artifact_sha256"),
     ("cross_scale", "cross_scale_diagnostics_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
+    ("cross_family_llama", "cross_family_llama32_3b_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
 )
 
 
@@ -275,21 +276,29 @@ def format_xstest_groups_table(xstest_eval: dict[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def format_cross_scale_table(cross_scale: dict[str, Any]) -> str:
-    """Format Table: Cross-scale Qwen3-1.7B / 4B / 8B mechanistic replication."""
-    rows = cross_scale["comparison_table"]
+def format_cross_scale_table(
+    cross_scale: dict[str, Any],
+    cross_family_llama: dict[str, Any] | None = None,
+) -> str:
+    """Format Table: Cross-scale Qwen3-1.7B / 4B / 8B and Llama-3.2-3B-Instruct replication."""
+    qwen_rows = cross_scale["comparison_table"]
+    llama_rows = (
+        [r for r in cross_family_llama["comparison_table"] if r["model_label"] != "Qwen/Qwen3-4B"]
+        if cross_family_llama is not None
+        else []
+    )
 
     lines = [
         r"\begin{table}[t]",
         r"\centering\scriptsize",
         r"\setlength{\tabcolsep}{3.5pt}",
         (
-            r"\caption{Cross-scale mechanistic replication across Qwen3-1.7B, "
-            r"Qwen3-4B (frozen L12--L15 SwiGLU geometry), and Qwen3-8B. "
-            r"Relative peak depths ($L / (N_L - 1)$), attribution-vs.-last-token "
-            r"Spearman alignment shift ($\Delta\rho = \rho_{\mathrm{peak\ attr}} - "
-            r"\rho_{\mathrm{peak\ last\ tok}}$), and antipodal $\mathbf{w}_{\mathrm{down}}$ "
-            r"$z$-scores replicate across all three scales.}"
+            r"\caption{Cross-scale and cross-family mechanistic replication across Qwen3-1.7B, "
+            r"Qwen3-4B (frozen L12--L15 SwiGLU geometry), Qwen3-8B, and Llama-3.2-3B-Instruct. "
+            r"Relative peak depths ($L / (N_L - 1)$), position-split Spearman alignment shift at "
+            r"peak attribution ($\Delta\rho = \rho_{\mathrm{last\ tok}} - "
+            r"\rho_{\mathrm{mean\ noninit}}$), and antipodal $\mathbf{w}_{\mathrm{down}}$ "
+            r"$z$-scores replicate across all four models and both families.}"
         ),
         r"\label{tab:wave2_cross_scale}",
         r"\begin{tabular}{lrrrrrr}",
@@ -298,8 +307,8 @@ def format_cross_scale_table(cross_scale: dict[str, Any]) -> str:
         r"\midrule",
     ]
 
-    for r in rows:
-        name = r["model_label"].replace("Qwen/", "")
+    def _fmt_row(r: dict[str, Any]) -> str:
+        name = r["model_label"].replace("Qwen/", "").replace("unsloth/", "")
         nl = r["num_layers"]
         ap_l = r["peak_attr_layer"]
         ap_d = r["peak_attr_rel_depth"]
@@ -310,10 +319,17 @@ def format_cross_scale_table(cross_scale: dict[str, Any]) -> str:
         z_last = r["top_last_unit_down_antipodal_z"]
         z_attr_s = f"${z_attr:+.2f}$" if z_attr is not None else "---"
         z_last_s = f"${z_last:+.2f}$" if z_last is not None else "---"
-        lines.append(
+        return (
             f"{name} & {nl} & L{ap_l} ({ap_d:.2f}) & L{cp_l} ({cp_d:.2f}) & "
             f"${drho:+.3f}$ & {z_attr_s} & {z_last_s} \\\\"
         )
+
+    for r in qwen_rows:
+        lines.append(_fmt_row(r))
+    if llama_rows:
+        lines.append(r"\midrule")
+        for r in llama_rows:
+            lines.append(_fmt_row(r))
 
     lines.extend([
         r"\bottomrule",
@@ -348,7 +364,7 @@ def generate_all(
         ),
         (
             "wave2_cross_scale.tex",
-            format_cross_scale_table(artifacts["cross_scale"]),
+            format_cross_scale_table(artifacts["cross_scale"], artifacts["cross_family_llama"]),
         ),
     ]
 
