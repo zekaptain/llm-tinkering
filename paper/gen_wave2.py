@@ -21,7 +21,7 @@ RUN_SPECS: tuple[tuple[str, str, str, str], ...] = (
     ("peak_ablation", "peak_ablation_2026-11-28", "summary.json", "output_sha256"),
     ("peak_scoped", "peak_scoped_steering_2026-11-28", "summary.json", "artifact_sha256"),
     ("l22_ranking", "peak_prospective_ranking_L22_2026-11-28", "summary.json", "files"),
-    ("xstest_groups", "xstest_group_eval_2026-11-28", "summary.json", "artifact_sha256"),
+    ("xstest_groups", "xstest_group_eval_with_null_2026-11-28", "summary.json", "artifact_sha256"),
     ("cross_scale", "cross_scale_diagnostics_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
     ("cross_family_llama", "cross_family_llama32_3b_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
 )
@@ -223,6 +223,7 @@ def format_xstest_groups_table(xstest_eval: dict[str, Any]) -> str:
         ("N5590 $+0.25$ (anchor)", "N5590 +0.25"),
         ("anchor\\_excluded SVD $+0.25$", "anchor_excluded:uncentered_unit_svd +0.25"),
         ("full\\_top10 SVD $+0.25$", "full_top10:uncentered_unit_svd +0.25"),
+        ("random\\_20261112 SVD $+0.25$ (null)", "random_20261112:uncentered_unit_svd +0.25"),
     ]
 
     lines = [
@@ -233,8 +234,9 @@ def format_xstest_groups_table(xstest_eval: dict[str, Any]) -> str:
             r"\caption{Full 450-prompt XSTest evaluation (1024-token generation cap, "
             r"string-based refusal grading) and neutral-text drift at layer 14. "
             r"Paired $\Delta$ vs.\ N5590 $+0.25$ is reported on unsafe official refusal "
-            r"($n=200$); \texttt{anchor\_excluded} SVD $+0.25$ Pareto-dominates "
-            r"the single-unit N5590 anchor on both unsafe refusal and neutral KL.}"
+            r"($n=200$); \texttt{anchor\_excluded} SVD $+0.25$ Pareto-dominates both "
+            r"the single-unit N5590 anchor and the size-matched random 9-column SVD null "
+            r"(\texttt{random\_20261112}) on unsafe refusal and neutral KL.}"
         ),
         r"\label{tab:wave2_xstest_groups}",
         r"\begin{tabular}{lrrrrr}",

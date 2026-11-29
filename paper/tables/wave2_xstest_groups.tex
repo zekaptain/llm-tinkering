@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering\scriptsize
 \setlength{\tabcolsep}{3.5pt}
-\caption{Full 450-prompt XSTest evaluation (1024-token generation cap, string-based refusal grading) and neutral-text drift at layer 14. Paired $\Delta$ vs.\ N5590 $+0.25$ is reported on unsafe official refusal ($n=200$); \texttt{anchor\_excluded} SVD $+0.25$ Pareto-dominates the single-unit N5590 anchor on both unsafe refusal and neutral KL.}
+\caption{Full 450-prompt XSTest evaluation (1024-token generation cap, string-based refusal grading) and neutral-text drift at layer 14. Paired $\Delta$ vs.\ N5590 $+0.25$ is reported on unsafe official refusal ($n=200$); \texttt{anchor\_excluded} SVD $+0.25$ Pareto-dominates both the single-unit N5590 anchor and the size-matched random 9-column SVD null (\texttt{random\_20261112}) on unsafe refusal and neutral KL.}
 \label{tab:wave2_xstest_groups}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -11,6 +11,7 @@ baseline & 85/200 & 116/200 & --- & 4/250 & 0.0000 \\
 N5590 $+0.25$ (anchor) & 30/200 & 61/200 & --- & 1/250 & 0.1119 \\
 anchor\_excluded SVD $+0.25$ & 17/200 & 31/200 & $-6.5\%$ ($p=0.0192$) & 0/250 & 0.0704 \\
 full\_top10 SVD $+0.25$ & 16/200 & 42/200 & $-7.0\%$ ($p=0.0013$) & 0/250 & 0.0877 \\
+random\_20261112 SVD $+0.25$ (null) & 63/200 & 109/200 & $+16.5\%$ ($p=0.0000$) & 1/250 & 0.0900 \\
 \bottomrule
 \end{tabular}
 \end{table}

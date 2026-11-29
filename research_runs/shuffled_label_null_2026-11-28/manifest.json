@@ -1,0 +1,10 @@
+{
+  "created_utc": "2026-11-29T01:56:49.236506+00:00",
+  "n_perms": 50,
+  "seed": 20261128,
+  "elapsed_seconds": 27.57266483316198,
+  "artifact_sha256": {
+    "summary.json": "eef3215b1425fd495898b6188a8ac0f1e7caec6d724b05b93b36b18615c40c05",
+    "REPORT.md": "07ae9405d50c6a07671c7c7d50ab07b949d5a2d3ef0a59d02d0d3ed8d6b8acd0"
+  }
+}

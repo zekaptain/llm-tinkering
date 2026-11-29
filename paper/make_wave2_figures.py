@@ -35,7 +35,7 @@ CHARCOAL = "#333333"
 GRAY = "#777777"
 
 VERIFIED_SPECS: tuple[tuple[str, str, str, str], ...] = (
-    ("xstest_groups", "xstest_group_eval_2026-11-28", "summary.json", "artifact_sha256"),
+    ("xstest_groups", "xstest_group_eval_with_null_2026-11-28", "summary.json", "artifact_sha256"),
     ("l14_ranking", "prospective_ranking_v2_2026-11-28", "ranking_v2_summary.json", "artifact_sha256"),
     ("l22_ranking", "peak_prospective_ranking_L22_2026-11-28", "summary.json", "files"),
     ("cross_scale", "cross_scale_diagnostics_2026-11-28", "cross_scale_summary.json", "artifact_sha256"),
@@ -141,6 +141,14 @@ def make_fig8_xstest_pareto(
             BLUE,
             "D",
             (-0.005, 1.0),
+            "right",
+        ),
+        (
+            "random_20261112:uncentered_unit_svd +0.25",
+            "random-9 SVD (null)",
+            GRAY,
+            "X",
+            (-0.005, 3.5),
             "right",
         ),
     ]

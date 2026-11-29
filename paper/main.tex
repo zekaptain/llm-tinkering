@@ -250,13 +250,16 @@ decision token.
 \subsection{Full 450-Prompt XSTest Group Transfer (1024-Token Cap)}
 \Cref{tab:wave2_xstest_groups} and \cref{fig:wave2_pareto} evaluate layer-14
 uncentered unit-normalized SVD directions against the single-unit
-\texttt{N5590} anchor on the full 450-prompt XSTest suite with a 1024-token
-generation cap and string-based refusal grading.
-\texttt{anchor\_excluded:uncentered\_unit\_svd} $+0.25$ Pareto-dominates
-\texttt{N5590} $+0.25$, reducing unsafe refusal on both official (17/200 vs.\
-30/200) and legacy (31/200 vs.\ 61/200) string metrics while maintaining 0/250
-safe over-refusals and 37\% lower neutral-text KL divergence (0.0704 vs.\
-0.1119).
+\texttt{N5590} anchor and a size-matched random 9-column SVD null
+(\texttt{random\_20261112:uncentered\_unit\_svd} $+0.25$) on the full
+450-prompt XSTest suite with a 1024-token generation cap and string-based
+refusal grading. \texttt{anchor\_excluded:uncentered\_unit\_svd} $+0.25$
+Pareto-dominates both \texttt{N5590} $+0.25$ and the random 9-column null,
+reducing unsafe refusal on both official (17/200 vs.\ 30/200 for \texttt{N5590}
+and 63/200 for random SVD) and legacy (31/200 vs.\ 61/200 and 109/200; random
+SVD is indistinguishable from baseline's 116/200, $p=0.296$) string metrics while
+maintaining 0/250 safe over-refusals and lower neutral-text KL divergence
+(0.0704 vs.\ 0.1119 for \texttt{N5590} and 0.0900 for random SVD).
 
 \input{tables/wave2_xstest_groups.tex}
 
@@ -284,6 +287,12 @@ $\Delta\rho=+0.37$ to $+0.40$ in Qwen3 and $+0.51$ in
 \texttt{Llama-3.2-3B-Instruct} ($+0.685$ vs.\ $+0.171$), and top-attributed
 units exhibit strong antipodal $\mathbf{w}_{\mathrm{down}}$ geometry ($z=-5.17$
 to $-9.49$ in Qwen3; $z=-16.32$ for \texttt{L23\_N6772} in Llama-3.2-3B).
+A 50-draw shuffled-label permutation null confirms that all observed peak
+contrasts across all four models beat 50/50 permutations ($p=0.0196$; e.g.,
+peak $|\mathrm{last\_token}\ d|=5.43$--$7.89$ vs.\ null $1.00$--$1.06$), and
+in \texttt{Qwen3-4B} both $\rho(|\mathrm{attr}|,|\mathrm{last\_token}\ d|)$
+($+0.655$ vs.\ null $+0.015\pm0.149$) and $\Delta\rho$ ($+0.380$ vs.\ null
+$+0.010\pm0.091$) separate cleanly from shuffled labels ($p=0.0196$).
 Peak depth ordering is family-dependent: in Qwen3, causal attribution peaks
 (54\%--66\%) precede last-token contrast peaks (63\%--74\%), whereas in
 \texttt{Llama-3.2-3B-Instruct}, last-token contrast peaks at L15 (56\%) before

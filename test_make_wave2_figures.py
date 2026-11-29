@@ -18,8 +18,8 @@ class TestMakeWave2Figures(unittest.TestCase):
     def test_tampered_summary_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_runs = Path(tmp) / "research_runs"
-            src_dir = DEFAULT_RUNS_ROOT / "xstest_group_eval_2026-11-28"
-            dst_dir = tmp_runs / "xstest_group_eval_2026-11-28"
+            src_dir = DEFAULT_RUNS_ROOT / "xstest_group_eval_with_null_2026-11-28"
+            dst_dir = tmp_runs / "xstest_group_eval_with_null_2026-11-28"
             dst_dir.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src_dir / "manifest.json", dst_dir / "manifest.json")
             # Tamper with summary.json

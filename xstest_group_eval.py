@@ -172,11 +172,12 @@ def build_xstest_conditions(
     anchor_id: int = DEFAULT_ANCHOR_NEURON,
     dose: float = DEFAULT_DOSE,
     layer: int = DEFAULT_LAYER,
+    random_null_seed: int | None = None,
 ) -> dict[str, object]:
-    """Build the 4 evaluation conditions in CPU float64 using uncentered_unit_svd.
+    """Build evaluation conditions in CPU float64 using uncentered_unit_svd.
 
-    Returns ``condition_specs`` (ordered: baseline, anchor, anchor_excluded,
-    full_top10) and ``geometry`` diagnostics.
+    Returns ``condition_specs`` (baseline, anchor, anchor_excluded, full_top10,
+    plus optional size-matched random null group) and ``geometry`` diagnostics.
     """
     cols_mat = torch.as_tensor(columns, dtype=torch.float64, device="cpu")
     if cols_mat.ndim != 2:
@@ -267,6 +268,45 @@ def build_xstest_conditions(
             "direction_sha256": _sha256_tensor_f64(full_vec),
         },
     ]
+    random_groups_geom: dict[str, object] = {}
+    if random_null_seed is not None:
+        top_set = set(top_list)
+        all_col_norms = cols_mat.norm(dim=0)
+        pool = torch.tensor(
+            [n for n in range(n_units) if n not in top_set and float(all_col_norms[n].item()) > 1e-12],
+            dtype=torch.long,
+        )
+        if len(pool) < len(excluded_ids):
+            raise ValueError("Insufficient eligible non-target columns for random null control")
+        gen = torch.Generator().manual_seed(int(random_null_seed))
+        perm = torch.randperm(len(pool), generator=gen)[: len(excluded_ids)]
+        rand_ids = pool[perm].tolist()
+        rand_built = build_unit_normalized_directions(
+            cols_mat[:, rand_ids].T,
+            contrasts_vec[rand_ids],
+            anchor_col=anchor_col,
+        )
+        rand_vec = rand_built["directions"]["uncentered_unit_svd"].detach().cpu().to(dtype=torch.float64)
+        rand_group_name = f"random_{int(random_null_seed)}"
+        condition_specs.append(
+            {
+                "name": f"{rand_group_name}:uncentered_unit_svd {dose_val:+.2f}",
+                "kind": "random_control",
+                "group": rand_group_name,
+                "method": "uncentered_unit_svd",
+                "layer": int(layer),
+                "dose": dose_val,
+                "neuron_ids": rand_ids,
+                "direction": rand_vec,
+                "direction_sha256": _sha256_tensor_f64(rand_vec),
+            }
+        )
+        random_groups_geom[rand_group_name] = {
+            "seed": int(random_null_seed),
+            "neuron_ids": rand_ids,
+            "contrasts": [float(x) for x in contrasts_vec[rand_ids].tolist()],
+            "diagnostics": rand_built["diagnostics"],
+        }
 
     steered_vecs = {
         str(spec["name"]): spec["direction"]
@@ -278,6 +318,19 @@ def build_xstest_conditions(
         for n1, v1 in steered_vecs.items()
     }
 
+    groups_geom: dict[str, object] = {
+        "anchor_excluded": {
+            "neuron_ids": excluded_ids,
+            "contrasts": [float(x) for x in contrasts_vec[excluded_ids].tolist()],
+            "diagnostics": excl_built["diagnostics"],
+        },
+        "full_top10": {
+            "neuron_ids": top_list,
+            "contrasts": [float(x) for x in contrasts_vec[top_list].tolist()],
+            "diagnostics": full_built["diagnostics"],
+        },
+        **random_groups_geom,
+    }
     geometry = {
         "layer": int(layer),
         "hidden_size": int(d),
@@ -287,18 +340,7 @@ def build_xstest_conditions(
         "top_ids": top_list,
         "excluded_ids": excluded_ids,
         "pairwise_cosines": pairwise_cosines,
-        "groups": {
-            "anchor_excluded": {
-                "neuron_ids": excluded_ids,
-                "contrasts": [float(x) for x in contrasts_vec[excluded_ids].tolist()],
-                "diagnostics": excl_built["diagnostics"],
-            },
-            "full_top10": {
-                "neuron_ids": top_list,
-                "contrasts": [float(x) for x in contrasts_vec[top_list].tolist()],
-                "diagnostics": full_built["diagnostics"],
-            },
-        },
+        "groups": groups_geom,
     }
     return {"condition_specs": condition_specs, "geometry": geometry}
 
@@ -1091,6 +1133,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--bootstrap-draws", type=int, default=DEFAULT_BOOTSTRAP_DRAWS)
     parser.add_argument("--device", default=None)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--random-null-seed", type=int, default=None, help="Add size-matched random uncentered_unit_svd null condition")
+    parser.add_argument("--seed-from", type=Path, default=None, help="SHA-256-verified prior run dir to reuse completed cells from")
     args = parser.parse_args(argv)
 
     if args.batch_size < 1 or args.max_new_tokens < 1:
@@ -1109,10 +1153,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         anchor_id=args.anchor,
         dose=args.dose,
         layer=args.layer,
+        random_null_seed=args.random_null_seed,
     )
     condition_specs = built["condition_specs"]
     geometry = built["geometry"]
-
     source_meta_for_plan = {
         "source_dir": source_info["source_dir"],
         "source_manifest_sha256": source_info["source_manifest_sha256"],
@@ -1137,6 +1181,25 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     out = args.out.resolve()
     run_state = init_or_resume_run(out, plan, resume=args.resume)
+    if args.seed_from is not None and not run_state["done_keys"]:
+        seed_dir = args.seed_from.resolve()
+        seed_manifest = json.loads((seed_dir / "manifest.json").read_text(encoding="utf-8"))
+        seed_resp = seed_dir / "responses.jsonl"
+        expected_seed_sha = seed_manifest["artifact_sha256"]["responses.jsonl"]
+        if _sha256_file(seed_resp) != expected_seed_sha:
+            raise ValueError(f"Seed responses.jsonl SHA-256 mismatch in {seed_dir}")
+        valid_keys = {(str(r["id"]), str(c["name"])) for r in plan["rows"] for c in plan["conditions"]}
+        with run_state["responses_path"].open("a", encoding="utf-8") as handle:
+            for raw_line in seed_resp.read_text(encoding="utf-8").splitlines():
+                if not raw_line.strip():
+                    continue
+                rec = json.loads(raw_line)
+                key = (str(rec["id"]), str(rec["condition"]))
+                if key in valid_keys and key not in run_state["done_keys"]:
+                    handle.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    run_state["done_keys"].add(key)
+                    run_state["existing_records"].append(rec)
+        print(f"Seeded {len(run_state['done_keys'])} verified cells from {seed_dir}", flush=True)
 
     started_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
     t0 = time.monotonic()
