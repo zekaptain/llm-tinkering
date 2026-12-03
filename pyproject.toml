@@ -9,4 +9,6 @@ dependencies = [
     "scipy>=1.13",
     "safetensors>=0.8",
     "huggingface-hub>=2.3",
+    "marimo>=0.26.0",
+    "matplotlib>=3.11.2",
 ]
