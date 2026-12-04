@@ -9,6 +9,7 @@ __pycache__/
 # OS & local tooling
 .DS_Store
 .hermes/
+notebooks/__marimo__/
 
 # Large binary tensor dumps (reproducible from pinned scripts + manifests)
 *.pt
