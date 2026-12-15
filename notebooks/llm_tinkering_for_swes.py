@@ -27,18 +27,22 @@ def _():
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    # Tinkering with LLM Weights: A Zero-Download Walkthrough for SWEs
+    # LLM Training & Weight Tinkering: A Zero-Download Walkthrough for SWEs
 
-    Never touched model internals before? This notebook teaches you how to inspect, steer, ablate, and permanently edit an LLM's MLP weights — **with zero model downloads and zero GPU required.**
+    Never touched ML internals before? This notebook takes you from **how an LLM generates and learns text** (Part I) to **how to surgically steer, ablate, and edit its weights without retraining** (Part II) — **with zero model downloads and zero GPU required.**
 
     Every interactive widget below runs in milliseconds on CPU using:
-    - A **tiny live PyTorch SwiGLU layer** (exact same math as Qwen3 and Llama-3, just `16×32` instead of `2560×9728`), and
-    - **Real frozen measurements & transcripts** from our `Qwen3-4B` and `Llama-3.2-3B-Instruct` runs already saved in `research_runs/`.
+    - **Tiny live PyTorch models** (exact same math as Qwen3 and Llama-3, scaled down to run instantaneously), and
+    - **Real frozen measurements & transcripts** from our `Qwen3-4B` and `Llama-3.2-3B-Instruct` runs saved in `research_runs/`.
 
     ### SWE Mental-Model Cheat Sheet
 
     | ML Term | Plain SWE Equivalent |
     | --- | --- |
+    | **Token & Logits** | Text is sliced into integer IDs (`int[T]`); one forward pass returns a score vector `float[vocab_size]` for the *next* ID |
+    | **Cross-entropy loss** | A surprise metric: `0` if the model put 100% probability on the true next token, huge if it guessed wrong |
+    | **Backprop & Optimizer** | Autodiff computes `∂loss/∂weight` for every parameter, then nudges `weight -= lr * grad` |
+    | **LoRA ($\Delta W = A B$)** | Freezing a giant weight matrix and training a tiny low-rank patch (~0.4% of the params) |
     | **Residual stream** ($\mathbf{h}$) | A shared mutable `float[d_model]` state vector passed through a pipeline of 28–36 layers |
     | **SwiGLU MLP layer** | One middleware stage that reads $\mathbf{h}$, runs $d_{\text{mlp}}$ parallel feature detectors, and adds a delta back into $\mathbf{h}$ |
     | **Forward hook** | A runtime interceptor (`try / finally`) that patches a layer's input or output without mutating weights |
@@ -52,9 +56,386 @@ def _(mo):
 
 @app.cell(hide_code=True)
 def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ---
+            # Part I: How an LLM Works & Learns
+
+            ## Lesson 1: Text → Tokens → Logits → Sampling
+
+            Under the hood, an LLM is **not** a stateful chat engine. It is a stateless pure function wrapped in a `while` loop:
+
+            ```python
+            next_logits(token_ids: list[int]) -> float[vocab_size]
+            ```
+
+            1. **Tokenize:** Split text into integer IDs (subwords like `"sort"`, `"_users"`, `"("`).
+            2. **Forward pass:** Output one raw score (**logit** $z_i$) for every token in the vocabulary.
+            3. **Temperature & Top-$p$:** Divide logits by temperature $T$, convert to probabilities via $\operatorname{softmax}(\mathbf{z}/T)$, and keep only the smallest set of top tokens whose cumulative probability reaches `top_p`:
+
+            $$p_i = \frac{\exp(z_i / T)}{\sum_j \exp(z_j / T)}$$
+
+            Low $T$ ($\to 0.1$) collapses to **greedy argmax** (deterministic); high $T$ ($\to 2.0$) flattens the distribution so rare tokens get sampled.
+            """),
+            mo.accordion(
+                {
+                    "Peek at the 10 lines of PyTorch (temperature + top-p sampling)": mo.md(r"""
+                    ```python
+                    scaled = logits / temperature
+                    probs = torch.softmax(scaled, dim=-1)
+                    sorted_probs, sorted_idx = torch.sort(probs, descending=True)
+                    keep = torch.cumsum(sorted_probs, dim=-1) - sorted_probs < top_p
+                    filtered = torch.where(keep, sorted_probs, torch.zeros_like(sorted_probs))
+                    filtered = filtered / filtered.sum()
+                    next_token = sorted_idx[torch.multinomial(filtered, num_samples=1)]
+                    ```
+                    """)
+                }
+            ),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    sample_ctx = mo.ui.dropdown(
+        options=[
+            "def sort_users(users): return ...",
+            "The server returned HTTP 500 because ...",
+        ],
+        value="def sort_users(users): return ...",
+        label="Prompt prefix",
+    )
+    sample_temp = mo.ui.slider(0.1, 2.0, step=0.1, value=0.8, label="Temperature T")
+    sample_top_p = mo.ui.slider(0.2, 1.0, step=0.05, value=0.9, label="Top-p nucleus")
+    mo.hstack([sample_ctx, sample_temp, sample_top_p], justify="start", gap=1.5)
+    return sample_ctx, sample_temp, sample_top_p
+
+
+@app.cell(hide_code=True)
+def _(mo, np, plt, sample_ctx, sample_temp, sample_top_p, torch):
+    if sample_ctx.value.startswith("def "):
+        _tokens = ["sorted", "list", "users", "[u", "None", "dict", "banana", "42"]
+        _raw_logits = torch.tensor([4.2, 2.9, 2.6, 1.8, 1.1, 0.7, -1.2, -1.8], dtype=torch.float32)
+    else:
+        _tokens = ["the", "an", "a", "database", "timeout", "upstream", "memory", "cats"]
+        _raw_logits = torch.tensor([3.8, 3.1, 2.7, 2.2, 1.9, 1.4, 0.8, -1.5], dtype=torch.float32)
+
+    _T = float(sample_temp.value)
+    _p = float(sample_top_p.value)
+    _probs = torch.softmax(_raw_logits / _T, dim=-1)
+    _sorted_p, _sorted_idx = torch.sort(_probs, descending=True)
+    _keep_sorted = (torch.cumsum(_sorted_p, dim=-1) - _sorted_p) < _p
+    _keep_sorted[0] = True
+    _keep = torch.zeros_like(_keep_sorted)
+    _keep[_sorted_idx] = _keep_sorted
+    _filtered = torch.where(_keep, _probs, torch.zeros_like(_probs))
+    _filtered = _filtered / _filtered.sum()
+
+    _p_np = _filtered.numpy()
+    _nz = _p_np[_p_np > 0]
+    _entropy = float(-np.sum(_nz * np.log2(_nz)))
+    _n_active = int(_keep.sum().item())
+
+    _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(10.0, 2.8))
+    _ax1.bar(_tokens, _raw_logits.numpy(), color="#6C757D")
+    _ax1.axhline(0.0, color="#333333", linewidth=0.8)
+    _ax1.set_ylabel("Raw logit z")
+    _ax1.set_title("(a) Model Output: Unnormalized Logits", fontsize=9.5)
+    _ax1.tick_params(axis="x", rotation=25)
+    _ax1.grid(axis="y", alpha=0.25)
+
+    _bar_colors = ["#0072B2" if _k else "#CCCCCC" for _k in _keep.tolist()]
+    _ax2.bar(_tokens, _probs.numpy() * 100.0, color=_bar_colors)
+    _ax2.set_ylabel("Probability (%)")
+    _ax2.set_ylim(0, 105)
+    _ax2.set_title(f"(b) After T={_T:.1f}, top-p={_p:.2f} (active={_n_active}/{len(_tokens)}, H={_entropy:.2f} bits)", fontsize=9.5)
+    _ax2.tick_params(axis="x", rotation=25)
+    _ax2.grid(axis="y", alpha=0.25)
+
+    _fig.tight_layout()
+    _top_tok = _tokens[int(torch.argmax(_filtered).item())]
+    mo.vstack(
+        [
+            mo.callout(
+                mo.md(
+                    f"Blue bars = inside the **top-p nucleus** (`{_n_active}` candidate tokens); grey bars = masked to 0 before sampling. "
+                    f"Most likely next token: **`{_top_tok}`** (`{float(_filtered.max().item()) * 100:.1f}%`)."
+                ),
+                kind="info",
+            ),
+            _fig,
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ---
+            ## Lesson 2: How Weights Learn — Live 1-Second Training Loop
+
+            Where do a model's weights actually come from? Both **pretraining** (on trillions of internet tokens) and **SFT / fine-tuning** (on curated prompt-response pairs) run the exact same loop:
+
+            1. **Forward:** Feed a window of tokens, predict logits for the next token.
+            2. **Loss:** Compute **cross-entropy** (`F.cross_entropy(logits, target_id)`) — how surprised the model was by the true next token.
+            3. **Backward:** Call `loss.backward()` so PyTorch autodiff computes $\nabla_W \mathcal{L}$ for every weight matrix.
+            4. **Step:** Update `weight -= lr * grad` (AdamW in practice).
+
+            Train a real tiny PyTorch character-level language model (~4K parameters) **live on CPU** below. Try `lr = 0.002` (underfitting), `lr = 0.03` (clean convergence), and `lr = 0.4` (unstable oscillation!):
+            """),
+            mo.accordion(
+                {
+                    "Peek at the 12 lines of PyTorch (the real LLM training loop)": mo.md(r"""
+                    ```python
+                    opt = torch.optim.AdamW(model.parameters(), lr=lr)
+                    for step in range(steps):
+                        logits = model(x_batch)                    # [B, vocab]
+                        loss = F.cross_entropy(logits, y_batch)    # next-token surprise
+                        opt.zero_grad()
+                        loss.backward()                            # compute ∂loss/∂W
+                        opt.step()                                 # W -= lr * grad
+                    ```
+                    """)
+                }
+            ),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    train_corpus = mo.ui.dropdown(
+        options=[
+            "Python retry helper",
+            "HTTP status cheat sheet",
+        ],
+        value="Python retry helper",
+        label="Toy training corpus",
+    )
+    train_lr = mo.ui.dropdown(
+        options={"0.002 (too slow / underfits)": 0.002, "0.03 (sweet spot)": 0.03, "0.40 (too high / noisy)": 0.4},
+        value="0.03 (sweet spot)",
+        label="Learning rate η",
+    )
+    train_steps = mo.ui.slider(20, 220, step=20, value=120, label="Gradient steps")
+    mo.hstack([train_corpus, train_lr, train_steps], justify="start", gap=1.5)
+    return train_corpus, train_lr, train_steps
+
+
+@app.cell(hide_code=True)
+def _(F, mo, nn, plt, torch, train_corpus, train_lr, train_steps):
+    if train_corpus.value == "Python retry helper":
+        _text = "def retry(fn): return fn() or retry(fn)\ndef retry(fn): return fn() or retry(fn)\n"
+        _seed_prefix = "def re"
+    else:
+        _text = "200 OK | 404 NOT FOUND | 500 SERVER ERROR | 200 OK | 404 NOT FOUND | 500 SERVER ERROR\n"
+        _seed_prefix = "404 NO"
+
+    _chars = sorted(set(_text))
+    _stoi = {_c: _i for _i, _c in enumerate(_chars)}
+    _itos = {_i: _c for _c, _i in _stoi.items()}
+    _V = len(_chars)
+    _ctx = 6
+
+    _xs, _ys = [], []
+    for _i in range(len(_text) - _ctx):
+        _xs.append([_stoi[_c] for _c in _text[_i : _i + _ctx]])
+        _ys.append(_stoi[_text[_i + _ctx]])
+    _X = torch.tensor(_xs, dtype=torch.long)
+    _Y = torch.tensor(_ys, dtype=torch.long)
+
+    torch.manual_seed(42)
+
+    class _TinyCharLM(nn.Module):
+        def __init__(self, vocab: int, ctx: int, emb: int = 12, hidden: int = 40):
+            super().__init__()
+            self.emb = nn.Embedding(vocab, emb)
+            self.fc1 = nn.Linear(ctx * emb, hidden)
+            self.fc2 = nn.Linear(hidden, vocab)
+
+        def forward(self, idx: torch.Tensor) -> torch.Tensor:
+            _e = self.emb(idx).reshape(idx.shape[0], -1)
+            return self.fc2(F.silu(self.fc1(_e)))
+
+    def _greedy_complete(model: nn.Module, prefix: str, n_chars: int = 34) -> str:
+        _buf = [_stoi[_c] for _c in prefix]
+        with torch.no_grad():
+            for _ in range(n_chars):
+                _inp = torch.tensor([_buf[-_ctx:]], dtype=torch.long)
+                _nxt = int(torch.argmax(model(_inp)[0]).item())
+                _buf.append(_nxt)
+        return "".join(_itos[_i] for _i in _buf)
+
+    _lm = _TinyCharLM(_V, _ctx)
+    _n_params = sum(_p.numel() for _p in _lm.parameters())
+    _before_txt = _greedy_complete(_lm, _seed_prefix)
+
+    _opt = torch.optim.AdamW(_lm.parameters(), lr=float(train_lr.value))
+    _losses = []
+    for _ in range(int(train_steps.value)):
+        _logits = _lm(_X)
+        _loss = F.cross_entropy(_logits, _Y)
+        _opt.zero_grad()
+        _loss.backward()
+        _opt.step()
+        _losses.append(float(_loss.item()))
+
+    _after_txt = _greedy_complete(_lm, _seed_prefix)
+
+    _fig, _ax = plt.subplots(figsize=(8.8, 2.5))
+    _ax.plot(range(1, len(_losses) + 1), _losses, color="#0072B2", linewidth=2.0)
+    _ax.set_xlabel("Gradient step")
+    _ax.set_ylabel("Cross-entropy loss (nats)")
+    _ax.set_title(
+        f"Live CPU Training ({_n_params:,} params, lr={train_lr.value}): "
+        f"loss {_losses[0]:.2f} → {_losses[-1]:.3f} (ppl {float(torch.exp(torch.tensor(_losses[-1])).item()):.2f})",
+        fontsize=9.5,
+    )
+    _ax.grid(True, alpha=0.25)
+    _fig.tight_layout()
+
+    mo.vstack(
+        [
+            _fig,
+            mo.hstack(
+                [
+                    mo.callout(mo.md(f"**Before training (random weights)**\n\n`{_before_txt}`"), kind="warn"),
+                    mo.callout(mo.md(f"**After {train_steps.value} gradient steps**\n\n`{_after_txt}`"), kind="success"),
+                ],
+                widths="equal",
+                gap=1.0,
+            ),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    mo.vstack(
+        [
+            mo.md(r"""
+            ---
+            ## Lesson 3: The Tinkering Ladder — Prompting vs. LoRA vs. Steering
+
+            Real models have billions of weights (`Qwen3-4B` has **36 layers**, each with a `2560 × 9728` `down_proj` matrix = **24.9M params** per matrix). You almost never retrain all weights from scratch. Instead, pick the lightest tool on the ladder:
+
+            | Technique | What Changes | Gradient Steps? | Typical Params Touched | Best Used For |
+            | --- | --- | --- | --- | --- |
+            | **Prompting / Few-shot** | Input tokens only | None | `0` | Formatting, instructions, quick prototypes |
+            | **RAG / Tool Use** | Context injected at runtime | None | `0` | Fresh facts, private docs, deterministic APIs |
+            | **LoRA Fine-Tuning** | Low-rank patch $W' = W + \frac{\alpha}{r} A B$ | Yes (hundreds–thousands) | `0.1% – 1%` | New domain style, structured outputs, specialized tasks |
+            | **Full SFT / RL** | All weights $W$ | Yes (expensive) | `100%` | Major capability jumps, base-model alignment |
+            | **Activation Steering / Weight Baking** | One direction $\alpha \cdot m_\ell \cdot \hat{\mathbf{d}}$ (or `down_proj.bias`) | **None** | **`~0.01%`** (1 vector!) | Mechanistic debugging, fast behavioral dials, interpretability |
+
+            **Why LoRA works:** Most fine-tuning weight updates $\Delta W$ are surprisingly **low-rank** — you can factor a `2560 × 9728` delta into two skinny matrices $A \in \mathbb{R}^{2560 \times r}$ and $B \in \mathbb{R}^{r \times 9728}$.
+
+            Drag the **LoRA rank $r$** slider below to see how much of a weight diff you capture vs. how few parameters you train:
+            """),
+            mo.accordion(
+                {
+                    "Peek at the 10 lines of PyTorch (LoRA adapter on a frozen Linear layer)": mo.md(r"""
+                    ```python
+                    class LoRALinear(nn.Module):
+                        def __init__(self, base: nn.Linear, r: int = 8, alpha: float = 16.0):
+                            super().__init__()
+                            self.base = base.requires_grad_(False)   # freeze W
+                            self.A = nn.Parameter(torch.randn(base.out_features, r) * 0.01)
+                            self.B = nn.Parameter(torch.zeros(r, base.in_features))
+                            self.scale = alpha / r
+
+                        def forward(self, x):
+                            return self.base(x) + self.scale * (x @ self.B.T @ self.A.T)
+                    ```
+                    """)
+                }
+            ),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
+    lora_rank = mo.ui.slider(1, 32, step=1, value=8, label="LoRA rank r")
+    lora_rank
+    return (lora_rank,)
+
+
+@app.cell(hide_code=True)
+def _(lora_rank, mo, np, plt):
+    # Synthetic 64x64 fine-tuning delta: strong rank-6 structure + small full-rank noise
+    _rng = np.random.default_rng(123)
+    _U_true = _rng.normal(size=(64, 6))
+    _V_true = _rng.normal(size=(6, 64))
+    _dW = (_U_true @ _V_true) * 0.35 + _rng.normal(scale=0.12, size=(64, 64))
+    _u, _s, _vt = np.linalg.svd(_dW, full_matrices=False)
+    _cum_var = np.cumsum(_s ** 2) / np.sum(_s ** 2) * 100.0
+
+    _r = int(lora_rank.value)
+    _captured = float(_cum_var[_r - 1])
+
+    # Real Qwen3-4B single down_proj matrix: 2560 x 9728
+    _d_out, _d_in = 2560, 9728
+    _full_params = _d_out * _d_in
+    _lora_params = _r * (_d_out + _d_in)
+    _steer_params = _d_out
+    _lora_pct = 100.0 * _lora_params / _full_params
+    _steer_pct = 100.0 * _steer_params / _full_params
+
+    _fig, (_ax1, _ax2) = plt.subplots(1, 2, figsize=(10.2, 3.0))
+    _ranks = np.arange(1, 33)
+    _ax1.plot(_ranks, _cum_var[:32], color="#0072B2", linewidth=2.0)
+    _ax1.scatter([_r], [_captured], color="#D55E00", s=70, zorder=5)
+    _ax1.axvline(_r, color="#D55E00", linestyle=":", linewidth=1.3)
+    _ax1.set_xlabel("Adapter rank r")
+    _ax1.set_ylabel("Weight-delta energy captured (%)")
+    _ax1.set_ylim(0, 105)
+    _ax1.set_title(f"(a) Rank-{_r} Approximation Captures {_captured:.1f}% of ΔW", fontsize=9.5)
+    _ax1.grid(True, alpha=0.25)
+
+    _labels = ["Full W\n(24.9M)", f"LoRA r={_r}\n({_lora_params/1e3:.1f}K)", "Steering vec\n(2.56K)"]
+    _vals = [100.0, _lora_pct, _steer_pct]
+    _ax2.bar([0, 1, 2], _vals, color=["#6C757D", "#0072B2", "#009E73"], width=0.52)
+    _ax2.set_yscale("log")
+    _ax2.set_ylim(0.005, 300)
+    _ax2.set_xticks([0, 1, 2], _labels)
+    _ax2.set_ylabel("% of down_proj params (log scale)")
+    _ax2.set_title("(b) Qwen3-4B Parameter Budget (1 MLP Matrix)", fontsize=9.5)
+    for _i, _v in enumerate(_vals):
+        _ax2.text(_i, _v * 1.25, f"{_v:.2f}%", ha="center", fontweight="bold", fontsize=8.5)
+    _ax2.grid(axis="y", alpha=0.25)
+
+    _fig.tight_layout()
+    mo.vstack(
+        [
+            _fig,
+            mo.callout(
+                mo.md(
+                    f"At **rank `r={_r}`**, LoRA trains **`{_lora_params:,}`** params (**`{_lora_pct:.2f}%`** of a single `Qwen3-4B` `down_proj` matrix). "
+                    f"Part II below goes one step further: **zero-training surgical steering** using a single `2,560`-float vector (**`{_steer_pct:.3f}%`**)!"
+                ),
+                kind="info",
+            ),
+        ]
+    )
+    return
+
+
+@app.cell(hide_code=True)
+def _(mo):
     mo.md(r"""
     ---
-    ## Lesson 1: Inside One MLP Block (Live CPU Sandbox)
+    # Part II: Surgical Weight Tinkering (Zero Retraining)
+
+    ## Lesson 4: Inside One MLP Block (Live CPU Sandbox)
 
     In Qwen3, Llama-3, Gemma, Mistral, and OLMo-2, every transformer layer has a **SwiGLU MLP**:
 
@@ -173,7 +554,7 @@ def _(F, mo, nn, plt, torch, toy_ablate, toy_dose, toy_neuron):
 def _(mo):
     mo.md(r"""
     ---
-    ## Lesson 2: The "Contrast Trap" — How to Pick Neurons That Actually Steer
+    ## Lesson 5: The "Contrast Trap" — How to Pick Neurons That Actually Steer
 
     Suppose you want to find neurons that control a behavior (like refusal). The obvious first idea is:
     1. Run 40 harmful prompts and 40 harmless prompts through the model.
@@ -247,7 +628,7 @@ def _(ROOT, family_picker, json, mo, np, plt):
 def _(mo):
     mo.md(r"""
     ---
-    ## Lesson 3: Combining Multiple Neurons — Why Naive PCA Breaks & Uncentered Unit-Norm SVD Wins
+    ## Lesson 6: Combining Multiple Neurons — Why Naive PCA Breaks & Uncentered Unit-Norm SVD Wins
 
     Instead of pushing one single column hard (which causes collateral damage), you can combine a small group of columns (e.g. 9–10 readout vectors) into one cleaner **distributed direction**.
 
@@ -345,7 +726,7 @@ def _(ROOT, json, mo, np, outlier_scale, plt):
 def _(mo):
     mo.md(r"""
     ---
-    ## Lesson 4: Inspect Real `Qwen3-4B` Steered Outputs (No 8 GB Download Needed!)
+    ## Lesson 7: Inspect Real `Qwen3-4B` Steered Outputs (No 8 GB Download Needed!)
 
     Pick one of the **safe-context false-refusal prompts** from our frozen 1024-token XSTest run (`research_runs/xstest_group_eval_with_null_2026-11-28/responses.jsonl`) to see how `baseline`, a **random 9-column null**, single-column **`N5590 +0.25`**, and **`anchor_excluded:uncentered_unit_svd +0.25`** actually respond:
     """)
@@ -416,7 +797,7 @@ def _(ROOT, json, mo, transcript_picker):
 def _(mo):
     mo.md(r"""
     ---
-    ## Lesson 5: SWE Production Checklist (Before You Run on a Real Model)
+    ## Lesson 8: SWE Production Checklist (Before You Run on a Real Model)
 
     When you're ready to tweak a real checkpoint locally, keep these 6 hard-won engineering rules handy:
 
